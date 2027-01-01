@@ -1,0 +1,32 @@
+name: Notifications
+on:
+  schedule:
+    - cron: '12 8 * * *'
+      timezone: 'Europe/Paris'
+    - cron: '47 16 * * *'
+      timezone: 'Europe/Paris'
+  workflow_dispatch:
+    inputs:
+      quoi:
+        description: Notification à envoyer
+        type: choice
+        options: [matin, jour]
+permissions:
+  contents: read
+jobs:
+  envoyer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save --ignore-scripts web-push@3.6.7
+        working-directory: envoi
+      - run: node envoyer.mjs
+        working-directory: envoi
+        env:
+          ABONNEMENT: ${{ secrets.ABONNEMENT }}
+          QUOI: ${{ inputs.quoi || (github.event.schedule == '12 8 * * *' && 'matin' || 'jour') }}
+          SITE: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
