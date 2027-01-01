@@ -7,6 +7,6 @@
   "vars": { "SITE": "https://romainiznogood4-cyber.github.io/eureka/" },
   "durable_objects": { "bindings": [{ "name": "CARNET", "class_name": "Carnet" }] },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Carnet"] }],
-  // En UTC. Le service ne garde que 8 h et 16 h, heure de Paris, été comme hiver ; le second passage rattrape un échec.
-  "triggers": { "crons": ["12,27 6,7 * * *", "47,57 14,15 * * *"] }
+  // En UTC. Le service ne garde que 9 h et 18 h, heure de Paris, été comme hiver ; le second passage rattrape un échec.
+  "triggers": { "crons": ["30,45 7,8 * * *", "0,15 16,17 * * *"] }
 }

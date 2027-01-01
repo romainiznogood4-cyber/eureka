@@ -4780,8 +4780,8 @@ document.getElementById('m').addEventListener('click',e=>{const r=e.target.close
 // Lu seulement par web/index.html. Dans la page Claude, WEB vaut null.
 const WEB=(()=>{
 // Adresse du service d'envoi (dossier service/). Vide : seuls les appareils déjà reliés par GitHub reçoivent des notifications.
-const SERVICE='',SRV='eureka-service';
-const VERSION='0e4a46ccfd',COD='eureka-abonnement',AG='eureka-agenda',VUS='eureka-matins';
+const SERVICE='https://eureka.romainiznogood4.workers.dev',SRV='eureka-service';
+const VERSION='a6fff78003',COD='eureka-abonnement',AG='eureka-agenda',VUS='eureka-matins';
 const lit=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},ecrit=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
 const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 const installee=()=>navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
@@ -4810,7 +4810,7 @@ if(p==='denied')return `<p>Elles sont refusées. ${ios?'Sur ton iPhone, ouvre R�
 if(relie)return '<div class="deuxB"><button class="sec" data-w="essai">Faire un essai</button><button class="sec" data-w="arreter">Les arrêter</button></div>';
 if(p==='granted'&&vieux)return (SERVICE?'<button class="go" style="margin-top:12px" data-w="activer">Passer au nouvel envoi</button>':'')+'<div class="deuxB"><button class="sec" data-w="essai">Faire un essai</button><button class="sec" data-w="code">Revoir mon code</button></div>';
 return SERVICE?'<button class="go" style="margin-top:12px" data-w="activer">Activer les notifications</button>':'<p class="petit">Elles arrivent bientôt pour toi aussi. Tout le reste marche déjà.</p>'};
-const section=()=>`${invite&&!installee()?'<section class="bloc"><h2>Installer l\'appli</h2><p class="petit">Une icône sur ton écran, et ta progression reste la même.</p><button class="go" style="margin-top:12px" data-w="installer">Installer</button></section>':''}<section class="bloc"><h2>Notifications</h2><p class="petit">Le matin, une question intrigante. L'après-midi, ta leçon du jour.</p>${reglN()}<p class="petit" id="wmsg" role="status"></p></section>
+const section=()=>`${invite&&!installee()?'<section class="bloc"><h2>Installer l\'appli</h2><p class="petit">Une icône sur ton écran, et ta progression reste la même.</p><button class="go" style="margin-top:12px" data-w="installer">Installer</button></section>':''}<section class="bloc"><h2>Notifications</h2><p class="petit">Vers 9 h 30, une question intrigante. Vers 18 h, ta leçon du jour.</p>${reglN()}<p class="petit" id="wmsg" role="status"></p></section>
 <section class="bloc"><h2>Ta sauvegarde</h2><p class="petit">Ta progression vit sur cet appareil. Garde une copie de temps en temps.</p><div class="deuxB"><button class="sec" data-w="sauver">Garder une copie</button><button class="sec" data-w="reprendre">Reprendre une copie</button></div><p class="petit" id="wsv" role="status"></p></section>`;
 const dire=(i,t)=>{const e=$(i);if(e)e.textContent=t};
 const b64=u=>btoa(String.fromCharCode(...new Uint8Array(u))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
@@ -4968,9 +4968,9 @@ const fermeOuv=()=>{const o=$('oq');if(!o||o.classList.contains('part'))return;o
 const repondre=i=>{const su=S[i],o=OBJ.find(x=>x[0]===i),[q,a,...src]=BQ[i],av=su?avis(i):'';
 plein(`<header>${croix}</header><div class="co"><figure class="grd">${i==='france'?scene():pic(i)}</figure><p class="petit" style="margin:0 0 4px">${su?su.nom:'Comment ça marche ?'}</p><h2>${q}</h2><p class="rep">${a}</p><p class="petit">${su?`${pl(su.n,'leçon')} pour aller plus loin. ${av}`:SJ[i]?'Un schéma et quatre questions pour bien comprendre.':'La leçon avec son schéma n\'est pas encore écrite.'}</p><p class="petit">Source${src.length>1?'s':''} : ${src.map(([t,l])=>`<a href="${l}" target="_blank" rel="noopener">${t}</a>`).join(' ; ')}</p></div><footer>${su?lancer(i,1):SJ[i]?`<button class="go" data-${M.apprise(i+':1')?'fl':'lec'}="${i}:1">${M.apprise(i+':1')?'Revoir la leçon':'Lire la leçon, 5 min'}</button>`:''}<button class="${su||SJ[i]?'sec':'go'}" data-o="jour">Accueil</button></footer>`)};
 const notif=k=>{const ec=(h,i,t,x,s)=>plein(`<div class="ver"><h2>${h}</h2><p>${maj(long(auj()))}</p><button class="nt" ${x}><span class="rond">${i}</span><span>${t}</span></button><div class="ill">${parade()}</div></div><div class="sous">${s}<button class="sec" data-quitte>Retour à l'accueil</button></div>`);
-if(k==='jour')return ec('17:00',pic(sid(M.prochaine()?.k||'cerveau:1')),'Ta leçon du jour t\'attend.','data-seance','Touche la notification : tu commences par les révisions.');
+if(k==='jour')return ec('18:00',pic(sid(M.prochaine()?.k||'cerveau:1')),'Ta leçon du jour t\'attend.','data-seance','Touche la notification : tu commences par les révisions.');
 const T=M.etat(),g=!T.O.obj;T.O={...T.O,obj:g?1:0,u:Date.now()};const i=tirer(g?x=>S[x]&&!etatS(x):x=>!S[x])||tirer();
-ec('08:30',i==='ferrari'?pers('enzo'):pic(i),BQ[i][0],`data-rep="${i}"`,'Touche la question : tu vas droit à la réponse, sans révision.')};
+ec('09:30',i==='ferrari'?pers('enzo'):pic(i),BQ[i][0],`data-rep="${i}"`,'Touche la question : tu vas droit à la réponse, sans révision.')};
 // La séance du jour : les révisions d'abord, puis la leçon
 const seance=()=>{const {o}=M.planning(),l=o[auj()]||[];if(M.dus().length)return M.A.rev();if(l.length)return M.A.lec({n:l[0]});const e=M.enCours();if(e)return M.A.reprendre();aller('jour')};
 const rapide=()=>{if(!M.A.rapide())feuille('',`<h2 id="ft" style="padding-right:44px">Pas encore de questions</h2><p>Les trois questions viennent de tes leçons. Apprends-en une première, et elles t'attendront ici.</p><div class="duoB"><button class="go" data-o="sujets">Choisir un sujet</button></div>`)};

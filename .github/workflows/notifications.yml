@@ -3,8 +3,8 @@ name: Notifications
 # et la première réussite bloque les suivantes jusqu'au lendemain. Horaires en UTC.
 on:
   schedule:
-    - cron: '12,32,52 6-9 * * *'
-    - cron: '7,27,47 14-18 * * *'
+    - cron: '32,52 7-9 * * *'
+    - cron: '2,22,42 16-19 * * *'
   workflow_dispatch:
     inputs:
       quoi:
@@ -27,8 +27,8 @@ jobs:
         run: |
           h=$((10#$(TZ=Europe/Paris date +%H%M))); q="$DEMANDE"
           if [ -z "$q" ]; then
-            if [ $h -ge 810 ] && [ $h -lt 1100 ]; then q=matin; fi
-            if [ $h -ge 1645 ] && [ $h -lt 2000 ]; then q=jour; fi
+            if [ $h -ge 930 ] && [ $h -lt 1100 ]; then q=matin; fi
+            if [ $h -ge 1800 ] && [ $h -lt 2100 ]; then q=jour; fi
           fi
           echo "Heure de Paris : $h. Créneau : ${q:-aucun}."
           echo "quoi=$q" >> "$GITHUB_OUTPUT"

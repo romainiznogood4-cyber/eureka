@@ -78,7 +78,7 @@ export default {
     return dit({ erreur: 'inconnu' }, 404);
   },
   async scheduled(e, env) {
-    const { jour, h } = paris(new Date(e.scheduledTime)), quoi = h === 8 ? 'matin' : h === 16 ? 'jour' : '';
+    const { jour, h } = paris(new Date(e.scheduledTime)), quoi = h === 9 ? 'matin' : h === 18 ? 'jour' : '';
     if (quoi) console.log(quoi, JSON.stringify(await env.CARNET.get(env.CARNET.idFromName('eureka')).tournee(quoi, jour)));
   },
 };
