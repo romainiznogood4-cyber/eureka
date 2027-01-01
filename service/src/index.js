@@ -1,7 +1,13 @@
-// EURÉKA ! le service d'envoi. Il ne connaît que des adresses de notification, jamais de nom ni de progression.
+// EURÉKA ! le service d'envoi. Pour les notifications, il ne connaît que des adresses, jamais de nom ni de progression.
+// Il porte aussi la page des testeurs (/testeurs) et garde leurs retours, lus par romain seul (/reponses).
 import { DurableObject } from 'cloudflare:workers';
+import TESTEURS from './testeurs.html';
+import REPONSES from './reponses.html';
 const HOTES = [/^web\.push\.apple\.com$/, /^fcm\.googleapis\.com$/, /^updates\.push\.services\.mozilla\.com$/, /^[\w-]+\.notify\.windows\.com$/];
 const PLACES = 50;
+// Empreinte de la clé de lecture des retours ; la clé elle-même n'est pas ici, car le dépôt est public
+const LECTEUR = 'db5f16786c728f2de4ae8b33f79ad993096222afa400c3391c49538cbd0452da';
+const CHAMPS = { prenom: 40, plu: 2000, ennuye: 2000, modif: 2000, reco: 2000, sujets: 2000 }, RETOURS = 200;
 const enc = new TextEncoder();
 const b64 = u => btoa(String.fromCharCode(...new Uint8Array(u))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 const oct = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
@@ -59,12 +65,39 @@ export class Carnet extends DurableObject {
     }));
     await this.ctx.storage.put('b:' + quoi, b); return b;
   }
+  async retour(id, r) {
+    const k = 'r:' + id;
+    if (!await this.ctx.storage.get(k) && (await this.ctx.storage.list({ prefix: 'r:' })).size >= RETOURS) return { erreur: 'complet' };
+    await this.ctx.storage.put(k, { ...r, le: new Date().toISOString() }); return { ok: true };
+  }
+  async retours() { return [...await this.ctx.storage.list({ prefix: 'r:' })].map(([k, r]) => ({ id: k.slice(2), ...r })).sort((a, b) => a.le < b.le ? 1 : -1) }
+  async oublie(id) { return { ok: await this.ctx.storage.delete('r:' + id) } }
   async etat() { return { appareils: (await this.ctx.storage.list({ prefix: 'a:' })).size, matin: await this.ctx.storage.get('b:matin') ?? null, jour: await this.ctx.storage.get('b:jour') ?? null } }
 }
 const valide = a => { try { const u = new URL(a.endpoint); return u.protocol === 'https:' && !u.port && a.endpoint.length < 1000 && HOTES.some(h => h.test(u.hostname)) && oct(a.keys.p256dh).length === 65 && oct(a.keys.auth).length === 16 } catch { return false } };
+const lecteur = async q => [...new Uint8Array(await crypto.subtle.digest('SHA-256', enc.encode((q.headers.get('authorization') || '').replace(/^Bearer /, ''))))].map(x => x.toString(16).padStart(2, '0')).join('') === LECTEUR;
+const page = t => new Response(t, { headers: { 'content-type': 'text/html; charset=utf-8', 'Cache-Control': 'no-cache', 'Referrer-Policy': 'no-referrer', 'X-Content-Type-Options': 'nosniff', 'Content-Security-Policy': "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'" } });
+// Les retours des testeurs : tout le monde peut en écrire un, seul romain peut les lire ou en supprimer
+const retours = async (q, c) => {
+  const u = new URL(q.url), dit = (x, s = 200) => Response.json(x, { status: s, headers: { 'Cache-Control': 'no-store' } });
+  if (q.method === 'POST') {
+    if (q.headers.get('Origin') !== u.origin) return dit({ erreur: 'origine' }, 403);
+    let d; try { const t = await q.text(); if (t.length > 40000) throw 0; d = JSON.parse(t) } catch { return dit({ erreur: 'illisible' }, 400) }
+    const r = Object.fromEntries(Object.entries(CHAMPS).map(([k, n]) => [k, String(d?.[k] ?? '').trim().slice(0, n)]));
+    if (!/^[0-9a-f]{32}$/.test(d?.id) || !r.prenom || !Object.keys(CHAMPS).some(k => k !== 'prenom' && r[k])) return dit({ erreur: 'incomplet' }, 400);
+    const j = await c.retour(d.id, r); return dit(j, j.ok ? 200 : 503);
+  }
+  if (!await lecteur(q)) return dit({ erreur: 'clé' }, 403);
+  if (q.method === 'GET') return dit({ retours: await c.retours() });
+  if (q.method === 'DELETE') return dit(await c.oublie(u.searchParams.get('id')));
+  return dit({ erreur: 'inconnu' }, 404);
+};
 export default {
   async fetch(q, env) {
     const c = env.CARNET.get(env.CARNET.idFromName('eureka')), o = new URL(env.SITE).origin, h = { 'Access-Control-Allow-Origin': o, 'Access-Control-Allow-Headers': 'content-type', 'Access-Control-Max-Age': '86400', 'Cache-Control': 'no-store', Vary: 'Origin' }, dit = (x, s = 200) => Response.json(x, { status: s, headers: h }), p = new URL(q.url).pathname;
+    if (q.method === 'GET' && p === '/testeurs') return page(TESTEURS);
+    if (q.method === 'GET' && p === '/reponses') return page(REPONSES);
+    if (p === '/retours') return retours(q, c);
     if (q.method === 'OPTIONS') return new Response(null, { status: 204, headers: h });
     if (q.method === 'GET' && p === '/cle') return dit({ cle: await c.publique() });
     if (q.method === 'GET' && (p === '/' || p === '/etat')) return dit(await c.etat());
