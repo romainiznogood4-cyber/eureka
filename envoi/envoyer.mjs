@@ -9,5 +9,5 @@ const insiste=async f=>{for(let n=1;;n++)try{return await f()}catch(e){if(n===3|
 let rate=0;
 for(const [n,c] of codes.entries()){try{const d=JSON.parse(Buffer.from(c.replace(/^"|"$/g,''),'base64').toString());
 const r=await insiste(()=>webpush.sendNotification({endpoint:d.e,keys:d.k},msg,{TTL:6*3600,urgency:'high',vapidDetails:{subject:site,publicKey:d.p,privateKey:d.s}}));console.log(`Appareil ${n+1} : envoyé (${r.statusCode}).`)}
-catch(e){rate++;console.log(`::error::Appareil ${n+1} : ${e.statusCode===404||e.statusCode===410?'abonnement expiré, réactive les notifications dans l\'appli et remplace le code':e.statusCode?'refus '+e.statusCode:'code ABONNEMENT illisible'}.`)}}
+catch(e){if(e.statusCode===404||e.statusCode===410){console.log(`::notice::Appareil ${n+1} : abonnement arrêté (passé au nouvel envoi, ou notifications coupées).`);continue}rate++;console.log(`::error::Appareil ${n+1} : ${e.statusCode===404||e.statusCode===410?'abonnement expiré, réactive les notifications dans l\'appli et remplace le code':e.statusCode?'refus '+e.statusCode:'code ABONNEMENT illisible'}.`)}}
 process.exit(rate?1:0);

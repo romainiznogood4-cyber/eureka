@@ -4779,7 +4779,9 @@ document.getElementById('m').addEventListener('click',e=>{const r=e.target.close
 // ---------- Version à installer sur le téléphone : installation, notifications, sauvegarde, mises à jour ----------
 // Lu seulement par web/index.html. Dans la page Claude, WEB vaut null.
 const WEB=(()=>{
-const VERSION='4aadc00e4b',COD='eureka-abonnement',AG='eureka-agenda',VUS='eureka-matins';
+// Adresse du service d'envoi (dossier service/). Vide : seuls les appareils déjà reliés par GitHub reçoivent des notifications.
+const SERVICE='',SRV='eureka-service';
+const VERSION='0e4a46ccfd',COD='eureka-abonnement',AG='eureka-agenda',VUS='eureka-matins';
 const lit=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},ecrit=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
 const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 const installee=()=>navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
@@ -4799,37 +4801,50 @@ const arrive=(n,i)=>{if(M.ouvert())return;$('oq')?.remove();ferme();quitte();
 if(n==='q'){const q=BQ[i]?i:tirer(),T=M.etat();if(!(T.O.v||[]).includes(q)){T.O={...T.O,v:[...(T.O.v||[]),q],u:Date.now()};M.garder()}return repondre(q)}
 if(n==='bilan'||dow(auj())===0&&!M.dus().length)return aller('bilan');if(M.enCours())return aller('jour');seance()};
 // ---------- Réglages affichés sur l'accueil ----------
-const section=()=>{const c=lit(COD,null),p=permis()?Notification.permission:'';
-return `<section class="bloc"><h2>Notifications</h2><p class="petit">Le matin, une question intrigante. L'après-midi, ta leçon du jour.</p>${!permis()?`<p class="petit">${ios&&!installee()?'Installe d\'abord l\'appli sur ton écran d\'accueil.':'Cet appareil ne les permet pas.'}</p>`
-:p==='denied'?'<p>Elles sont refusées. Sur ton iPhone, ouvre Réglages, Notifications, EURÉKA !, puis autorise-les.</p>'
-:p==='granted'&&c?'<div class="deuxB"><button class="sec" data-w="essai">Faire un essai</button><button class="sec" data-w="code">Revoir mon code</button></div>'
-:'<button class="go" style="margin-top:12px" data-w="activer">Activer les notifications</button>'}<p class="petit" id="wmsg" role="status"></p></section>
-<section class="bloc"><h2>Ta sauvegarde</h2><p class="petit">Ta progression vit sur cet appareil. Garde une copie de temps en temps, dans Fichiers par exemple.</p><div class="deuxB"><button class="sec" data-w="sauver">Garder une copie</button><button class="sec" data-w="reprendre">Reprendre une copie</button></div><p class="petit" id="wsv" role="status"></p></section>`};
+const android=/Android/.test(navigator.userAgent);let invite=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();invite=e;if(android&&!installee()&&!lit('eureka-plustard',0)&&!Object.keys(M.etat().L).length&&!M.ouvert()&&!$('inst'))pageInst();else if(ong==='jour'&&!M.ouvert())va(true)});
+addEventListener('appinstalled',()=>{invite=null;$('inst')&&vuInst();if(!M.ouvert())va(true)});
+const reglN=()=>{const p=permis()?Notification.permission:'',vieux=lit(COD,null),relie=p==='granted'&&lit(SRV,null);
+if(!permis())return `<p class="petit">${ios&&!installee()?'Installe d\'abord l\'appli sur ton écran d\'accueil.':ios?'Il faut un iPhone à jour : iOS 16.4 ou plus récent.':'Cet appareil ne les permet pas.'}</p>`;
+if(p==='denied')return `<p>Elles sont refusées. ${ios?'Sur ton iPhone, ouvre Réglages, Notifications, EURÉKA !, puis autorise-les.':'Autorise-les dans les réglages de ton téléphone ou de ton navigateur.'}</p>`;
+if(relie)return '<div class="deuxB"><button class="sec" data-w="essai">Faire un essai</button><button class="sec" data-w="arreter">Les arrêter</button></div>';
+if(p==='granted'&&vieux)return (SERVICE?'<button class="go" style="margin-top:12px" data-w="activer">Passer au nouvel envoi</button>':'')+'<div class="deuxB"><button class="sec" data-w="essai">Faire un essai</button><button class="sec" data-w="code">Revoir mon code</button></div>';
+return SERVICE?'<button class="go" style="margin-top:12px" data-w="activer">Activer les notifications</button>':'<p class="petit">Elles arrivent bientôt pour toi aussi. Tout le reste marche déjà.</p>'};
+const section=()=>`${invite&&!installee()?'<section class="bloc"><h2>Installer l\'appli</h2><p class="petit">Une icône sur ton écran, et ta progression reste la même.</p><button class="go" style="margin-top:12px" data-w="installer">Installer</button></section>':''}<section class="bloc"><h2>Notifications</h2><p class="petit">Le matin, une question intrigante. L'après-midi, ta leçon du jour.</p>${reglN()}<p class="petit" id="wmsg" role="status"></p></section>
+<section class="bloc"><h2>Ta sauvegarde</h2><p class="petit">Ta progression vit sur cet appareil. Garde une copie de temps en temps.</p><div class="deuxB"><button class="sec" data-w="sauver">Garder une copie</button><button class="sec" data-w="reprendre">Reprendre une copie</button></div><p class="petit" id="wsv" role="status"></p></section>`;
 const dire=(i,t)=>{const e=$(i);if(e)e.textContent=t};
 const b64=u=>btoa(String.fromCharCode(...new Uint8Array(u))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 const lienSecret=()=>{const u=location.hostname.match(/^(.+)\.github\.io$/)?.[1],r=location.pathname.split('/')[1];return u&&r?`https://github.com/${u}/${r}/settings/secrets/actions/new`:''};
 const fCode=()=>{const l=lienSecret();feuille('',`<h2 id="ft" style="padding-right:44px">Dernière étape</h2><p>Ce code relie ton téléphone à l'envoi des notifications. Garde-le pour toi.</p><ol class="pas"><li>Copie le code.<button class="go" data-w="copier">Copier le code</button></li><li>Ouvre la page des secrets, dans ton espace GitHub.${l?`<a class="lienB" href="${l}" target="_blank" rel="noopener">Ouvrir GitHub</a>`:''}</li><li>Dans « Name », écris <b>ABONNEMENT</b>. Dans « Secret », colle le code. Puis « Add secret ».</li></ol><p class="petit" id="wcop" role="status"></p>`)};
-// La clé d'envoi naît ici, sur l'appareil : elle ne passe que par ce code
+// Un seul geste : l'appareil demande la clé du service, s'abonne, puis lui donne son adresse de notification
+const appel=async(p,d)=>{const r=await fetch(SERVICE+p,d?{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(d)}:{cache:'no-store'});const j=await r.json();if(!r.ok||j.erreur)throw Error(j.erreur||r.status);return j};
+const relier=async accueil=>{const {cle}=await appel('/cle'),r=await navigator.serviceWorker.ready;let s=await r.pushManager.getSubscription();
+const meme=s&&s.options?.applicationServerKey&&b64(s.options.applicationServerKey)===cle;if(s&&!meme){await s.unsubscribe();s=null}
+s??=await r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:Uint8Array.from(atob(cle.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))});
+const o=s.toJSON(),j=await appel('/abonne',{endpoint:o.endpoint,keys:o.keys,accueil});ecrit(SRV,{e:o.endpoint,le:auj()});try{localStorage.removeItem(COD)}catch{}return j};
 const activer=async()=>{dire('wmsg','Un instant...');try{if(await Notification.requestPermission()!=='granted'){va(true);return dire('wmsg','Tu pourras les activer plus tard.')}
-const r=await navigator.serviceWorker.ready,k=await crypto.subtle.generateKey({name:'ECDSA',namedCurve:'P-256'},true,['sign','verify']),pub=await crypto.subtle.exportKey('raw',k.publicKey),j=await crypto.subtle.exportKey('jwk',k.privateKey);
-await(await r.pushManager.getSubscription())?.unsubscribe();const s=await r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:pub}),o=s.toJSON();
-ecrit(COD,btoa(JSON.stringify({e:o.endpoint,k:o.keys,p:b64(pub),s:j.d})));va(true);fCode()}catch(e){console.warn(e);dire('wmsg','Cela n\'a pas marché ('+(e.name||'erreur')+'). Vérifie ta connexion, puis réessaie.')}};
+const j=await relier(1);va(true);dire('wmsg',j.ok?'C\'est fait. Une notification de bienvenue arrive tout de suite.':'C\'est activé, mais la notification de bienvenue n\'est pas partie. Touche « Faire un essai ».')}catch(e){console.warn(e);va(true);dire('wmsg',e.message==='complet'?'Il n\'y a plus de place pour l\'instant.':'Cela n\'a pas marché. Vérifie ta connexion, puis réessaie.')}};
+const arreter=async()=>{try{const s=await(await navigator.serviceWorker.ready).pushManager.getSubscription(),e=s?.endpoint||lit(SRV,{}).e;await s?.unsubscribe();localStorage.removeItem(SRV);va(true);dire('wmsg','C\'est arrêté.');await appel('/desabonne',{endpoint:e})}catch(e){console.warn(e)}};
+// Une fois par jour, sans rien montrer : l'abonnement est-il toujours vivant ?
+const veille=async()=>{const v=lit(SRV,null);if(!SERVICE||!v||v.le===auj()||!permis()||Notification.permission!=='granted')return;try{await relier(0)}catch(e){console.warn('veille',e)}};
 const sauver=async()=>{const f=new File([JSON.stringify({eureka:1,le:auj(),S:M.etat()})],`eureka-${auj()}.json`,{type:'application/json'});
 try{if(ios&&navigator.canShare?.({files:[f]}))await navigator.share({files:[f]});else{const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5e3)}dire('wsv','Copie prête.')}catch(e){if(e.name!=='AbortError')dire('wsv','La copie n\'a pas marché. Réessaie.')}};
 const reprendre=()=>{const i=document.createElement('input');i.type='file';i.accept='.json,application/json';i.onchange=async()=>{let ok=false;try{ok=M.importer(JSON.parse(await i.files[0].text()).S)}catch{}va(true);dire('wsv',ok?'Ta progression est reprise.':'Ce fichier n\'est pas une copie d\'EURÉKA !.')};i.click()};
-const gestes=async g=>{if(g==='activer')return activer();if(g==='code')return fCode();if(g==='sauver')return sauver();if(g==='reprendre')return reprendre();
+const gestes=async g=>{if(g==='activer')return activer();if(g==='arreter')return arreter();
+if(g==='installer'){const i=invite;if(!i)return;invite=null;await i.prompt();await i.userChoice;vuInst();return va(true)}if(g==='code')return fCode();if(g==='sauver')return sauver();if(g==='reprendre')return reprendre();
 if(g==='copier'){try{await navigator.clipboard.writeText(lit(COD,''));dire('wcop','Code copié.')}catch{dire('wcop','La copie est refusée. Réessaie.')}return}
 if(g==='essai'){await agenda();const r=await navigator.serviceWorker.ready;r.active.postMessage({essai:1});return dire('wmsg','Elle arrive dans cinq secondes. Tu peux verrouiller ton téléphone.')}
-if(g==='quandmeme'){$('inst')?.remove();m.inert=nv.inert=false;gel()}};
+if(g==='quandmeme')vuInst()};
+const vuInst=()=>{ecrit('eureka-plustard',1);$('inst')?.remove();m.inert=nv.inert=false;gel()};
 // ---------- Installation ----------
-const pageInst=()=>{app.insertAdjacentHTML('beforeend',`<div id="inst" role="dialog" aria-modal="true" aria-labelledby="it" tabindex="-1"><img src="icones/icone-180.png" alt="" width="96" height="96"><h1 id="it">Installe EURÉKA !</h1><p>Trois gestes, et l'appli rejoint ton écran d'accueil.</p><ol class="pas"><li>Dans Safari, touche le bouton <b>Partager</b> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M7 11H5v10h14V11h-2"/></svg>. Si tu ne le vois pas, touche d'abord <b>•••</b>.</li><li>Choisis <b>Sur l'écran d'accueil</b>. Il faut parfois faire défiler la liste.</li><li>Touche <b>Ajouter</b>, puis ouvre EURÉKA ! depuis son icône.</li></ol><button class="sec" data-w="quandmeme">Juste jeter un œil ici</button><p class="petit">Ce que tu fais ici ne suit pas dans l'appli installée.</p></div>`);$('oq')?.remove();m.inert=nv.inert=true;$('inst').focus()};
+const pageInst=()=>{app.insertAdjacentHTML('beforeend',`<div id="inst" role="dialog" aria-modal="true" aria-labelledby="it" tabindex="-1"><img src="icones/icone-180.png" alt="" width="96" height="96"><h1 id="it">Installe EURÉKA !</h1><p>${android?'Un geste':'Trois gestes'}, et l'appli rejoint ton écran d'accueil.</p>${android?`<button class="go" style="margin-top:20px" data-w="installer">Installer</button><button class="sec" data-w="quandmeme">Plus tard</button>`:`<ol class="pas"><li>Dans Safari, touche le bouton <b>Partager</b> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M7 11H5v10h14V11h-2"/></svg>. Si tu ne le vois pas, touche d'abord <b>•••</b>.</li><li>Choisis <b>Sur l'écran d'accueil</b>. Il faut parfois faire défiler la liste.</li><li>Touche <b>Ajouter</b>, puis ouvre EURÉKA ! depuis son icône.</li></ol><button class="sec" data-w="quandmeme">Juste jeter un œil ici</button><p class="petit">Ce que tu fais ici ne suit pas dans l'appli installée.</p>`}</div>`);$('oq')?.remove();m.inert=nv.inert=true;$('inst').focus()};
 // ---------- Mises à jour : vérifiées au retour dans l'appli, jamais pendant une leçon ----------
 let verif=0;const maj_=async()=>{if(Date.now()-verif<6e4)return;verif=Date.now();try{const v=(await(await fetch('version.json',{cache:'no-store'})).json()).v;if(v&&v!==VERSION&&!M.ouvert()&&!$('f')&&!$('pe')&&!$('inst'))location.reload()}catch{}};
 const pret=()=>{if(arrivee){const q=new URLSearchParams(location.search).get('i');try{history.replaceState(null,'',location.pathname)}catch{}arrive(arrivee,q)}
 else if(ios&&!installee())pageInst();
 agenda();navigator.storage?.persist?.().catch(()=>{});
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(e=>console.warn('sw',e));navigator.serviceWorker.addEventListener('message',e=>{if(e.data?.n)arrive(e.data.n,e.data.i)})}
-document.addEventListener('visibilitychange',()=>{agenda();if(!document.hidden)maj_()})};
+veille();document.addEventListener('visibilitychange',()=>{agenda();if(!document.hidden){maj_();veille()}})};
 return {section,gestes,pret,agenda,arrivee}})();
 
 // ---------- EURÉKA ! la coquille : ouverture, accueil, calendrier, sujets, frise, dimanche ----------
