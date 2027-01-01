@@ -1,32 +1,65 @@
 name: Notifications
+# GitHub saute ou retarde souvent un horaire : on essaie plusieurs fois par créneau,
+# et la première réussite bloque les suivantes jusqu'au lendemain. Horaires en UTC.
 on:
   schedule:
-    - cron: '12 8 * * *'
-      timezone: 'Europe/Paris'
-    - cron: '47 16 * * *'
-      timezone: 'Europe/Paris'
+    - cron: '12,32,52 6-9 * * *'
+    - cron: '7,27,47 14-18 * * *'
   workflow_dispatch:
     inputs:
       quoi:
-        description: Notification à envoyer
+        description: Notification à envoyer tout de suite
         type: choice
         options: [matin, jour]
 permissions:
   contents: read
+concurrency:
+  group: notifications
+  cancel-in-progress: false
 jobs:
   envoyer:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - id: choix
+        env:
+          DEMANDE: ${{ inputs.quoi }}
+        run: |
+          h=$((10#$(TZ=Europe/Paris date +%H%M))); q="$DEMANDE"
+          if [ -z "$q" ]; then
+            if [ $h -ge 810 ] && [ $h -lt 1100 ]; then q=matin; fi
+            if [ $h -ge 1645 ] && [ $h -lt 2000 ]; then q=jour; fi
+          fi
+          echo "Heure de Paris : $h. Créneau : ${q:-aucun}."
+          echo "quoi=$q" >> "$GITHUB_OUTPUT"
+          echo "cle=envoi-$q-$(TZ=Europe/Paris date +%F)" >> "$GITHUB_OUTPUT"
+      - id: deja
+        if: steps.choix.outputs.quoi != ''
+        uses: actions/cache/restore@v4
         with:
-          node-version: 22
-      - run: npm install --no-save --ignore-scripts web-push@3.6.7
+          path: .envoye
+          key: ${{ steps.choix.outputs.cle }}
+      - id: partir
+        if: steps.choix.outputs.quoi != '' && (steps.deja.outputs.cache-hit != 'true' || inputs.quoi != '')
+        run: echo "oui=1" >> "$GITHUB_OUTPUT"
+      - if: steps.partir.outputs.oui == '1'
+        uses: actions/checkout@v4
+      - if: steps.partir.outputs.oui == '1'
+        run: npm install --no-save --ignore-scripts web-push@3.6.7
         working-directory: envoi
-      - run: node envoyer.mjs
+      - id: envoi
+        if: steps.partir.outputs.oui == '1'
+        run: node envoyer.mjs
         working-directory: envoi
         env:
           ABONNEMENT: ${{ secrets.ABONNEMENT }}
-          QUOI: ${{ inputs.quoi || (github.event.schedule == '12 8 * * *' && 'matin' || 'jour') }}
+          QUOI: ${{ steps.choix.outputs.quoi }}
           SITE: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
+      # Noté même après un refus, pour ne pas insister toute la journée
+      - if: always() && (steps.envoi.outcome == 'success' || steps.envoi.outcome == 'failure') && steps.deja.outputs.cache-hit != 'true'
+        run: date > .envoye
+      - if: always() && (steps.envoi.outcome == 'success' || steps.envoi.outcome == 'failure') && steps.deja.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: .envoye
+          key: ${{ steps.choix.outputs.cle }}
