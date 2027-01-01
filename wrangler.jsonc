@@ -1,6 +1,7 @@
 {
-  "name": "eureka-notifications",
-  "main": "src/index.js",
+  // Service d'envoi des notifications, relié au Worker « eureka » de Cloudflare : chaque push sur main le redéploie. Sans effet sur GitHub Pages.
+  "name": "eureka",
+  "main": "service/src/index.js",
   "compatibility_date": "2026-12-01",
   "workers_dev": true,
   "vars": { "SITE": "https://romainiznogood4-cyber.github.io/eureka/" },
