@@ -1,10 +1,6 @@
 name: Notifications
-# GitHub saute ou retarde souvent un horaire : on essaie plusieurs fois par créneau,
-# et la première réussite bloque les suivantes jusqu'au lendemain. Horaires en UTC.
+# Ancien envoi, gardé en secours et lancé à la main seulement. L'envoi automatique est dans service/.
 on:
-  schedule:
-    - cron: '32,52 7-9 * * *'
-    - cron: '2,22,42 16-19 * * *'
   workflow_dispatch:
     inputs:
       quoi:
