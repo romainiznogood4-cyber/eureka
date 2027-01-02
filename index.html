@@ -1113,6 +1113,7 @@ dialog.E .go{margin-top:14px}
 .E .zci small{font-size:13px;line-height:1.25}
 }
 .E .z-feu .zsc,.E .z-rideau .zsc{clip-path:inset(-300px -60px 0)}
+.E .bulle>small:last-child{margin:3px 0 0}
 /* Boutons : ils s'enfoncent puis rebondissent */
 .A button,.E button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .A .go,.E .go{position:relative;box-shadow:0 5px 0 color-mix(in srgb,var(--act),#000 32%);margin-bottom:5px;transition:transform .09s,box-shadow .09s}
@@ -5331,7 +5332,7 @@ const M=(()=>{
 const HUM={content:'lève les bras de joie',sourcil:'croise les bras, pas content',pari:'lève un doigt, malicieux',jubile:'jubile',vexe:'boude',aide:'te donne un indice',calme:'attend',dort:'dort'};
 const sj=k=>SJ[k.split(':')[0]],no=k=>+k.split(':')[1],lc=k=>sj(k).LEC[no(k)],ide=k=>k.split(':')[0];
 const perso=(s,m,j,c='',vb='-100 -92 200 186')=>`<svg class="${c}" viewBox="${vb}" role="img" aria-label="${s.qui}, ${HUM[m]}">${s.perso(m,j)}</svg>`;
-const bulle=t=>`<div class="bulle"><small>Pour rire</small>« ${t} »</div>`;
+const bulle=t=>`<div class="bulle">« ${t} »*<small>* Réplique inventée</small></div>`;
 const PAS=[3,7,21],PLAFOND=10,PARL=3,MAXL=Math.floor(PLAFOND/PARL);
 // ---------- État gardé : S (progression, synchronisée) et X (écran en cours, sur l'appareil) ----------
 /* L leçons apprises, P paris, sec secrets, H histoires, su sujets suivis, A dernière activité par sujet, O questions d'ouverture vues, J révisions par jour, D trophées de duel {n fois, d dernier jour} */
@@ -6118,7 +6119,7 @@ return {bloc,ouvre:(i,f)=>ouvre(i,adversaires().map(x=>x.i),f),ferme,secret:text
 const WEB=(()=>{
 // Adresse du service d'envoi (dossier service/). Vide : seuls les appareils déjà reliés par GitHub reçoivent des notifications.
 const SERVICE='https://eureka.romainiznogood4.workers.dev',SRV='eureka-service';
-const VERSION='45dbf516be',COD='eureka-abonnement',AG='eureka-agenda';
+const VERSION='cb743e34f2',COD='eureka-abonnement',AG='eureka-agenda';
 const lit=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},ecrit=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
 const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 const installee=()=>navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
