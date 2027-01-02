@@ -1046,6 +1046,7 @@ const nomL=(n,i)=>{const t=n.trim()||'Ton appli';let k=0;return `<div class="oqn
 const pageQ=(i,n)=>`<div class="oqi">${grandeIll(i)}</div>${nomL(n,i)}<div class="oqb"><h2>${typo(BQ[i][0]).replace(/[^\s>]+-(?:il|ils|elle|elles|tu|on)(?![\wé])|micro-ondes/g,x=>`<span style="white-space:nowrap">${x}</span>`)}</h2></div><button class="oqg" data-oq="rep">Voir la réponse</button><button class="oqa" data-oq="acc">Aller à l'accueil</button>`;
 const ER=[['Antiquité','jusqu\'en 476',-9999,476,'#f0cf9c',NU,'grecs'],['Moyen Âge','476 à 1492',476,1492,'#dfe4f6',NU,'islam'],['Temps modernes','1492 à 1789',1492,1789,'#eeb98a',NU,'spinoza'],['XIXe siècle','1789 à 1914',1789,1914,'#8aa0dc',NU,'hugo'],['XXe siècle','1914 à 2000',1914,2001,'#2742b8','#fff','wwii']];
 
+const ORDREQ=["hugo", "camus", "islam", "echaf", "cerveau", "foot", "france", "micro", "spinoza", "freud", "wwii", "avion", "egypte", "usa", "proces", "gps", "corps", "revolution", "israel", "pont", "poetes", "ue", "vin", "frigo", "rome", "espion", "napoleon", "wc", "ferrari", "nietzsche", "grecs", "serrure", "gg", "montre", "froide", "asc", "judaisme", "christianisme", "espace", "qr"];
 // ---------- Les sujets écrits ----------
 const SJ={};
 SJ.ferrari=(()=>{
@@ -4781,20 +4782,18 @@ document.getElementById('m').addEventListener('click',e=>{const r=e.target.close
 const WEB=(()=>{
 // Adresse du service d'envoi (dossier service/). Vide : seuls les appareils déjà reliés par GitHub reçoivent des notifications.
 const SERVICE='https://eureka.romainiznogood4.workers.dev',SRV='eureka-service';
-const VERSION='a6fff78003',COD='eureka-abonnement',AG='eureka-agenda',VUS='eureka-matins';
+const VERSION='b245a4b250',COD='eureka-abonnement',AG='eureka-agenda';
 const lit=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},ecrit=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
 const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 const installee=()=>navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
 const arrivee=new URLSearchParams(location.search).get('n');
 const permis=()=>'Notification' in window&&'PushManager' in window&&'serviceWorker' in navigator;
 // Ce que le téléphone lit quand une notification arrive, même appli fermée
-const hache=s=>{let h=7;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619)>>>0;return h};
-const agenda=async()=>{try{const t=auj(),vus=lit(VUS,{}),T=M.etat(),p=M.prochaine(),fait=M.faitsLe(t).length>0&&p?.j!==t;
-const matins=Object.fromEntries(Object.entries(vus).filter(([k])=>k<=t&&k>plus(t,-35))),pris=new Set([...Object.values(matins),...(T.O.v||[])]);
-if(!matins[t])matins[t]=vus[t];
-for(let n=0;n<22;n++){const k=plus(t,n);if(matins[k]&&BQ[matins[k]])continue;const obj=da(k).getDate()%2,ok=i=>obj?!S[i]:S[i]&&!etatS(i),tri=l=>l.sort((a,b)=>hache(k+a)-hache(k+b));const i=tri(IDQ.filter(i=>ok(i)&&!pris.has(i)))[0]||tri(IDQ.filter(i=>!pris.has(i)))[0]||tri([...IDQ])[0];matins[k]=i;pris.add(i)}
-ecrit(VUS,matins);
-const a={jour:t,fait,suite:p?[nL(p.k),SJ[sid(p.k)].nom]:null,matins:Object.fromEntries(Object.entries(matins).map(([k,i])=>[k,[i,BQ[i][0]]]))};
+// La question du matin est la même pour tous : le service d'envoi suit le même ordre (service/src/questions.js, écrit par build.py)
+const duMatin=k=>ORDREQ[((Math.round(Date.parse(k+'T00:00Z')/864e5)%ORDREQ.length)+ORDREQ.length)%ORDREQ.length];
+const agenda=async()=>{try{const t=auj(),p=M.prochaine(),fait=M.faitsLe(t).length>0&&p?.j!==t;
+const matins=Object.fromEntries(Array.from({length:30},(_,n)=>plus(t,n)).map(k=>[k,[duMatin(k),BQ[duMatin(k)][0]]]));
+const a={jour:t,fait,suite:p?[nL(p.k),SJ[sid(p.k)].nom]:null,matins};
 if('caches' in window)await(await caches.open(AG)).put('agenda.json',new Response(JSON.stringify(a),{headers:{'content-type':'application/json'}}))}catch(e){console.warn('agenda',e)}};
 // Arrivée par une notification : droit à la réponse, ou droit à la séance
 const arrive=(n,i)=>{if(M.ouvert())return;$('oq')?.remove();ferme();quitte();

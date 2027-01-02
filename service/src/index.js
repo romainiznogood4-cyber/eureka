@@ -1,6 +1,7 @@
 // EURÉKA ! le service d'envoi. Pour les notifications, il ne connaît que des adresses, jamais de nom ni de progression.
 // Il porte aussi la page des testeurs (/testeurs) et garde leurs retours, lus par romain seul (/reponses).
 import { DurableObject } from 'cloudflare:workers';
+import { QUESTIONS } from './questions.js';
 import TESTEURS from './testeurs.html';
 import REPONSES from './reponses.html';
 const HOTES = [/^web\.push\.apple\.com$/, /^fcm\.googleapis\.com$/, /^updates\.push\.services\.mozilla\.com$/, /^[\w-]+\.notify\.windows\.com$/];
@@ -24,7 +25,15 @@ const chiffre = async (texte, keys) => {
   const c = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv: nonce }, await crypto.subtle.importKey('raw', cek, 'AES-GCM', false, ['encrypt']), colle(enc.encode(texte), new Uint8Array([2]))));
   return colle(sel, new Uint8Array([0, 0, 16, 0, 65]), mien, c);
 };
-const TEXTE = { matin: ['Une question intrigante t\'attend.', '?n=q'], jour: ['Ta leçon du jour t\'attend.', '?n=jour'], bienvenue: ['C\'est bon, les notifications marchent.', ''] };
+// Le texte envoyé doit être bon tel quel : l'iPhone peut l'afficher sans passer par l'appli.
+// « seul » : il est toujours affiché tel quel. Sinon (18 h), l'appli peut le remplacer par le titre de la leçon.
+const texte = (quoi, jour) => {
+  if (quoi === 'bienvenue') return { title: 'C\'est bon, les notifications marchent.', u: '' };
+  const n = Date.parse(jour + 'T00:00Z') / 864e5;
+  if (quoi === 'matin') { const [i, q] = QUESTIONS[n % QUESTIONS.length]; return { title: q, u: '?n=q&i=' + i, seul: true } }
+  if (new Date(n * 864e5).getUTCDay() === 0) return { title: 'Ton bilan de la semaine est prêt.', u: '?n=bilan' };
+  return { title: 'C\'est l\'heure de ta leçon du jour.', body: 'Quelques minutes, et ta frise grandit.', u: '?n=jour' };
+};
 
 // Un seul carnet pour tout le service : la clé d'envoi, les abonnements, ce qui est déjà parti
 export class Carnet extends DurableObject {
@@ -36,12 +45,12 @@ export class Carnet extends DurableObject {
     });
   }
   async publique() { return (await this.cle()).pub }
-  async envoie(a, quoi) {
+  async envoie(a, quoi, jour) {
     const k = await this.cle(), t = enc.encode(JSON.stringify({ typ: 'JWT', alg: 'ES256' })), c = enc.encode(JSON.stringify({ aud: new URL(a.endpoint).origin, exp: Math.floor(Date.now() / 1000) + 12 * 3600, sub: this.env.SITE }));
     const j = `${b64(t)}.${b64(c)}`, s = await crypto.subtle.sign({ name: 'ECDSA', hash: 'SHA-256' }, await crypto.subtle.importKey('jwk', k.jwk, { name: 'ECDSA', namedCurve: 'P-256' }, false, ['sign']), enc.encode(j));
-    const [title, u] = TEXTE[quoi];
+    const { title, body, u, seul } = texte(quoi, jour);
     try {
-      const r = await fetch(a.endpoint, { method: 'POST', redirect: 'manual', headers: { Authorization: `vapid t=${j}.${b64(s)}, k=${k.pub}`, 'Content-Encoding': 'aes128gcm', 'Content-Type': 'application/octet-stream', TTL: '21600', Urgency: 'high' }, body: await chiffre(JSON.stringify({ web_push: 8030, mutable: true, notification: { title, lang: 'fr', tag: quoi, navigate: this.env.SITE + u } }), a.keys) });
+      const r = await fetch(a.endpoint, { method: 'POST', redirect: 'manual', headers: { Authorization: `vapid t=${j}.${b64(s)}, k=${k.pub}`, 'Content-Encoding': 'aes128gcm', 'Content-Type': 'application/octet-stream', TTL: '21600', Urgency: 'high' }, body: await chiffre(JSON.stringify({ web_push: 8030, mutable: !seul, notification: { title, body, lang: 'fr', tag: quoi, navigate: this.env.SITE + u } }), a.keys) });
       await r.body?.cancel(); return r.status;
     } catch { return 0 }
   }
@@ -58,7 +67,7 @@ export class Carnet extends DurableObject {
     const l = [...await this.ctx.storage.list({ prefix: 'a:' })].filter(([, a]) => a[quoi] !== jour), b = { jour, recus: 0, partis: 0, rates: 0, a: new Date().toISOString(), ...(await this.ctx.storage.get('b:' + quoi)) };
     if (b.jour !== jour) Object.assign(b, { jour, recus: 0, partis: 0, rates: 0 }); b.a = new Date().toISOString();
     await Promise.all(l.map(async ([id, a]) => {
-      const s = await this.envoie(a, quoi);
+      const s = await this.envoie(a, quoi, jour);
       if (s >= 200 && s < 300) { b.recus++; await this.ctx.storage.put(id, { ...a, [quoi]: jour }) }
       else if (s === 404 || s === 410) { b.partis++; await this.ctx.storage.delete(id) }
       else { b.rates++; console.log('refus', s) }
