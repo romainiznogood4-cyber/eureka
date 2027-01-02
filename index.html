@@ -754,6 +754,21 @@ dialog.E .go{margin-top:14px}
 .E .fiche dd,.E dl.gens dd{margin:0 0 10px;font-size:16px;line-height:1.4}
 .E dl.gens{display:block}
 .E .lien{color:inherit}
+.E .lecture b{color:var(--act)}
+.E .lecture mark{background:light-dark(#ffe08a,#5a4a12);color:inherit;padding:.06em .16em;margin:0 -.1em;border-radius:5px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.E .lecture mark b,.E .lecture mark .nom{color:inherit}
+.E .story{cursor:pointer;touch-action:pan-y pinch-zoom;-webkit-tap-highlight-color:transparent;display:flow-root}
+.E .story .suite{display:block;position:sticky;bottom:-24px;height:60px;margin:-60px -20px 0;pointer-events:none;opacity:0;transition:opacity .2s;background:linear-gradient(transparent,var(--bg))}
+.E .story.encore .suite{opacity:1}
+.E footer.nue{padding:0;border:0;height:0}
+.E .suiv{position:absolute;right:16px;bottom:16px;width:auto;opacity:0;pointer-events:none}
+.E .suiv:focus-visible{opacity:1;pointer-events:auto}
+.E .astuce{display:flex;justify-content:space-between;gap:12px;margin:0;font-weight:700;font-size:15px;color:var(--act)}
+.E .astuce span{white-space:nowrap;display:flex;align-items:center;gap:4px}
+.E footer .plus{display:block;margin-top:8px}
+.E footer.ko .duo{grid-template-columns:.8fr 1.2fr}
+.E footer.ko .duo button{padding-left:8px;padding-right:8px}
+.E footer.ko>p{max-height:34dvh;overflow-y:auto}
 .calme *,.calme *::before,.calme *::after{animation:none!important;transition:none!important}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .A .pas{margin:14px 0 0;padding:0;list-style:none;counter-reset:p;display:grid;gap:16px}
@@ -4463,6 +4478,442 @@ Q:[
 src:[['HowStuffWorks, la serrure à goupilles (en anglais)','https://home.howstuffworks.com/home-improvement/household-safety/lock-picking.htm/printable'],['Encyclopedia.com, « Lock and Key » : Khorsabad, Rome, Bramah, Yale (en anglais)','https://www.encyclopedia.com/science/encyclopedias-almanacs-transcripts-and-maps/lock-and-key-0'],['Linda Hall Library, Alfred Hobbs et la serrure de Bramah (en anglais)','https://www.lindahall.org/about/news/scientist-of-the-day/alfred-charles-hobbs/'],['Wikipédia, la serrure à goupilles : date discutée de Khorsabad (en anglais)','https://en.wikipedia.org/wiki/Pin_tumbler_lock']]});
 
 })();
+const PLUS={};
+// Pour chaque leçon : s = la phrase surlignée de chaque page, d = l'explication en plus après une erreur (dans l'ordre des questions)
+Object.assign(PLUS,{
+'ferrari:1':{s:["Les papiers officiels indiquent donc le 20.","toute sa vie, il saura raconter sa propre histoire","la famille a perdu ses deux piliers","cinquante ans plus tard, c'est Fiat qui paiera pour entrer chez Ferrari","il apprend à sentir une machine et à expliquer un défaut","En trois ans, il est passé de l'hôpital à la ligne de départ.","il est entré par la petite porte, en conduisant les voitures des autres"],
+d:["Il serait donc né le 18, mais déclaré le 20. Pour t'en souvenir : en plein mois de février, c'est la neige qui bloque la route.",
+"Turin est la ville de Fiat, et c'est à Milan qu'il deviendra essayeur. Modène, c'est sa maison, et l'usine restera toujours tout près.",
+"À cette époque, une voiture est rare, bruyante et dangereuse. Pour un enfant, les pilotes sont des héros : l'envie naît là, pas à l'école.",
+"Turin est la capitale italienne de l'automobile, et Fiat y est chez elle. Garde ce refus en tête : cinquante ans plus tard, Fiat paiera pour entrer chez Ferrari.",
+"L'essayeur roule, écoute et note ce qui vibre ou casse, pour que d'autres le réparent. Le client, lui, reçoit une voiture déjà éprouvée.",
+"Raconte-toi l'histoire : l'enfant rêve, la famille est frappée par le deuil, Fiat dit non, et il court enfin.",
+"Le piège, c'est qu'il y a deux Alfredo : le père et le frère aîné. Celui qui dirige l'atelier et emmène les garçons à Bologne, c'est le père.",
+"L'atelier vient de son père, les mots viennent du journal, l'oreille vient de l'essai. Le refus de Fiat, lui, donne l'envie de gagner.",
+"Pars de sa naissance en 1898 et ajoute : dix ans pour la course de Bologne, 18 ans pour les deuils, 21 ans pour son premier départ.",
+"On part l'un après l'autre et on grimpe. Il n'y a personne à doubler : le seul adversaire, c'est le chronomètre."]},
+'ferrari:2':{s:["il cherche où il peut être le premier. Ce sera dans l'organisation","lui propose de mettre le cheval de son fils sur ses voitures","À cette date, Ferrari n'a encore construit aucune voiture.","La Scuderia s'occupe de tout : préparer la voiture, la transporter, la réparer.","Le pneu de l'Allemand en tête éclate, et Nuvolari gagne.","Il ne lui manque plus que ses propres voitures."],
+d:["Baracca est l'aviateur, pas un pilote de course. Son cheval noir cabré rappelle qu'il a d'abord été cavalier.",
+"L'écusson réunit deux histoires : le cheval d'un héros national et la couleur d'une ville. Alfa Romeo n'y est pour rien.",
+"Le piège : à cette époque, Ferrari ne fabrique encore aucune voiture. Son écurie fait courir celles d'Alfa Romeo.",
+"Ses clients sont riches, ils ont déjà leur Alfa Romeo. Ce qu'ils achètent, c'est le plaisir de courir sans les soucis.",
+"L'idée du cheval vient en 1923, mais il n'apparaît en course qu'en 1932, neuf ans plus tard. Entre les deux, il crée la Scuderia.",
+"C'est un circuit allemand, face à neuf voitures allemandes plus modernes. Voilà pourquoi cette victoire est restée célèbre.",
+"Les organisateurs étaient sûrs de voir gagner une voiture allemande. Ils n'avaient donc rien prévu pour un Italien.",
+"Dans la famille Baracca, le fils vole et la mère offre l'emblème. Nuvolari, lui, conduit, et Alfa Romeo fournit les voitures.",
+"Il peut travailler, mais pas faire revivre son écurie. C'est pour cela que sa première voiture, en 1940, ne portera pas son nom.",
+"Dans l'ordre : il reçoit l'idée du cheval, crée son écurie, gagne chez les Allemands, puis part. Le départ vient juste avant la guerre."]},
+'ferrari:3':{s:["Aucun « Ferrari » n'est écrit dessus.","C'est donc la guerre, et non un grand projet, qui place Ferrari à Maranello.","Il veut une voiture à son nom","Avec douze cylindres, on arrive à presque 1 500 cm³","Une voiture lente, c'est bien plus difficile à corriger.","cet argent paie les courses"],
+d:["Lis le nom en deux morceaux : 8, puis 15 pour 1,5. Il n'a pas le droit d'utiliser le nom Ferrari, alors il choisit un nombre très neutre.",
+"Les avions visent les villes, donc les usines partent à la campagne. Ferrari est à Maranello depuis ce jour-là.",
+"Modène est la ville, Maranello le bourg voisin. C'est le choix d'un abri, pas celui d'un grand projet.",
+"Colombo vient d'Alfa Romeo et conseille douze cylindres. Cortese, lui, conduira la voiture.",
+"C'est un calcul : 125 multiplié par 12 donne 1 500 cm³, soit 1,5 litre. Le S veut dire Sport.",
+"L'explosion a lieu dans le cylindre et pousse le piston. La cylindrée, c'est la somme de tous les cylindres.",
+"D'abord la voiture sans nom, puis le déménagement pendant la guerre. Et en mai 1947, la panne arrive deux semaines avant la victoire.",
+"Pour lui, une pièce qui casse se remplace. Une voiture lente, c'est bien plus difficile à corriger.",
+"Deux semaines plus tôt, le même pilote abandonnait à Plaisance. À Rome, c'est la toute première victoire d'une Ferrari.",
+"La course coûte cher et la petite usine n'a pas d'autre argent. Chez Ferrari, la voiture de route sert la course, pas l'inverse."]},
+'ferrari:4':{s:["Il ne suffit pas d'aller vite : la voiture doit tenir un jour et une nuit.","ces petites voitures ne sont pas seulement rapides : elles sont solides","Leur moteur est très puissant, mais il boit énormément.","chaque arrêt évité fait gagner du temps","Son secret n'est pas l'audace, c'est la précision","Ferrari ne cherche pas à être le plus fort partout, seulement à arriver le premier"],
+d:["En 1949, certaines voitures ont un moteur deux fois plus gros que la Ferrari. Elle gagne quand même, parce qu'elle tient jusqu'au bout.",
+"Selsdon est le propriétaire, mais il conduit très peu. Chinetti passe plus de 22 heures au volant : il faut l'aider à sortir.",
+"Une formule, ici, n'a rien de magique : c'est une liste de règles. Le premier championnat part donc d'un chiffre rond, 1950.",
+"Chaque plein oblige à s'arrêter, et chaque arrêt fait perdre du temps. Un moteur plus sobre peut battre un moteur plus puissant.",
+"C'est un 14 juillet, mais en Angleterre. González, l'Argentin, y bat l'Alfa Romeo de Fangio.",
+"Chinetti, c'est l'endurance. González, la première victoire en championnat du monde. Ascari, les deux titres. Ce jour-là, Fangio est le battu.",
+"Ferrari gagne au Mans avant même que la Formule 1 existe. Le titre d'Ascari arrive un an après la première victoire à Silverstone.",
+"On imagine un pilote casse-cou, c'est l'inverse. Il prend la tête, creuse l'écart, et ne prend plus de risques.",
+"Retiens 9 et 2 : neuf courses d'affilée, à cheval sur deux saisons, et un titre à chaque fois.",
+"Une étape par date : d'abord Le Mans, puis la naissance de la Formule 1, puis Alfa Romeo battue, enfin le second titre d'Ascari."]},
+'ferrari:5':{s:["Il croit pouvoir gagner.","cet homme pousse-t-il ses pilotes trop loin ?","La course n'aura plus jamais lieu sous cette forme.","La justice le met hors de cause.","Il est le premier champion du monde américain.","Il ne discute pas. Il les renvoie tous."],
+d:["La myopathie affaiblit les muscles peu à peu. Dino n'est donc pas mort en course : il travaillait avec son père sur les moteurs.",
+"Il n'y a pas de circuit fermé : on roule à pleine vitesse sur des routes de tous les jours, avec la foule sur les bords.",
+"La voiture roule à environ 250 km/h, tout près du public. Après ce drame, la course ne se courra plus jamais ainsi.",
+"On l'accuse d'avoir monté des pneus qui ne supportaient pas une telle vitesse. Des experts avanceront ensuite une autre cause.",
+"Cette explication change tout : si un objet sur la route a percé le pneu, ce n'est plus la faute de la voiture.",
+"Ne confonds pas les deux drames : De Portago meurt aux Mille Miglia en 1957. Phil Hill, lui, gagne le titre à Monza en 1961.",
+"Dans la mythologie, Saturne dévore ses enfants. La revue veut dire qu'Enzo sacrifie ses jeunes pilotes.",
+"Les huit se plaignent du fonctionnement de la maison, et du rôle de Laura, sa femme. Il ne négocie pas.",
+"D'abord le deuil dans la famille, puis l'accident de la foule. Monza et les renvois se suivent, à quelques semaines d'écart, en 1961.",
+"1956 et 1957 se suivent : le fils, puis la course. 1961 est l'année de Monza, et 1964 celle du retour au sommet."]},
+'ferrari:6':{s:["Il ne peut pas acheter Ferrari ? Il la battra","Elle sait quelles pièces cassent, à quelle heure, et pourquoi.","au Mans, la vitesse ne suffit pas","il sent la machine et explique ce qui ne va pas","elle a parcouru une vingtaine de mètres de plus","le droit de décider seul"],
+d:["Il choisit le terrain où Ferrari règne. L'idée n'est pas de se plaindre, mais de gagner là où cela fera le plus mal.",
+"La voiture est si basse que sa hauteur est devenue son nom. Un mètre : elle t'arriverait à peine à la taille.",
+"Compte les années : 1960, 61, 62, 63, 64 et 65. Cela fait six, et Ford ne mettra fin à la série qu'en 1966.",
+"Les Ford vont vite, mais elles cassent en 1964, puis en 1965. Elles gagnent en 1966, et Ferrari répond chez Ford, à Daytona.",
+"Shelby est le Texan au chapeau de cow-boy, qui dirige. Miles est l'Anglais qui conduit et met la voiture au point.",
+"Ses patrons voulaient une arrivée groupée, pour la photo. Miles a ralenti, et l'autre voiture avait parcouru une vingtaine de mètres de plus.",
+"Ne confonds pas avec Daytona, l'autre course de 24 heures, en Floride. C'est là que Ferrari prendra sa revanche.",
+"Tout part du refus de 1963. Ensuite, deux années de pannes pour Ford, une victoire, puis la réponse de Ferrari.",
+"Le même homme gagne avec les deux ennemis, à huit mois d'écart. C'est lui qui avait devancé Miles au Mans.",
+"Un an après le refus, Ford court déjà. Il lui faut encore deux ans pour gagner, et Ferrari répond l'année d'après."]},
+'ferrari:7':{s:["La couleur d'un pays est devenue, pour beaucoup, celle d'une seule marque.","Un titre pour Ferrari, sur une voiture qui n'était pas rouge.","chaque [[piston]] est plus léger et parcourt un trajet plus court","les cylindres forment deux rangées de six, inclinées","L'un apporte le moteur, l'autre la ligne.","Ce qui est difficile à obtenir reste désirable."],
+d:["Chaque pays avait sa couleur, et toutes les italiennes étaient rouges. Les autres marques ont changé, Ferrari est restée fidèle.",
+"Pour t'aider : le rouge italien, le bleu de France, le vert anglais. L'Allemagne est passée du blanc à l'argent.",
+"Refuser le rouge, c'est refuser de courir pour l'Italie. Il fait donc engager ses voitures par l'équipe américaine de Chinetti.",
+"Un petit piston est plus léger et fait moins de chemin. Il peut monter et descendre plus souvent à chaque seconde.",
+"Regarde la lettre V : deux branches qui se rejoignent en bas. Chaque branche porte six cylindres, et le moteur est moins long.",
+"Farina dessine les carrosseries, à Turin. Colombo, lui, s'occupait du moteur : l'un fait la ligne, l'autre la mécanique.",
+"L'un est à Modène, l'autre à Turin, et tous deux ont du caractère. Le restaurant à mi-chemin permet à chacun de garder la tête haute.",
+"Même aujourd'hui, c'est très peu : les grands constructeurs vendent des millions de voitures. La rareté est devenue une stratégie.",
+"La première Ferrari existe avant la rencontre. Le déjeuner de 1951 donne une voiture dès l'année suivante, et le titre arrive bien plus tard.",
+"Douze petits coups rapprochés remplacent quatre gros coups espacés. L'oreille n'entend plus des chocs, mais un son qui monte."]},
+'ferrari:8':{s:["personne ne décidera de la course à sa place","Enzo reste président et garde **la course**","Il parle franchement, même au patron.","**42 jours plus tard**, il est au départ du Grand Prix d'Italie","Il juge que c'est trop dangereux.","Il tient parole et reste à sa place."],
+d:["Fiat prend la moitié de l'entreprise et s'occupe surtout des voitures de route. Enzo, lui, continue de décider seul pour la course.",
+"50 %, c'est moitié-moitié : Fiat apporte l'argent, Enzo garde la course. Six ans plus tôt, il avait refusé l'offre de Ford.",
+"Le franc-parler et les 42 jours, c'est Lauda. Hunt est son rival anglais, et Villeneuve vient de la motoneige.",
+"D'habitude, la boîte est dans la longueur. Placée en travers, elle répartit mieux le poids, et la voiture tourne mieux.",
+"C'est en Allemagne, sur une piste humide. Monza est le circuit où il revient, 42 jours plus tard.",
+"Il pleut à torrents au pied du mont Fuji, et il a failli mourir moins de trois mois plus tôt. Il préfère perdre le titre que risquer sa vie.",
+"Entre ses deux titres, il y a 1976 : l'accident en août, puis le retour en septembre. Cette année-là, le titre lui échappe au Japon.",
+"Hunt profite de l'abandon de Lauda en 1976. En 1979, Scheckter est champion, et Villeneuve finit deuxième.",
+"Il est juste derrière et pourrait attaquer, mais il a donné sa parole. Retiens ce geste : il explique sa colère contre Pironi, en 1982.",
+"D'abord l'argent de Fiat, puis le titre de Lauda. L'accident vient l'année suivante, et Scheckter ferme la décennie."]},
+'ferrari:9':{s:["parce qu'il n'abandonne jamais","Moins on le voit, plus on parle de lui.","une voiture de course que l'on peut conduire sur la route","Pas dans un palace : à l'usine","il a décidé seul de la façon dont on raconterait son histoire","C'est la seule course que McLaren ne gagne pas cette année-là."],
+d:["Villeneuve n'a que six victoires, mais il n'abandonne jamais. Pironi est le coéquipier qui le double à Imola.",
+"Il croyait à un accord : chacun garde sa place. Lui-même l'avait fait pour Scheckter, à Monza, en 1979.",
+"Le nom donne l'âge : F40, pour quarante ans. Et pour aller vite, retirer des kilos aide autant qu'ajouter des chevaux.",
+"Ce qui sert à conduire est resté, ce qui sert au confort est parti. C'est une voiture de course que l'on peut conduire sur la route.",
+"Elle lui rappelle ses débuts : légère, rapide, sans rien d'inutile. C'est le plus beau compliment qu'il pouvait faire.",
+"Il ne va plus voir les courses, on les lui raconte au téléphone. Piero est le second fils, reconnu seulement après la mort de Laura.",
+"Seuls quelques proches savaient. Jusqu'au bout, il a voulu décider seul de la façon dont on raconterait son histoire.",
+"McLaren avait gagné toutes les courses de la saison jusque-là. Le doublé arrive en Italie, moins d'un mois après la mort d'Enzo.",
+"La F40 est la dernière voiture qu'il présente, il est donc encore en vie. Le doublé de Monza vient quelques semaines après sa mort.",
+"Laura meurt en 1978, ce qui permet à Enzo de reconnaître Piero. La F40 arrive un an avant sa propre mort."]},
+'ferrari:10':{s:["Le problème n'est pas un manque de talent, c'est un manque d'ordre.","Il quitte une équipe qui gagne pour une équipe qui casse.","Cette fois, l'équipe ne bouge pas.","Pendant ces quelques tours, Schumacher roule à la limite.","En 2002, Schumacher monte sur le podium à toutes les courses.","avec de l'obstination, une bonne équipe, et du temps"],
+d:["On changeait sans cesse de chef, d'ingénieur et de pilote, et chacun repartait de zéro. C'est l'ordre qui manquait, pas l'argent.",
+"Todt est le Français calme qui arrive en 1993, avant tous les autres. Brawn et Byrne viendront ensuite, avec Schumacher.",
+"Byrne dessine la voiture, Brawn décide de la tactique, Schumacher conduit. Todt, le directeur, les garde ensemble.",
+"La pluie gomme une partie des défauts de la voiture et laisse parler le pilote. Ce jour-là, tout le monde comprend ce dont il est capable.",
+"Trois années, trois déceptions : une faute, une deuxième place, une jambe cassée. Le titre vient juste après, en 2000.",
+"Häkkinen s'arrête le premier. Schumacher en profite pour rouler à la limite quelques tours, puis s'arrête à son tour et ressort devant.",
+"Le piège, c'est sept : c'est son total sur toute sa carrière. Deux titres viennent de son équipe d'avant.",
+"Calcule : de 1965 à 2023, cela fait 58 ans. Ferrari gagne justement pour les cent ans de la course.",
+"Schumacher a gagné son dernier titre en 2004, trois ans avant Räikkönen. Hamilton, lui, n'est arrivé chez Ferrari qu'en 2025.",
+"Scheckter est le dernier champion avant la longue attente. Schumacher arrive en 1996, et il lui faut quatre ans pour y mettre fin."]}
+});
+
+Object.assign(PLUS,{
+'france:1':{s:["la France sort de quatre ans d'occupation allemande","Le nouveau pouvoir veut remettre cela dans les mains des juges.","le droit de voter et d'être élues","ce dont tout le pays dépend ne doit pas appartenir à quelques-uns","chacun cotise selon ses moyens et reçoit selon ses besoins","Tout est donc à réécrire.","De Gaulle veut un gouvernement fort. Les partis veulent une Assemblée forte."],
+d:["Il y a deux dates : le droit en avril 1944, le premier vote un an plus tard. Entre les deux, la guerre n'était pas finie.",
+"On paie selon ce que l'on gagne, on est aidé selon ce que l'on vit. C'est l'idée de solidarité : celui qui va bien aide celui qui est malade.",
+"Le régime de Vichy s'effondre, et la IVe République n'existe pas encore. Entre les deux, il faut un gouvernement d'attente : c'est le sens du mot provisoire.",
+"Le droit de vote arrive pendant la guerre, la Sécurité sociale juste après. De Gaulle part en janvier 1946, et la nouvelle République naît sans lui.",
+"Le tribunal prononce la mort, puis de Gaulle adoucit la peine. Pétain finit donc sa vie en prison.",
+"Le titre surprend, car le pays est encore occupé. C'est un message d'espoir : on prépare déjà l'après-guerre.",
+"Dans nationaliser, il y a nation : l'entreprise devient le bien de tout le pays. Les ouvriers, eux, restent des salariés.",
+"1945 est l'année chargée : Renault en janvier, le vote en avril, la Sécurité sociale en octobre. La IVe République attend 1946.",
+"Ce n'est pas beaucoup, mais c'est une première. Elles n'avaient voté pour la première fois qu'en avril de la même année.",
+"De Gaulle veut un gouvernement fort, les partis veulent une Assemblée forte. Il perd, et il part en janvier 1946."]},
+'france:2':{s:["il n'a plus aucun rôle officiel","Dès qu'un allié se fâche, tout tombe.","il va jouer un rôle décisif","l'armée ne lui obéit plus vraiment","on ne vote pas librement sous la menace d'un coup de force","changer la règle du jeu","Quand tu votes à la présidentielle, tu utilises cette règle."],
+d:["Imagine une équipe où chaque joueur peut arrêter le match en partant. Le président, lui, n'y peut presque rien.",
+"Des Européens d'Alger craignent que Paris négocie avec le FLN. L'Algérie est alors française, et c'est de là que part la crise.",
+"Retiens-les par leur métier : Coty préside, Pflimlin gouverne, Massu commande des soldats, Debré écrit le droit.",
+"Il n'y a ni élection par les Français, ni prise de Paris par l'armée. Mendès France conteste pourtant ce vote, fait sous la menace.",
+"La crise éclate à Alger, puis Paris réagit : l'appel de Coty, le vote des députés. La Constitution vient à la fin, après l'été.",
+"Honorifique veut dire : beaucoup d'honneurs, peu de pouvoir. Avec la Ve, le président peut renvoyer les députés devant les électeurs.",
+"Coty préside et Pflimlin démissionne. Debré, le juriste fidèle à de Gaulle, tient la plume.",
+"C'est justement ce que de Gaulle veut changer en 1962 : il veut que ses successeurs soient choisis par tous les Français.",
+"Il part en 1946 et revient en 1958. En 1962, l'attentat a lieu en août, et le référendum suit deux mois après.",
+"Il passe par-dessus les députés et demande directement aux Français. Ils se vengent en renversant Pompidou, mais le oui gagne."]},
+'france:3':{s:["une partie du pays veut autre chose","Il n'y a pas un seul programme, mais beaucoup d'envies à la fois.","beaucoup de grévistes refusent de reprendre le travail","Veut-il démissionner, ou seulement faire peur ?","l'autorité ne va plus de soi","un président qui perd la confiance du peuple doit s'en aller","Il a posé une question, et il a respecté la réponse."],
+d:["Il pensait gagner dès le premier tour et n'a presque pas fait campagne. Mitterrand l'oblige à un second tour, mais ne le bat pas.",
+"Nanterre est une université neuve, à l'ouest de Paris. Les usines entrent dans le mouvement plus tard, à partir du 13 mai.",
+"Dix millions, le pays n'avait jamais connu cela. Et 35 % de hausse, c'est énorme, mais beaucoup de grévistes ne reprennent pas pour autant.",
+"Officiellement, il part se reposer à Colombey. En réalité, il est en Allemagne, où la France a des troupes. Les historiens discutent encore de ses intentions.",
+"On le croyait sur le départ, et il fait l'inverse : il reste, et il rend la parole aux électeurs. Il ne démissionnera qu'en 1969.",
+"Les étudiants d'abord, les travailleurs ensuite. Puis le président disparaît une journée, et il parle le lendemain.",
+"Deux sujets peu passionnants, mais ce n'est pas le plus important : il avait prévenu qu'il partirait si le non gagnait.",
+"Il avait dit : si c'est non, je pars. Aucun de ses successeurs n'a démissionné après un référendum perdu.",
+"Poher préside le Sénat en 1969. Il remplace le président parti, le temps d'organiser une nouvelle élection.",
+"D'abord la réélection, puis Mai 68. L'année suivante, il perd le référendum, et il meurt un an et demi après son départ."]},
+'france:4':{s:["le changement dans la continuité","devient Premier ministre en 1962 sans avoir jamais été élu","Pompidou veut en faire une grande puissance industrielle, et vite.","il augmente aussi quand les autres salaires montent","L'Europe passe de six à neuf pays.","Or la France importe presque tout son pétrole.","C'est le seul président de la Ve République mort en fonction."],
+d:["Chaque parti de gauche a son candidat, donc les voix se dispersent. Retiens ce mécanisme : il reviendra en 2002.",
+"Le piège est là : il a poussé Airbus, le TGV et le nucléaire sans être ingénieur. Il était professeur de lettres, puis banquier.",
+"Airbus vole, le TGV roule, Beaubourg expose. Le plan de 1974, lui, répond au choc pétrolier.",
+"Autoroutes et tours poussent partout, et cela se voit. Le premier ministre, Robert Poujade, parlera de « ministère de l'impossible ».",
+"Le SMIG suivait seulement les prix. Le SMIC suit aussi les salaires : les moins payés ne sont plus laissés en arrière.",
+"De Gaulle trouvait les Britanniques trop proches des États-Unis. Avec eux, l'Irlande et le Danemark, l'Europe passe de six à neuf pays.",
+"C'est une suite de causes : la guerre réduit les livraisons, le pétrole devient cher, et la France cherche une autre énergie.",
+"Le village du Cantal, la poésie et l'art contemporain, c'est Pompidou. Chaban-Delmas et Messmer ont été ses Premiers ministres.",
+"On parlait de simples grippes, alors qu'il était gravement malade. De Gaulle, lui, avait déjà quitté le pouvoir quand il est mort.",
+"Il est élu en 1969. Le SMIC arrive dès l'année suivante, l'Europe en 1972, et le nucléaire quelques semaines avant sa mort."]},
+'france:5':{s:["ce débat est un rendez-vous de presque chaque élection","c'est toujours la présidentielle la plus serrée de la Ve République","à 18 ans, un garçon pouvait partir au service militaire, mais pas voter","L'opposition peut donc faire vérifier une loi.","L'image se retourne contre lui.","Les prix montent d'environ 10 % par an, et le chômage augmente en même temps.","il a modernisé la société plus que beaucoup d'autres"],
+d:["Mitterrand venait de parler de partage et de cœur. Giscard répond qu'il n'est pas le seul à en avoir : c'est le sens de monopole.",
+"Avec moins d'un point au-dessus de la moitié, il gagne de très peu. C'est toujours la présidentielle la plus serrée de la Ve République.",
+"Ne confonds pas avec le vote des femmes, obtenu dès 1944. Ici, ce sont les jeunes de 18 à 20 ans qui deviennent majeurs.",
+"Repère les mots : consentement mutuel pour le divorce, unique pour le collège. La réforme d'octobre 1974 donne une arme à l'opposition.",
+"Il veut paraître proche des gens : l'accordéon, les éboueurs au petit-déjeuner, puis les dîners. L'image finit par se retourner contre lui.",
+"Il claque la porte de lui-même, personne ne l'a battu. Barre, l'économiste, prend alors sa place.",
+"D'habitude, quand l'un monte, l'autre baisse. Ici les deux montent ensemble, et personne ne sait très bien quoi faire.",
+"Giscard est l'homme des dîners chez les Français et de la majorité à 18 ans. Barre et Chirac ont été ses Premiers ministres.",
+"Le débat précède l'élection, et la majorité à 18 ans est l'une de ses premières lois. La chaise vide, en 1981, ferme son mandat.",
+"La majorité change tout de suite, le divorce l'année suivante. Barre arrive en 1976, et l'Europe vote en 1979."]},
+'france:6':{s:["l'interdit n'empêche pas les avortements","En signant, elles avouent un délit.","Elle attaque la loi elle-même","Il suffit d'écouter les femmes.","Ce sont les voix de la gauche qui permettent de gagner.","Le texte de 1975 est un compromis.","La France est le premier pays à le faire en ces termes."],
+d:["Un délit peut mener devant le tribunal. Les plus riches partaient à l'étranger, les autres prenaient des risques en cachette.",
+"En signant, elles avouent un délit, et aucune n'est jugée. Cela montre que la loi n'est pas la même pour tout le monde.",
+"Demander pardon aurait laissé la loi en place. Elle préfère montrer que c'est la loi qui est injuste, pas la jeune fille.",
+"Gisèle Halimi est l'avocate, Simone de Beauvoir et Catherine Deneuve ont signé le manifeste. Simone Veil est la ministre, rescapée d'Auschwitz.",
+"La ministre appartient à un gouvernement de droite, mais une grande partie de ce camp vote contre. L'autre camp fait la différence.",
+"C'est une loi à l'essai, pour rassurer ceux qui hésitent. Le Parlement la confirme ensuite, et elle devient définitive.",
+"Le délai s'allonge de deux semaines à chaque fois : 10, 12, 14. Repère les dates : 1975, 2001, 2022.",
+"Cette clause fait partie du compromis de 1975. Elle protège les convictions du soignant, sans supprimer le droit de la patiente.",
+"Une loi ordinaire peut être défaite par une autre loi. Ce qui est dans la Constitution est bien plus difficile à changer.",
+"D'abord des femmes qui parlent, puis un procès qui ébranle la loi, enfin une loi nouvelle. La Constitution arrive presque cinquante ans après."]},
+'france:7':{s:["C'est le premier président de gauche de la Ve République.","La troisième fois est la bonne.","mieux partager le travail et donner du pouvoir d'achat","La décentralisation, elle, est restée.","chacun joue dans la rue","Il choisit de rester en Europe et d'accepter la [[rigueur]]","Il a gardé ses réformes sociales, et renoncé au reste."],
+d:["De Gaulle, Pompidou et Giscard venaient tous de la droite ou du centre. Certains électeurs attendaient ce moment depuis 1958.",
+"Il perd deux fois, et la troisième est la bonne. Entre ses deux défaites, il prend la tête du Parti socialiste.",
+"La semaine passe de 40 à 39 heures, et la retraite de 65 à 60 ans. Cinq, ce sont les semaines de congés, une de plus qu'avant.",
+"Décentraliser, c'est retirer des décisions au centre. Les régions ne deviennent pas indépendantes : elles décident de plus de choses.",
+"L'État veut piloter l'industrie. Il l'avait déjà fait à la Libération, avec Renault et de grandes banques.",
+"Avant, l'État était seul à avoir le droit d'émettre. Des centaines de petites stations naissent alors, souvent dans un garage.",
+"Rigueur veut dire : moins de dépenses et des salaires freinés. C'est le prix accepté pour rester avec les autres pays d'Europe.",
+"On donne de l'argent aux Français pour qu'ils achètent, mais une partie file à l'étranger. Les prix montent, et le franc baisse.",
+"Mauroy est son Premier ministre, Defferre s'occupe des régions, Lang de la culture. Le candidat des trois tentatives, c'est Mitterrand.",
+"Élection en 1981, réformes en 1982, frein en 1983. La réélection arrive au bout de sept ans, contre Chirac."]},
+'france:8':{s:["Elle s'applique par la **guillotine**, comme sous la Révolution.","L'écrivain **Victor Hugo** en fait le combat de sa vie.","Il fait le procès de la peine elle-même.","un élu doit parfois précéder l'opinion","la justice française ne sera plus une justice qui tue","C'était loin d'être sûr.","Une simple loi ne peut donc plus rétablir la peine de mort."],
+d:["C'était quatre ans seulement avant l'abolition. La guillotine était encore utilisée, à l'intérieur de la prison.",
+"Hugo en a fait le combat de sa vie. Il lui manquera plus d'un siècle : l'abolition complète attendra 1981.",
+"Le débat dure près de deux siècles. Attention, 1939 ne met fin qu'au spectacle : les exécutions continuent derrière les murs.",
+"Le crime est atroce, et l'avocat le reconnaît. Il demande aux jurés si la justice doit, elle aussi, donner la mort.",
+"Il le dit pendant la campagne, tout en sachant que cela peut lui coûter des voix. L'abolition est donc votée contre l'opinion du moment.",
+"La phrase oppose deux mots : justice et tuer. Pour Badinter, une justice ne peut pas faire ce qu'elle interdit.",
+"Il n'y a pas eu de référendum, ce que des opposants ont reproché. Des élus de droite ont rejoint la gauche, et le Sénat a suivi.",
+"Hugo et Badinter ont mené le même combat, à un siècle d'écart. Patrick Henry, lui, est l'accusé que Badinter a défendu.",
+"Pour changer la Constitution, il faut une procédure bien plus lourde que pour une loi. C'est une protection, comme un verrou.",
+"Tout va vite entre 1977 et 1981. Le verrou de la Constitution n'arrive que vingt-six ans après la loi."]},
+'france:9':{s:["Le président doit choisir un Premier ministre que l'Assemblée accepte.","Mitterrand **refuse de signer**.","Pendant une cohabitation, la règle redevient visible.","Cette troisième cohabitation dure **cinq ans**, la plus longue de toutes.","l'alternance peut se faire sans drame","aligner les calendriers","la Constitution s'applique, et le pays continue"],
+d:["Le président doit nommer quelqu'un que l'Assemblée accepte. Si les députés sont dans l'autre camp, il nomme donc un adversaire.",
+"Une ordonnance évite un vote détaillé, mais il faut la signature du président. Sans elle, Chirac doit passer par les députés.",
+"Mitterrand a vécu deux cohabitations avec la droite. Chirac, lui, en a vécu une de chaque côté : Premier ministre, puis président.",
+"Retiens le partage : à Matignon le quotidien, comme l'école ou la santé. À l'Élysée, ce qui touche aux autres pays.",
+"Il voulait prendre les devants, et cela se retourne contre lui. Il doit nommer Jospin, battu deux ans plus tôt.",
+"Balladur a été Premier ministre de Mitterrand, et il est de droite. Jospin est le socialiste qui travaille avec Chirac.",
+"Le mot aide : quinquennat commence comme quintuplés, donc cinq. L'idée est que le président et les députés aient la même durée.",
+"Dans l'élan de la présidentielle, les électeurs donnent souvent une majorité au gagnant. C'est une chance de plus, pas une garantie.",
+"Élire le président et les députés ensemble aide, sans rien promettre. Les électeurs restent libres, et ils l'ont montré en 2022 et en 2024.",
+"Chaque cohabitation suit des législatives : 1986, 1993, 1997. Le référendum de 2000 vient après, pour éviter que cela recommence."]},
+'france:10':{s:["il promet de s'occuper de ceux qui décrochent","secondée par des Français, par l'État français","Les trains et les métros s'arrêtent pendant **trois semaines**.","L'armée devient professionnelle.","Notre maison brûle et nous regardons ailleurs.","La « fracture sociale » de 1995 est toujours là.","Mais trois gestes sont restés"],
+d:["Une fracture, c'est un os cassé en deux. L'image veut dire que le pays se sépare : ceux qui vont bien, et ceux qui décrochent.",
+"Avant lui, les présidents disaient : c'était Vichy, pas la République. Chirac reconnaît que des Français, et leur État, ont participé.",
+"Trains et métros s'arrêtent, et le pays marche à pied. Juppé garde le reste de la réforme, notamment la Sécurité sociale.",
+"Les derniers appelés rentrent chez eux en 2001. Il reste le recensement à 16 ans et une journée d'information.",
+"La maison, c'est la planète. Trois ans plus tard, la Charte de l'environnement entre dans la Constitution.",
+"Les États-Unis préparent la guerre, et la France refuse de les suivre. C'est l'un des trois gestes que l'on retient de Chirac.",
+"C'était un référendum, comme celui de De Gaulle en 1969. Mais Chirac, lui, ne démissionne pas après le non.",
+"Il a perdu deux fois avant de gagner, en 1995. Juppé et Villepin ont été ses ministres, et Jospin son adversaire.",
+"Les deux premiers gestes datent du début de son mandat. L'Irak et le référendum européen arrivent après sa réélection de 2002.",
+"Il est élu en 1995 et dissout l'Assemblée deux ans après. Réélu en 2002, il part cinq ans plus tard."]},
+'france:11':{s:["si chacun travaille un peu moins, il y aura du travail pour plus de monde","Attention au mot : ce n'est pas un maximum.","Les salariés travaillent moins, **sans perdre de salaire**.","Tout le monde ne vit pas la même réforme.","C'est réel, mais loin des promesses les plus optimistes.","oui, la réforme a créé des emplois"],
+d:["La semaine ne fait que raccourcir : 48, 40, 39, 35. Le grand saut date de 1936, avec les premiers congés payés.",
+"L'idée est un partage : si chacun travaille un peu moins, il reste du travail pour d'autres. Le chômage est alors très élevé.",
+"On parle d'ailleurs des lois Aubry. La première fixe l'objectif en 1998, la seconde précise les règles.",
+"Le mot légale trompe : ce n'est pas une interdiction. C'est la ligne à partir de laquelle l'heure coûte plus cher à l'employeur.",
+"C'est un marché à trois : le salarié garde son salaire, l'entreprise gagne en souplesse, et l'État réduit ce qu'elle doit payer.",
+"Le cadre gagne des jours entiers, l'ouvrier des horaires qui bougent. À l'hôpital, il manque du personnel, donc les heures s'accumulent.",
+"Deux choses ont changé en même temps : le temps de travail et le coût des embauches. Impossible de savoir exactement laquelle a le plus compté.",
+"35 heures sert à calculer, pas à limiter. Le chiffre réel reste donc plus proche de l'ancienne semaine de 39 heures.",
+"Jospin est le Premier ministre, Aubry la ministre de l'Emploi. C'est son nom que portent les deux lois.",
+"1936 et 1982 préparent le terrain. La loi passe en 1998, et les petites entreprises ont deux ans de plus que les grandes."]},
+'france:12':{s:["Les électeurs trouvent la campagne ennuyeuse","La gauche, en particulier, est très dispersée.","C'est la première fois que l'[[extdroite|extrême droite]] atteint le second tour","Il faut qu'ils se rassemblent **dès le premier tour**.","Cette colère va durer.","une grande partie de ces voix ne sont pas des voix pour lui","des voix dispersées, beaucoup d'abstention, et un parti qui avait un électorat fidèle"],
+d:["Le président et son Premier ministre gouvernent ensemble depuis cinq ans. Tout le monde croit l'affiche écrite d'avance, et c'est le piège.",
+"Plus il y a de candidats dans un camp, plus ses voix se partagent. Beaucoup pensaient voter Jospin plus tard, au second tour.",
+"Ne pas voter et voter blanc, ce n'est pas pareil : ici, ces électeurs ne se sont pas déplacés. Ils pensaient avoir le temps.",
+"À l'échelle du pays, c'est minuscule. Si une petite partie des voix de gauche s'était rassemblée, l'affiche changeait.",
+"Il parle le soir même, et se retire aussitôt. Dans la salle, des militants crient et pleurent.",
+"Un front réunit des gens d'avis opposés contre un même danger. Ici, des électeurs de gauche votent pour un candidat de droite.",
+"Au premier tour, Chirac faisait moins de 20 %. Entre les deux, les électeurs ont surtout choisi qui ils ne voulaient pas.",
+"L'idée vient directement de 2002 : si l'on disperse ses voix au premier tour, son camp peut disparaître du second.",
+"Tout tient en deux semaines, du 21 avril au 5 mai. Les élections des députés viennent ensuite, en juin.",
+"Le score monte à chaque fois. Ce qui était un choc en 2002 est devenu fréquent vingt ans plus tard."]}
+});
+
+Object.assign(PLUS,{
+'france:13':{s:["les Français sont revenus en masse","Il gouverne vite, et en première ligne.","Chaque citoyen peut contester une loi pendant un procès","Il avait promis de ramener le chômage à 5 %. Il dépassera 9 %.","on vit plus longtemps, et les caisses manquent d'argent","cette condamnation **n'est donc pas définitive**","on attend d'un président qu'il soit partout et réponde de tout"],
+d:["Elle est la première femme à atteindre un second tour. Marine Le Pen le fera aussi, mais dix ans plus tard.",
+"Le slogan dit l'inverse des 35 heures : plutôt que de partager le travail, il propose d'en faire davantage, pour un meilleur salaire.",
+"Hyper veut dire au-delà de la normale. Il annonce, commente et se déplace sans cesse, à la place de son Premier ministre.",
+"Après deux mandats d'affilée, il faut laisser la place. C'est cette règle qui empêche Macron de se représenter en 2027.",
+"Retiens qui s'en sert : la QPC et le Défenseur des droits sont pour les citoyens, le 49.3 est pour le gouvernement.",
+"On était descendu de 65 à 60 ans sous Mitterrand. La réforme de 2010 inverse donc le mouvement, malgré de grandes manifestations.",
+"Le texte ne cite aucune religion, il parle du visage. C'est pour cela que le débat a été vif : règle commune pour les uns, religion visée pour les autres.",
+"Il y a trois étages : le tribunal, la cour d'appel, la Cour de cassation. Ici, le dernier étage n'a pas encore répondu.",
+"La Constitution est retouchée un an après l'élection, les retraites deux ans plus tard. La défaite ferme les cinq ans.",
+"Son nom complet est question prioritaire de constitutionnalité. Avant, un simple citoyen ne pouvait pas poser cette question."]},
+'france:14':{s:["Si la famille ne paie plus, la banque revend la maison, et tout va bien.","Personne ne sait lesquels. Alors plus personne ne veut acheter aucune boîte.","Chaque banque se demande qui sera la prochaine.","Mais ce n'est pas un cadeau","C'est alors la pire [[recession|récession]] depuis la guerre.","Un État en crise reçoit moins d'impôts et dépense plus en aides.","l'on sauvait les banques, mais pas eux"],
+d:["Tant que les prix des maisons montent, la banque se croit protégée : elle peut revendre la maison. Le jour où les prix baissent, tout s'écroule.",
+"Quand le taux monte, la même maison coûte plus cher chaque mois. Des familles très modestes ne peuvent plus suivre.",
+"Pense à la boîte de chocolats : quelques-uns sont gâtés, mais personne ne sait lesquels. Alors plus personne n'achète de boîte.",
+"Ce sont des dominos : la famille, la banque, le crédit, puis l'entreprise. Chacun fait tomber le suivant.",
+"Une garantie est une promesse de payer si les choses tournent mal. L'argent n'est donc pas donné, et les banques ont payé des intérêts.",
+"3 % paraît peu, mais à l'échelle d'un pays, cela veut dire des usines au ralenti et du chômage. 30 % serait un effondrement.",
+"Quand plus personne n'ose dépenser, l'État dépense à la place des autres. C'est ce qu'on appelle un plan de relance.",
+"Moins d'argent qui entre, plus d'argent qui sort : il faut emprunter. C'est vrai pour une famille comme pour un pays.",
+"L'argent mis en réserve sert de coussin. Si une banque perd de l'argent, elle tient mieux le choc, et n'entraîne pas les autres.",
+"La méfiance commence en 2007, la panique en 2008. La France est touchée l'année suivante, et les États en difficulté viennent après."]},
+'france:15':{s:["il promet d'être un **« président normal »**","Une partie de la gauche se sent trahie.","les ministres et les députés doivent déclarer ce qu'ils possèdent","Le gouvernement malien appelle la France à l'aide.","c'est la première fois que presque tous les pays s'engagent ensemble","La gauche au pouvoir se déchire devant tout le pays.","il sait qu'il ne peut plus **rassembler**"],
+d:["Normal s'oppose à l'hyperprésident d'avant, Sarkozy. Et avant lui, un seul socialiste avait gagné sous la Ve : Mitterrand.",
+"Le mot vient de la fronde, l'arme avec laquelle on lance des pierres. Ici, ils visent leur propre gouvernement.",
+"Le ministre chargé de lutter contre la fraude avait un compte caché à l'étranger. Depuis, on vérifie ce que possèdent les élus.",
+"On a rapproché des régions voisines pour en faire de plus grandes. Ce chiffre concerne la France métropolitaine, sans l'outre-mer.",
+"Des groupes armés tiennent le Nord et avancent vers la capitale. Les villes sont reprises, mais la mission durera près de dix ans.",
+"Le but idéal est même autour de 1,5 °C. Le point faible de l'accord : il n'y a pas de sanction pour qui ne tient pas parole.",
+"Fabius tient le marteau vert de la COP21, et Cahuzac le compte caché. Macron, encore inconnu, arrive au gouvernement avec Valls.",
+"Il n'avait pas de majorité sûre, car une partie de la gauche refusait le texte. Le 49.3 permet d'éviter le vote.",
+"Il n'avait fait qu'un mandat, il avait donc le droit de se représenter. C'est le premier président élu de la Ve à y renoncer.",
+"Le mariage pour tous arrive tôt dans le mandat, la loi Travail à la fin. L'accord de Paris est signé un mois après les attentats de 2015."]},
+'france:16':{s:["il donne moins de droits que le mariage","Il le sait, et veut provoquer un débat.","mêmes devoirs, mêmes droits","Elle cite des poètes à la tribune, souvent sans notes","les couples mariés de même sexe ont les **mêmes droits** que les autres","chacun a vu que son propre mariage n'avait pas changé"],
+d:["PACS veut dire pacte civil de solidarité : on signe un contrat. Le mariage, lui, donne plus de droits, par exemple pour l'héritage.",
+"Le maire savait que la loi l'interdisait : il voulait ouvrir le débat. Le premier mariage légal aura lieu neuf ans plus tard, à Montpellier.",
+"Les uns regardent les droits de chaque couple, les autres la définition du mariage. Les opposants s'inquiètent surtout pour les enfants.",
+"Elle est ministre de la Justice, et c'est elle qui défend le texte. Simone Veil, elle, avait défendu la loi sur l'IVG, en 1974.",
+"La loi passe avec plus de cent voix d'avance. Le Conseil constitutionnel la vérifie, puis elle est publiée le 18 mai.",
+"Ne confonds pas avec Bègles, près de Bordeaux, où le mariage de 2004 avait été annulé. Cette fois, la loi le permet.",
+"Le mariage de 2013 ouvre déjà l'adoption et l'héritage. Pour la PMA, il a fallu attendre une autre loi.",
+"On en a beaucoup parlé, mais cela fait seulement trois mariages sur cent. Les débats étaient bien plus grands que les chiffres.",
+"Des couples ensemble depuis des années ont enfin pu se marier. Une fois cette attente passée, le nombre est redescendu.",
+"Le contrat vient d'abord, puis le mariage interdit de Bègles. La loi arrive en 2013, et la PMA huit ans après."]},
+'france:17':{s:["Tu peux faire une pause et revenir plus tard.","En trois jours, **17 personnes** sont mortes.","on peut dessiner, critiquer et se moquer sans risquer sa vie","Les victimes étaient sorties dîner, écouter de la musique, voir un match.","Des associations et des juristes craignent pour les libertés.","La réponse de la France passe aussi par les tribunaux.","Il a surtout choisi de juger ceux qu'il accusait, et de nommer ceux qu'il a perdus."],
+d:["C'est un journal satirique : il se moque par le dessin. Il avait publié des caricatures du prophète de l'islam.",
+"Il y a eu trois attaques en trois jours : le journal, une policière à Montrouge, puis le magasin. Quatre hommes y sont morts parce qu'ils étaient juifs.",
+"On peut défendre cette liberté sans aimer le journal. C'est le sens de la phrase pour beaucoup de ceux qui ont marché.",
+"Ce sont des lieux de sortie ordinaires : un match, un dîner, un concert. Les attaques ont eu lieu presque en même temps.",
+"Il devait durer douze jours et il a duré près de deux ans. Il permet de perquisitionner sans l'accord préalable d'un juge.",
+"Le projet visait des terroristes nés français et ayant une autre nationalité. Il divisait le pays, et même la gauche.",
+"Les accusés ont eu des avocats et ont pu parler. Répondre par un procès, c'est répondre par la loi.",
+"Deux attaques touchent la région parisienne en 2015, en janvier et en novembre. Nice est frappée l'été suivant.",
+"Ce n'est pas la date d'un attentat français. Le 11 mars rend hommage à toutes les victimes, d'où qu'elles viennent.",
+"La marche suit les attentats de janvier. L'état d'urgence, lui, commence en novembre, et le verdict tombe près de sept ans après les faits."]},
+'france:18':{s:["Il n'a jamais été élu, nulle part.","Il a eu du talent, et de la chance.","Ils se partageaient le pouvoir depuis 1981.","C'est le plus jeune président de l'histoire de la République française.","Ses adversaires l'appellent le « président des riches ».","Cela évite beaucoup de faillites, et alourdit la [[dette]].","il est plus facile de gagner au centre que d'y garder tout le monde"],
+d:["D'habitude, on est maire ou député avant de viser l'Élysée. Lui passe par un ministère, puis directement par la présidentielle.",
+"Le nom donne l'idée du mouvement, et reprend ses initiales, E et M. Ni de droite ni de gauche : il vise le centre.",
+"Il était en tête des candidats. Un emploi fictif, c'est être payé pour un travail qui n'a pas vraiment été fait.",
+"Depuis 1981, le pouvoir passait d'un grand parti à l'autre. En 2017, les deux sont éliminés dès le premier tour.",
+"Il bat un record tenu depuis 1848 par Louis-Napoléon Bonaparte, élu à 40 ans. Son adversaire était Marine Le Pen.",
+"L'ISF comptait toute la fortune. Le nouvel impôt ne regarde que les maisons et les immeubles, d'où le surnom de « président des riches ».",
+"Le pays s'arrête à cause du virus, et l'État paie pour que les entreprises survivent. Le prix à payer, c'est une dette plus lourde.",
+"Il crée son mouvement un an avant d'être élu. Le confinement tombe au milieu de son premier mandat.",
+"Majorité relative : son camp est le plus nombreux, mais il ne dépasse pas la moitié. Il doit donc négocier chaque loi.",
+"Il vient de la droite, alors que Macron sortait d'un gouvernement de gauche. C'était une façon de montrer le mélange des deux bords."]},
+'france:19':{s:["Il n'y a pas de chef, pas de syndicat, pas de parti.","décider plus souvent par référendum","il y a de moins en moins d'actifs pour chaque retraité","À **neuf voix** près, le gouvernement tombait.","Il est donc facile de renverser un gouvernement, et très difficile d'en soutenir un.","C'est la première censure réussie depuis 1962.","une partie du pays pense que voter ou manifester ne change rien"],
+d:["Pour ceux qui vivent loin des grandes villes, la voiture est obligatoire. Une taxe sur l'essence touche donc directement la fin du mois.",
+"Le mouvement est né sans organisation. Cela le rend libre, mais le gouvernement ne sait pas avec qui discuter.",
+"La taxe est déjà annulée en décembre, mais la colère reste. Le grand débat sert à écouter, dans tout le pays.",
+"Deux ans de plus, comme en 2010, où l'on était passé de 60 à 62. Fin 2025, la réforme est mise en pause.",
+"Le marché est clair : la loi passe, sauf si les députés renversent le gouvernement. C'est un pari à chaque fois.",
+"287 moins 278, cela fait neuf. À si peu de voix près, la loi tombait et le gouvernement avec elle.",
+"L'Assemblée se coupe en trois : la gauche, le camp du président, le RN et ses alliés. Aucun ne peut gouverner seul.",
+"Barnier est renversé par les députés. Bayrou leur demande leur confiance, et la perd. Lecornu part de lui-même, puis revient.",
+"Élu en 2017, réélu en 2022 : le compte est bon. La Constitution limite un président à deux mandats d'affilée.",
+"La taxe d'abord, les retraites ensuite. Après la dissolution de 2024, les Premiers ministres se succèdent."]},
+'france:20':{s:["Ce sont les **lois** qui entrent dans la vie des gens.","tomber malade ne veut plus dire tomber dans la misère","on vit beaucoup plus longtemps","Aucune n'a été annulée.","Chaque époque cherche son équilibre entre **liberté** et **sécurité**.","Ses partisans y voient une dernière liberté. Ses opposants craignent une pression sur les plus fragiles.","tu peux comprendre de quoi ils parlent"],
+d:["Entre eux, il y en a d'autres : Giscard, Chirac, Hollande. Accroche-toi aux repères : Pompidou suit de Gaulle, Macron est le dernier.",
+"Giscard parle aux jeunes, Mitterrand abolit, Chirac change l'armée, Hollande ouvre le mariage. Une réforme par visage.",
+"Le SMIC date de 1970, le RMI, devenu RSA, de 1988. La Sécurité sociale est l'aînée : elle naît à la Libération.",
+"Le temps de travail baisse pendant que les vacances s'allongent. Les deux mouvements racontent la même idée : le temps de vivre.",
+"Imagine une balançoire : on descend jusqu'à 60 ans avec Mitterrand, puis on remonte. La raison : on vit plus longtemps, et il faut payer les retraites.",
+"Avant, elle devait demander l'accord de son mari. Le divorce par consentement mutuel et la majorité à 18 ans attendront dix ans de plus, ou presque.",
+"Le fil va de la protection à la liberté : se soigner, décider de son corps, ne plus tuer au nom de la loi, se marier.",
+"Autrefois, seuls de très hauts personnages pouvaient poser cette question. Aujourd'hui, n'importe qui peut le faire pendant son procès.",
+"Les conditions sont strictes, et les députés étaient très partagés : 291 voix contre 241. Comme pour l'IVG, un soignant peut refuser.",
+"Le premier tour garde les deux candidats arrivés en tête, le second les départage. C'est la règle choisie par référendum en 1962."]}
+});
+
+Object.assign(PLUS,{
+'freud:1':{s:["Ce qu'il veut, c'est chercher.","prêt à ouvrir 400 poissons pour trouver ce qui est caché","un fait étrange a toujours une cause, même quand personne ne la voit","Fleischl devient dépendant des deux produits","Si des mots peuvent paralyser un bras, alors une idée peut rendre malade.","Ils souffrent vraiment, mais l'examen ne montre rien.","le corps se bloque sans que le nerf soit abîmé"],
+d:["Il est né à Freiberg, mais sa famille déménage quand il est tout petit. Paris n'est qu'un séjour, et Londres sera sa dernière adresse.",
+"Le mystère était normal : ces organes n'apparaissent qu'à la fin de la vie de l'anguille, en mer. Personne ne pouvait les voir.",
+"Avant d'écouter des gens, il regarde des cellules. Il y apprend une idée qu'il gardera : un fait étrange a toujours une cause.",
+"Il croit remplacer un poison par un remède. Endormir l'œil, c'est l'idée de Koller, son collègue, et c'est elle qui a marché.",
+"Charcot fait apparaître des troubles simplement en parlant. Freud en tire un espoir : si les mots rendent malade, ils peuvent peut-être guérir.",
+"Brücke dirige le laboratoire de Vienne, et Koller travaille sur l'œil. Le célèbre professeur de Paris, c'est Charcot.",
+"D'abord les études et les anguilles, puis l'hôpital et Paris. Le cabinet ouvre juste après le voyage, et il se marie la même année.",
+"Brücke, c'est le microscope. Charcot, l'hypnose. Et c'est pour épouser Martha qu'il quitte la recherche, qui paie mal.",
+"Il a 20 ans pour les anguilles et 30 ans quand il ouvre son cabinet. L'erreur de la cocaïne se place entre les deux.",
+"Le mot hystérie a disparu, pas les malades. On dit aujourd'hui que le corps se bloque sans que le nerf soit abîmé."]},
+'freud:2':{s:["Une fois l'histoire racontée, elle demande de l'eau.","Le patient reste éveillé et dit **tout** ce qui lui passe par la tête","le patient parle plus librement s'il ne guette pas les réactions sur un visage","Mais une idée refoulée ne disparaît pas.","le président a dit ce qu'il souhaitait en secret","les expériences ne montrent pas de gardien qui refoule des désirs"],
+d:["La formule est en anglais, car elle perd parfois l'usage de sa propre langue. C'est donc la patiente qui a baptisé la méthode.",
+"Breuer est plus âgé que Freud, et c'est lui qui soigne Anna O. Les deux hommes publient ensuite son histoire ensemble.",
+"Le voyageur ne choisit pas ce qu'il voit : il raconte tout, dans l'ordre. C'est exactement ce que Freud demande au patient.",
+"Il a deux bonnes raisons, et une plus personnelle : il ne supporte pas d'être regardé huit heures par jour.",
+"Suis le chemin d'une idée : elle attend dans la grande pièce, le gardien la bloque, et elle revient déguisée.",
+"Refouler n'est pas effacer. Pour Freud, l'idée insiste, et trouve une autre sortie : un rêve, un oubli, un mot de travers.",
+"Il dit exactement le contraire de ce qu'il devait dire. Pour Freud, c'est son envie secrète qui a parlé.",
+"La cure commence en 1880, mais le livre ne paraît qu'en 1895. Les lapsus viennent ensuite, et l'aveu sur le divan en dernier.",
+"On la voit partout à côté de son nom, et c'est le piège. Un psychologue américain, Stanley Hall, l'employait déjà en 1898.",
+"Ton cerveau travaille sans te prévenir, c'est vrai. Mais le plus souvent, un lapsus est une simple erreur de phrase, pas un désir caché."]},
+'freud:3':{s:["il prend chaque détail et laisse venir ses idées","Le rêve lui a offert ce qu'il souhaitait.","il faut demander au rêveur ce que le détail lui évoque, à lui","Cette période le pousse à s'étudier lui-même","Il faut **huit ans** pour vendre les 600 exemplaires.","On ne sait toujours pas avec certitude pourquoi nous rêvons."],
+d:["Otto aurait fait une piqûre avec une seringue mal nettoyée. Le rêve arrange bien Freud, qui craignait d'avoir mal soigné Irma.",
+"Il souhaitait ne pas être coupable, et le rêve lui donne raison. Il en tire une règle pour tous les rêves, ce que la recherche n'a pas confirmé.",
+"Manifeste veut dire visible, latent veut dire caché. Condenser, c'est serrer plusieurs choses ensemble. Déplacer, c'est les mettre ailleurs.",
+"Pense au lait condensé : beaucoup de choses dans peu de place. Le déplacement, lui, cache l'important dans un petit détail.",
+"Un chat ne veut pas dire la même chose pour toi et pour ton voisin. Pour Freud, seul le rêveur peut donner la clé.",
+"On ferme les yeux d'un mort, mais aussi sur une faute. Freud était arrivé en retard à l'enterrement, et sa famille le lui reprochait.",
+"Un chiffre rond, pour un livre qui voulait ouvrir un siècle. Il est pourtant sorti quelques semaines avant.",
+"Il rêve d'Irma un an avant la mort de son père. C'est ce deuil qui le pousse à s'étudier, puis à écrire le livre.",
+"Une voie royale, c'est le meilleur chemin. Pour lui, les rêves mènent plus sûrement que tout le reste à ce qui est caché.",
+"Nos rêves ressemblent surtout à nos journées et à nos soucis. À quoi servent-ils ? Il y a des pistes, mais pas encore de certitude."]},
+'freud:4':{s:["ces violences existent, et leurs effets sont graves","l'enfant serait attaché à un parent et rival de l'autre","la recherche du **plaisir du corps** au sens large","Freud, lui, ne voit l'enfant qu'**une seule fois** pendant la cure.","un seul enfant ne suffit pas pour parler de tous les autres","Le réconfort compte donc autant que la nourriture."],
+d:["Il pensait que toutes les souffrances venaient de violences subies dans l'enfance. Il n'y croit plus, et ce choix lui est encore reproché.",
+"Fliess est le médecin de Berlin à qui il écrit. Max Graf est le père du petit Hans, et Harlow étudiera les singes bien plus tard.",
+"Le mot important est : sans savoir. Le drame vient de là, et Freud y voit l'histoire d'un enfant attaché à un parent et jaloux de l'autre.",
+"C'est le malentendu qui a fait scandale. Il parle du plaisir de téter ou de sucer son pouce, pas de la sexualité des adultes.",
+"L'ordre suit l'âge du bébé : il tète, puis il apprend la propreté, puis il se pose des questions. Le calme vient avant la puberté.",
+"C'est l'un des points faibles du cas. Le père connaît déjà les idées de Freud, et il peut souffler les réponses sans le vouloir.",
+"Freud voit un symbole, une autre lecture voit un simple accident. Un cheval qui tombe devant toi à quatre ans, cela suffit à faire peur.",
+"L'un nourrit, l'autre réconforte, et c'est le tissu qui gagne. L'attachement ne vient donc pas seulement de la nourriture.",
+"La lettre ouvre la période, le livre fait scandale, puis vient le petit Hans. Devenu un jeune homme, il ne se souvient de rien.",
+"Bowlby part de la psychanalyse, mais ses idées ont été testées. L'Œdipe et les stades, eux, n'ont pas été retrouvés par les études."]},
+'freud:5':{s:["Freud supporte mal qu'on s'éloigne de ses idées","il cherche un arrangement entre les deux, en tenant compte de la réalité","Le cheval a choisi, et le cavalier a trouvé une bonne raison.","Ces ruses ne sont pas des mensonges.","Les comités jugent ses théories impossibles à prouver.","Ce sont des images, pas des organes."],
+d:["Jung est le jeune Suisse de la grande conversation de treize heures. Ils se fâchent parce qu'il donne moins de place à la sexualité.",
+"Le ça veut tout, tout de suite. Le surmoi gronde. Le moi est au milieu, et cherche une solution possible dans la vraie vie.",
+"Sur veut dire au-dessus : c'est la voix qui juge d'en haut. Elle répète les interdits entendus dans l'enfance.",
+"On croit que celui qui tient les rênes décide. Mais pour ne pas tomber, le cavalier va parfois là où le cheval veut aller.",
+"L'envie a décidé, l'excuse est venue après. C'est une rationalisation : on se trouve une raison bien présentable.",
+"Refouler, c'est ne plus le savoir. Projeter, c'est le prêter à l'autre. Rationaliser, c'est s'excuser. Sublimer, c'est en faire quelque chose de beau.",
+"Anna continue le travail de son père, et son livre paraît en 1936. Martha est la femme de Freud, et Jung est parti depuis longtemps.",
+"Le cercle se forme, puis se fâche. Le livre sort la même année que l'annonce de son cancer, et le prix vient sept ans après.",
+"Le prix qu'il a reçu s'appelle le prix Goethe. Pour le Nobel, il a été proposé treize fois, sans jamais l'obtenir.",
+"Ne les cherche pas dans une radio du cerveau. Ils restent utiles pour raconter un conflit intérieur, par exemple devant la dernière part de gâteau."]},
+'freud:6':{s:["Il ignore encore ce qui se prépare.","Son divan le suit.","Une théorie scientifique doit prendre un risque","Il choisissait lui-même ce qu'il racontait.","la théorie est-elle vraie, et la thérapie aide-t-elle ?","Il s'est souvent trompé dans les réponses. Mais il a imposé des questions"],
+d:["Il a vécu à Vienne presque toute sa vie, et les nazis l'en chassent à 82 ans. Il passe par Paris, mais il ne s'y arrête pas.",
+"Anna est sa fille, arrêtée puis relâchée par la Gestapo. Marie Bonaparte est la princesse qui paie pour qu'il puisse partir.",
+"Une théorie qui a réponse à tout ne peut jamais être prise en défaut. Pour Popper, c'est justement ce qui la rend impossible à tester.",
+"Un refoulement pour l'un, une sublimation pour l'autre : deux actes opposés, et la même théorie a toujours raison.",
+"Tu en connais trois : Fleischl, Anna O. et le petit Hans. À chaque fois, le récit publié est plus beau que la réalité, ou trop fragile.",
+"Un remède peut marcher sans que l'on sache bien pourquoi. Il faut donc poser deux questions : est-ce que cela aide, et est-ce que c'est vrai ?",
+"Les deux études ne disent pas la même chose, et près de vingt ans les séparent. Aucune ne porte sur la longue cure classique.",
+"Une idée confirmée, une transformée, une abandonnée. Et l'iceberg, lui, n'est sans doute même pas de Freud.",
+"Les livres brûlent en 1933, et il ne part que cinq ans plus tard. Il meurt trois semaines après le début de la guerre.",
+"Vois-le comme un explorateur : sa carte est fausse à bien des endroits, mais elle a donné envie à d'autres d'aller voir."]}
+});
+
+Object.assign(PLUS,{
+'echaf:1':{s:["Une pièce répond à chaque danger.","C'est l'effet du talon aiguille dans la pelouse.","Pour changer sa forme, il faudrait tordre ou casser un côté.","un échafaudage de façade ne tient pas debout tout seul","On n'attend donc pas d'être en haut pour ancrer","cherche les trous de boulin dans ses murs"],
+d:["Pense à la raquette sur la neige : plus la surface est grande, moins on s'enfonce. Le poids reste le même, il est seulement mieux réparti.",
+"Un rectangle se couche en losange quand on le pousse, un triangle non. La diagonale coupe le rectangle en deux triangles.",
+"La diagonale empêche de se déformer, le vérin règle la hauteur. Seul l'ancrage s'accroche au mur, et empêche de basculer.",
+"Une bâche prend le vent comme une voile. Il faut donc s'accrocher deux fois plus souvent : 24 m² devient 12 m²."]},
+'wc:1':{s:["Ce qui te protège, c'est l'eau que tu vois au fond.","L'air ne traverse pas facilement l'eau.","L'eau arrive trop vite pour s'écouler en filet.","c'est le niveau de l'eau qui commande","En descendant, l'eau tire de l'air derrière elle.","Il fallait des toilettes, mais aussi des égouts."],
+d:["Il n'y a pas de porte entre toi et l'égout, seulement cette eau. Si elle s'évapore dans une maison fermée, l'odeur revient.",
+"Tout droit, ou avec un seul virage, l'eau s'en va. Il faut que le tuyau remonte : c'est ce creux qu'on appelle le siphon.",
+"Le flotteur est posé sur l'eau. Le réservoir se vide, il descend et ouvre le robinet. Il se remplit, il remonte et le ferme.",
+"En tombant, l'eau tire de l'air derrière elle. Si le tuyau ne respirait pas par le toit, elle prendrait celui de ta salle de bains."]},
+'asc:1':{s:["Quand tu montes, le contrepoids descend.","Les autres sont là par prudence.","À moitié pleine, elle est donc à l'équilibre","Plus elle tourne vite, plus ils s'écartent","Tu restes coincé, mais tu ne tombes pas.","sa démonstration a marqué les esprits"],
+d:["Les câbles ne se partagent pas un poids trop lourd : chacun suffit. Et s'ils cassaient tous, un frein serrerait les rails.",
+"C'est une balance : le contrepoids pèse autant que la cabine, plus 40 à 50 % de sa charge maximale. Vide, la cabine est le côté léger.",
+"Ses poids s'écartent quand la roue tourne trop vite, comme tes bras quand tu tournes. Le contrepoids, lui, ne fait qu'équilibrer.",
+"Avant lui, quand la corde cassait, tout tombait. Il monte lui-même sur la plateforme, pour prouver que son frein marche."]},
+'serrure:1':{s:["impossible de tourner","Chaque goupille monte juste ce qu'il faut.","La clé fait donc deux métiers","Chaque goupille ajoutée multiplie les possibilités.","Une serrure fait surtout gagner du temps.","Seules la taille et la précision ont changé."],
+d:["Trop haut ou trop bas, la goupille bloque encore. C'est pour cela que les creux de la clé ne sont pas tous à la même profondeur.",
+"Une seule colonne mal réglée suffit à tout bloquer. Vérifie donc chaque coupure : elles doivent toutes arriver au bord du cylindre.",
+"La clé ne fait rien bouger tant que les goupilles ne sont pas alignées. Le pêne, la barre dans le cadre de la porte, rentre en dernier.",
+"Le principe est antique : une clé qui soulève des chevilles de bois. Yale l'a rendu assez petit pour tenir dans ta poche."]}
+});
+
+// Pose la phrase surlignée de chaque page et l'explication en plus de chaque question
+for(const [k,{s,d}] of Object.entries(PLUS)){const [i,n]=k.split(':'),l=SJ[i].LEC[n];s.forEach((p,j)=>{const e=l.e[j];if(!e.t.includes(p))return console.warn('surlignage absent',k,j);e.t=e.t.replace(p,()=>e.t.trim()[0]==='<'?`<mark>${p}</mark>`:`==${p}==`)});d.forEach((t,j)=>{l.Q[j].d=t})}
+
 // ---------- EURÉKA ! le moteur : un seul jeu pour tous les sujets (SJ) ----------
 const M=(()=>{
 const HUM={content:'lève les bras de joie',sourcil:'croise les bras, pas content',pari:'lève un doigt, malicieux',jubile:'jubile',vexe:'boude',aide:'te donne un indice',calme:'attend',dort:'dort'};
@@ -4522,7 +4973,7 @@ const minutes=(l,q)=>Math.max(1,Math.round(l.reduce((a,k)=>a+(lc(k).min||10),0)+
 // ---------- Outils d'écran ----------
 const app=document.getElementById('E'),def=document.getElementById('def');
 
-const enl=t=>t[0]==='<'&&t[1]!=='b'?t:t.replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/\*([^*]+)\*/g,'<i>$1</i>').replace(/\[\[(\w+)(?:\|([^\]]+))?\]\]/g,(_,k,m)=>`<button class="nom" data-mt="${k}">${m||k}</button>`);
+const enl=t=>t[0]==='<'&&t[1]!=='b'?t:t.replace(/==(.+?)==/g,'<mark>$1</mark>').replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/\*([^*]+)\*/g,'<i>$1</i>').replace(/\[\[(\w+)(?:\|([^\]]+))?\]\]/g,(_,k,m)=>`<button class="nom" data-mt="${k}">${m||k}</button>`);
 const md=t=>t[0]==='<'?t:t.trim().split(/\n\s*\n/).map(p=>p.startsWith('- ')?`<ul>${p.split('\n').map(l=>`<li>${enl(l.replace(/^- /,''))}</li>`).join('')}</ul>`:`<p>${enl(p)}</p>`).join('');
 const N=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
 const fil=(n,k,r)=>`<div class="fil" role="img" aria-label="Étape ${Math.min(k+1,n)} sur ${n}">${Array.from({length:n},(_,i)=>`<i class="${r&&r[i]===0?'f':i<k?'v':''}"></i>`).join('')}</div>`;
@@ -4547,8 +4998,11 @@ if(l.sobre)return page(te,`${s.objet?s.fig('anat'):`<figure>${s.figure(l.e[0].f)
 return page(te,`<div class="plateau ${f?g?'juste':'rate':''}">${f?`<p class="verdict" role="status">${sceau(g)}${g?'Bonne réponse':'Mauvaise réponse'}</p>`:''}${bulle(!f?s.T.parie(p.m):g?(sx>=0?s.T.gs:s.T.g):p.r)}${perso(s,f?g?'content':'sourcil':'pari',l.jeune,'grand '+(f?'entre':''))}</div>
 ${!f?`<h2 tabindex="-1">${p.q}</h2>${ch}<p class="petit" style="margin-top:16px">${sx>=0?'Si tu gagnes, il te doit un secret. ':''}${rev?'':'Dans tous les cas, tu lis la leçon.'}</p>`:g?`<h2 tabindex="-1">Pari gagné</h2>${sx>=0?`<p>Un secret de plus dans ta collection.</p>${carteS(s,sx,'gagne')}`:`<p>« ${p.o[0]} », c'est bien ça. La leçon te raconte comment.</p>`}`:`<h2 tabindex="-1">Pari perdu</h2><p>Non, ce n'est pas « ${p.o[X.g]} ».</p><p>${rev?'Le secret reste sous clé. Relis la leçon, puis retente ta chance.':'La réponse est dans la leçon.'+(sx>=0?' Le secret reste sous clé. Tu pourras prendre ta revanche au banquet, dans l\'onglet Dimanche.':'')}</p>`}`,f?(rev?go('galerie','Retour à sa page',`data-i="${ide(X.n)}"`):go('lire','Lire la leçon')):'','quiz')};
 const carteS=(s,i,c='')=>{const x=s.SEC[i];return `<div class="secret ${c}"><div class="illu">${x.i()}</div><h3>${x.t}</h3><p>${x.c}</p><a href="${x.u}" target="_blank" rel="noopener">Source : ${x.s}</a></div>`};
-const lecon=()=>{const s=sj(X.n),l=lc(X.n),e=l.e[X.l],m=l.e.length;return page(retour+fil(m,X.l+1)+croix,`${s.fig(e.f,X.fi)}<h2 tabindex="-1">${e.h}</h2>${md(e.t)}`,go('suite',X.l<m-1?'Continuer':`Passer aux ${l.Q.length} questions`),'lecture')};
-const relire=()=>{const s=sj(X.n),l=lc(X.n);return page(`${retour}<span>${titreLec(X.n)}</span>`,l.e.map((e,i)=>`<section class="${X.pv===i?'vise':''}" style="margin-bottom:26px">${X.pv===i?'<p class="dit">C\'est ce passage qui t\'a manqué</p>':''}${X.pv===i?s.fig(e.f,X.fi).replace('<figure','<figure style="margin:0 -20px 18px"'):s.fig(e.f,X.fi)}<h2>${e.h}</h2>${md(e.t)}</section>`).join('')+sources(l.src),X.apres==='resultat'?finRev():'','lecture')};
+const lecon=()=>{const s=sj(X.n),l=lc(X.n),e=l.e[X.l],m=l.e.length;return page(retour+fil(m,X.l+1)+croix,`${s.fig(e.f,X.fi)}<h2 tabindex="-1">${e.h}</h2>${md(e.t)}`,X.l<m-1?(X.l===0&&!S.set.st?astuce:'')+suivante_:go('suite',`Passer aux ${l.Q.length-Object.keys(X.qr||{}).length} questions`),'lecture story',X.l<m-1&&(X.l||S.set.st)?'nue':'')};
+const suivante_='<button class="go suiv" data-a="suite">Page suivante</button>',astuce=`<p class="astuce"><span>${ic('<path d="m15 5-7 7 7 7"/>',20)}À gauche, tu reviens</span><span>À droite, tu avances${ic('<path d="m9 5 7 7-7 7"/>',20)}</span></p>`;
+// Une ou deux questions en route : juste après la page dont elles parlent, vers le premier et le second tiers
+const enRoute=n=>{const l=lc(n),m=l.e.length,o=[];for(const c of l.Q.length>6?[(m-1)/3,(m-1)*2/3]:[m/2]){const i=l.Q.map((q,i)=>i).filter(i=>['qcm','img','trou','carte'].includes(l.Q[i].t)&&l.Q[i].p>0&&l.Q[i].p<m-1&&!o.some(j=>l.Q[j].p===l.Q[i].p)).sort((a,b)=>Math.abs(l.Q[a].p-c)-Math.abs(l.Q[b].p-c)||(l.Q[a].t==='qcm'?0:1)-(l.Q[b].t==='qcm'?0:1)||a-b)[0];if(i!=null)o.push(i)}return o};
+const relire=()=>{const s=sj(X.n),l=lc(X.n),m=l.e.length,i=Math.min(X.l||0,m-1),e=l.e[i];return page(retour+fil(m,i+1)+croix,`${s.fig(e.f,X.fi)}${X.pv===i?'<p class="dit">Le passage à revoir</p>':''}<h2 tabindex="-1">${e.h}</h2>${md(e.t)}${i===m-1?sources(l.src):''}`,X.apres==='question'?go('ret','Revenir à la question')+(i<m-1?suivante_:''):X.apres==='resultat'?finRev():i<m-1?suivante_:go('ret','Terminer'),'lecture story',!['question','resultat'].includes(X.apres)&&i<m-1?'nue':'')};
 // ---------- Questions ----------
 const NOM={qcm:'Choisis la bonne réponse',img:'Choisis la bonne réponse',trou:'Complète',ordre:'Remets dans l\'ordre',frise:'Place sur la frise',lie:'Relie',qui:'Qui suis-je ?',carte:'Place sur la carte'};
 const pose=()=>{const [n,i]=X.file[X.k],q0=lc(n).Q[i],q={...q0,n0:n,i0:i},s=X.sd;if(q.o){const r=mel(q.o,s);q.o=r.map(j=>q0.o[j]);if(q.im)q.im=r.map(j=>q0.im[j]);q.b=r.indexOf(0)}else if(q.t==='carte'){const r=mel(q.v,s);q.v=r.map(j=>q0.v[j]);q.b=r.indexOf(0)}
@@ -4571,17 +5025,17 @@ if(q.t==='lie')c=`<div class="lie">${q.s.map((s,i)=>`<div class="rang" style="--
 if(q.t==='ordre')c='<div class="pile">'+q.b.map((_,i)=>`<div class="rang" style="--i:${i}"><b>${i+1}</b>${cases(q,t,i)}</div>`).join('')+'</div>'+banque(q,t,'l');
 if(q.t==='frise')c=`<ul class="dates">${q.s.map((s,i)=>`<li style="--i:${i}"><b>${s}</b>${cases(q,t,i)}</li>`).join('')}</ul>${banque(q,t,'l')}`;
 const plein=q.c&&q.b.every((_,i)=>t.s?.[i]),ni=t.n||1;
-const pied=t.fini?`${reaction(q,t)}<p role="status"><b>${t.ok?(q.t==='qui'?`Trouvé avec ${pl(ni,'indice')}`:'Exact'):'Pas tout à fait'}</b>${q.e}</p>${go('qsuite','Continuer')}`:q.c?go('verif','Vérifier',plein?'':'disabled'):'';
+const pied=t.fini?`${reaction(q,t)}<p role="status"><b>${t.ok?(q.t==='qui'?`Trouvé avec ${pl(ni,'indice')}`:'Exact'):'Pas tout à fait'}</b>${q.e}${!t.ok&&q.d?`<span class="plus">${q.d}</span>`:''}</p>${!t.ok&&lc(q.n0).Q[q.i0].p!=null?`<div class="duo">${go('qsuite','Continuer')}${sec('relire','Revoir le passage',`data-n="${q.n0}" data-pv="${lc(q.n0).Q[q.i0].p}"`)}</div>`:go('qsuite','Continuer')}`:q.c?go('verif','Vérifier',plein?'':'disabled'):'';
 const quoi={rev:titreLec(q.n0),jour:'',rapide:titreLec(q.n0),err:'Tes erreurs',reveil:'Réveil',refaire:''}[X.m]||'';
-return page(`${fil(M,X.k+(t.fini?1:0),X.m==='reveil'?null:X.r)}<span>${X.k+1} sur ${M}</span>${croix}`,`<p class="type">${quoi?quoi+' · ':''}${NOM[q.t]}</p><h2 tabindex="-1">${q.q}</h2>${X.aide&&!t.fini&&q.a?coup(q):''}${c}`,pied,'quiz'+(t.fini?' fini '+(t.ok?'bon':'faux'):''),t.fini?(t.ok?'ok':'ko'):'')};
+return page(X.route!=null?`${retour}${fil(lc(X.n).e.length,lc(X.n).Q[X.route].p+1)}${croix}`:`${X.m==='jour'&&!X.k&&!t.fini?retour:''}${fil(M,X.k+(t.fini?1:0),X.m==='reveil'?null:X.r)}<span>${X.k+1} sur ${M}</span>${croix}`,`<p class="type">${X.route!=null?'En route · ':quoi?quoi+' · ':''}${NOM[q.t]}</p><h2 tabindex="-1">${q.q}</h2>${X.aide&&!t.fini&&q.a?coup(q):''}${c}`,pied,'quiz'+(t.fini?' fini '+(t.ok?'bon':'faux'):''),t.fini?(t.ok?'ok':'ko'):'')};
 const lancer=(file,m,x={})=>{const s=X.s;X={s,...x,v:'question',m,file,k:0,r:[],t:{},mq:0,aide:0,sd:graine(file[0])}};
 const graine=([n,i])=>no(n)*17+i*5+((S.L[n]?.vu?.[i]||0)*29)+n.length+3;
 const note=(n,i,ok)=>{const l=S.L[n];if(!l)return;l.vu={...l.vu,[i]:(l.vu?.[i]||0)+1};const w=(l.w?.[i]||0)+(ok?-1:1);l.w={...l.w,[i]:Math.max(0,w)};l.u=Date.now()};
-const finir=(ok,x)=>{const [n,i]=X.file[X.k];Object.assign(X.t,{fini:1,ok:ok?1:0,x});X.aide=0;X.mq=ok?0:X.mq+1;X.r[X.k]=ok?1:0;
+const finir=(ok,x)=>{const [n,i]=X.file[X.k];Object.assign(X.t,{fini:1,ok:ok?1:0,x});X.aide=0;X.mq=ok?0:X.mq+1;X.r[X.k]=ok?1:0;if(X.route!=null)X.qr={...X.qr,[i]:ok?1:0};
 if(['rev','refaire','reveil','rapide'].includes(X.m))note(n,i,ok);if(X.m==='err'&&ok){const l=S.L[n];l.f=[...new Set([...(l.f||[]),i])];l.u=Date.now()}if(X.m==='reveil'&&!ok)X.file.push([n,i]);voir()};
 const compter=(n,q,b)=>{const t=auj(),j=S.J[t]||{n:0,q:0,b:0};S.J={...S.J,[t]:{n:j.n+n,q:j.q+q,b:j.b+b,u:Date.now()}}};
 const terminer=()=>{const t=auj(),bon=X.r.filter(Boolean).length;X.aide=0;X.mq=0;
-if(X.m==='jour'){const w={};X.r.forEach((v,i)=>{if(!v)w[i]=1});if(!S.L[X.n]){const ob=sj(X.n).objet;S.L[X.n]={d:t,h:Date.now(),r:X.r.map(v=>v?1:0),f:[],w,vu:Object.fromEntries(X.r.map((_,i)=>[i,1])),st:0,due:ob?'':plus(t,PAS[0]),u:Date.now()}}jour(ide(X.n));X.v='bilan'}
+if(X.m==='jour'){const w={},R=lc(X.n).Q.map((_,i)=>X.qr?.[i]??X.r[X.file.findIndex(f=>f[1]===i)]??0);R.forEach((v,i)=>{if(!v)w[i]=1});if(!S.L[X.n]){const ob=sj(X.n).objet;S.L[X.n]={d:t,h:Date.now(),r:R.map(v=>v?1:0),f:[],w,vu:Object.fromEntries(R.map((_,i)=>[i,1])),st:0,due:ob?'':plus(t,PAS[0]),u:Date.now()}}jour(ide(X.n));X.v='bilan'}
 else if(X.m==='rev'){const ns=[...new Set(X.file.map(f=>f[0]))];for(const n of ns){const l=S.L[n];Object.assign(l,suivante(l,t),{u:Date.now()});jour(ide(n))}compter(ns.length,X.file.length,bon);X.v='resultat'}
 else if(X.m==='rapide'){X.file.forEach(f=>jour(ide(f[0])));X.v='resultat'}
 else if(X.m==='err')X.v='bilan';
@@ -4631,18 +5085,20 @@ return page(`${retour}<span style="flex:1">Épilogue</span>${croix}`,`${h.ff}<h1
 const VUES={fiche,pari,lecon,relire,question,resultat,bilan,frise,pont,galerie,rencontre,fete,debout,histoire};
 const doux=()=>S.set.anim&&!matchMedia('(prefers-reduced-motion:reduce)').matches;
 const glisse=(el,r)=>{if(!el||!r||!doux())return;const a=el.getBoundingClientRect();el.animate([{transform:`translate(${r.left-a.left}px,${r.top-a.top}px)`,zIndex:5},{transform:'none',zIndex:5}],{duration:280,easing:'cubic-bezier(.2,.9,.3,1.15)'})};
-const voir=nv=>{const y=app.querySelector('.corps')?.scrollTop||0;const on=!!VUES[X.v];if(!on)X={v:'',...(X.s?{s:X.s}:{})};document.body.classList.toggle('calme',!S.set.anim);garder();
+const voir=(nv,sens)=>{const av=sens&&doux()?app.querySelector('.corps'):null,ay=av?.scrollTop,ar=av&&[av.offsetTop,av.offsetHeight],y=app.querySelector('.corps')?.scrollTop||0;const on=!!VUES[X.v];if(!on)X={v:'',...(X.s?{s:X.s}:{})};document.body.classList.toggle('calme',!S.set.anim);garder();
 app.hidden=!on;document.getElementById('A').inert=on;if(!on){app.innerHTML='';return dehors()}
 app.className='E '+(S.set.anim?'':'calme ')+((X.n?sj(X.n):0)?.theme||'');app.innerHTML=typo(VUES[X.v]());
 app.querySelectorAll('figure[data-f]').forEach(f=>sj(X.n).maj(f));
-const c=app.querySelector('.corps');if(!c)return;if(nv){app.querySelector('[tabindex="-1"]')?.focus({preventScroll:true});const s=app.querySelector('.vise')||app.querySelector('.neuf');c.scrollTop=s?s.offsetTop-c.offsetTop-(s.className.includes('neuf')?90:0):0}else{c.scrollTop=y;if(X.v==='question')(X.t.fini?app.querySelector('footer .go'):app.querySelector('[data-mot],.go:not(:disabled)'))?.focus({preventScroll:true})}};
+const c=app.querySelector('.corps');if(!c)return;if(c.matches('.story')){c.insertAdjacentHTML('beforeend','<i class="suite" aria-hidden="true"></i>');c.addEventListener('scroll',()=>suiteBas(c),{passive:true});requestAnimationFrame(()=>suiteBas(c))}
+if(av)tourner(av,c,sens,ay,ar);if(nv){app.querySelector('[tabindex="-1"]')?.focus({preventScroll:true});const s=app.querySelector('.vise')||app.querySelector('.neuf');c.scrollTop=s?s.offsetTop-c.offsetTop-(s.className.includes('neuf')?90:0):0}else{c.scrollTop=y;if(X.v==='question')(X.t.fini?app.querySelector('footer .go'):app.querySelector('[data-mot],.go:not(:disabled)'))?.focus({preventScroll:true})}};
 const dire=(h)=>{def.innerHTML=typo(`${h}<button class="go" data-x>Fermer</button>`);def.showModal()};
 const ranger=()=>{const {s,...r}=X;return {...r}};
 const SESSION=['pari','lecon','question','bilan','histoire'];
 // Quitter : on garde la séance en route, sauf si elle est finie ou si c'est un à-côté
-const fermer=()=>{const garde=SESSION.includes(X.v)&&X.v!=='bilan'&&!['revanche','refaire','rapide','err'].includes(X.m)&&!(X.v==='histoire'&&(X.l===0||X.l-3>=SJ[X.i].H.s.length));const s=garde?ranger():SESSION.includes(X.v)?null:X.s;X={v:'',...(s?{s}:{})};voir(1)};
+const deRelire=()=>{if(X.v==='relire')X={...(X.av||{v:''}),...(X.s?{s:X.s}:{})}};
+const fermer=()=>{deRelire();const garde=SESSION.includes(X.v)&&X.v!=='bilan'&&!['revanche','refaire','rapide','err'].includes(X.m)&&!(X.v==='histoire'&&(X.l===0||X.l-3>=SJ[X.i].H.s.length));const s=garde?ranger():SESSION.includes(X.v)?null:X.s;X={v:'',...(s?{s}:{})};voir(1)};
 const A={
-ret(){if(X.v==='lecon'){if(X.l>0)X.l--;else X={...X,v:'pari',g:X.g??null}}else if(X.v==='relire'){X=X.av||{v:''}}else if(X.v==='histoire'){if(X.l>0)X.l--}else if(X.v==='pari')X={v:'galerie',i:ide(X.n),s:X.s};else return fermer();voir(1)},
+ret(){let dr=0;if(X.v==='lecon'){if(X.l>0){X.l--;dr=-1}else X={...X,v:'pari',g:X.g??null}}else if(X.v==='relire')deRelire();else if(X.v==='question'&&X.m==='jour'&&(X.route!=null||(X.k===0&&!X.t.fini))){const l=lc(X.n),{n,g,j,qr,s}=X;X={v:'lecon',m:'jour',n,g,j,qr,...(s?{s}:{}),l:X.route!=null?l.Q[X.route].p:l.e.length-1};dr=-1}else if(X.v==='histoire'){if(X.l>0)X.l--}else if(X.v==='pari')X={v:'galerie',i:ide(X.n),s:X.s};else return fermer();voir(1,dr)},
 quitter:fermer,accueil(){fermer();dehors('jour')},banquet(){fermer();dehors('bilan')},
 galerie(D){X={v:'galerie',i:D.i,s:X.s};voir(1)},
 reprendre(){X={...(X.s||{v:''})};voir(1)},oublier(){X={v:''};voir(1)},
@@ -4656,13 +5112,14 @@ ajout(){const l=S.L[X.n],ok=!l.due;Object.assign(l,{st:0,due:ok?(plus(l.d,PAS[0]
 revanche(D){X={v:'pari',m:'revanche',n:D.n,sx:+D.j,g:null,s:X.s};voir(1)},
 pp(D){const g=+D.i,l=lc(X.n),s=sj(X.n);X.g=g;if(!l.sobre){const i=X.m==='revanche'?X.sx:s.SEC.findIndex(x=>x.n===no(X.n)&&!x.extra),kp=X.n+(X.m==='revanche'?'r'+i:'');if(!S.P[kp]||X.m==='revanche')S.P={...S.P,[kp]:{g:g===0?1:0,d:auj(),u:Date.now()}};const id=ide(X.n)+':'+i;if(g===0&&i>=0&&!S.sec.includes(id))S.sec=[...S.sec,id].sort()}voir(!l.sobre)},
 lire(){X.v='lecon';X.l=0;voir(1)},
-suite(){const l=lc(X.n);if(X.l<l.e.length-1)X.l++;else{const {n,g,m,j}=X;lancer(l.Q.map((_,i)=>[n,i]),m,{n,g,j});X.s=null}voir(1)},
+suite(){if(X.v==='relire'){X.l=(X.l||0)+1;return voir(1,1)}const l=lc(X.n),{n,g,m,j,qr}=X,i=enRoute(n).find(i=>l.Q[i].p===X.l&&qr?.[i]==null);if(!S.set.st)S.set={...S.set,st:1,u:Date.now()};
+if(i!=null)Object.assign(X,{v:'question',route:i,file:[[n,i]],k:0,r:[],t:{},mq:0,aide:0,sd:graine([n,i])});else if(X.l<l.e.length-1)X.l++;else{lancer(l.Q.map((_,i)=>[n,i]).filter(([,i])=>qr?.[i]==null),m,{n,g,j,qr});X.s=null}voir(1,1)},
 fig(D){X.fi={...X.fi,[D.k]:+D.i};voir();app.querySelector(`[data-k="${D.k}"][data-i="${D.i}"]`)?.focus({preventScroll:true})},
-relire(D){const av=X.v==='relire'?X.av:ranger();X={v:'relire',n:D.n,pv:D.pv!=null?+D.pv:null,apres:X.v,av,s:X.s};voir(1)},
+relire(D){const av=X.v==='relire'?X.av:ranger();X={v:'relire',n:D.n,pv:D.pv!=null?+D.pv:null,l:D.pv!=null?+D.pv:0,apres:X.v,av,s:X.s};voir(1)},
 fiche(D){X={v:'fiche',n:D.n,s:X.s};voir(1)},
 indice(){X.t.n=(X.t.n||1)+1;voir()},
 verif(){const q=pose();finir(juste(q,X.t))},
-qsuite(){X.t={};if(X.mq>=3){X.aide=1;X.mq=0}if(X.k<X.file.length-1){X.k++;X.sd=graine(X.file[X.k])}else terminer();voir(1)},
+qsuite(){if(X.route!=null){const l=lc(X.n),{n,g,j,qr,s}=X;X={v:'lecon',m:'jour',n,g,j,qr,...(s?{s}:{}),l:Math.min(l.Q[X.route].p+1,l.e.length-1)};return voir(1,1)}X.t={};if(X.mq>=3){X.aide=1;X.mq=0}if(X.k<X.file.length-1){X.k++;X.sd=graine(X.file[X.k])}else terminer();voir(1)},
 versfrise(){X={v:'frise',n:X.n};voir(1)},pont(){X={v:'pont',n:X.n};voir(1)},
 fete(D){X={v:'fete',i:D.i};voir(1)},rencontre(){X={v:'rencontre',d:1,s:X.s};voir(1)},dial(){X.d=(X.d||1)+1;voir();const c=app.querySelector('.corps');c.scrollTop=c.scrollHeight},
 gens(D){const g=SJ[D.i].GENS[D.j];dire(`${g[0]}<h2 id="dt" style="text-align:center">${g[1]}</h2><p>${g[3]}</p>`)},
@@ -4672,7 +5129,21 @@ hist(D){const i=D.i,c=S.H[i],e=enCours(),n=SJ[i].H.s.length;if(e?.m==='hist'&&e.
 hc(D){const i=X.l-3,h=sh(X.i);S.H={...S.H,[X.i]:{...h,c:{...(h.c||{}),[i]:+D.i},u:Date.now()}};voir();const v=document.getElementById('ver'),c=app.querySelector('.corps');c.scrollTo({top:v.offsetTop-c.offsetTop-10,behavior:doux()?'smooth':'auto'})},
 hsuite(){X.l++;const h=sh(X.i);if(X.l>=3+SJ[X.i].H.s.length&&!h.fini){S.H={...S.H,[X.i]:{...h,c:h.c||{},fini:auj(),u:Date.now()}};jour(X.i)}voir(1)},
 hfin(){const i=X.i;if(i==='napoleon'&&rencontreOk()&&!X.vuR){X={v:'rencontre',d:1};return voir(1)}X={v:''};voir(1)},hrejouer(){S.H={...S.H,[X.i]:{c:{},fini:sh(X.i).fini||'',u:Date.now()}};X={v:'histoire',m:'hist',i:X.i,l:3};voir(1)}};
-app.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b||b.disabled)return;const D=b.dataset;
+// ---------- La story : toucher à droite ou à gauche, glisser du doigt, ou les flèches du clavier ----------
+const resteBas=c=>c.scrollHeight-c.clientHeight-c.scrollTop,suiteBas=c=>c.classList.toggle('encore',resteBas(c)>56);
+const tourner=(av,c,sens,y,[h,t])=>{av.querySelectorAll('[id]').forEach(e=>{if(!e.closest('svg'))e.removeAttribute('id')});Object.assign(av.style,{position:'absolute',left:0,right:0,top:h+'px',height:t+'px',pointerEvents:'none'});av.classList.add('part');av.inert=true;app.append(av);av.scrollTop=y;
+const o={duration:320,easing:'cubic-bezier(.25,.8,.3,1)',fill:'both'};c.animate([{transform:`translateX(${sens*100}%)`},{transform:'none'}],{...o,fill:'none'});const a=av.animate([{transform:'none'},{transform:`translateX(${-sens*100}%)`}],o);a.onfinish=a.oncancel=()=>av.remove();setTimeout(()=>av.remove(),600)};
+const page_=s=>{const c=app.querySelector('.corps.story');if(X.v==='question'&&X.route!=null)return s<0?retourne():X.t.fini?A.qsuite():0;if(!c)return;
+if(s>0){const r=resteBas(c);if(r>56)return c.scrollBy({top:Math.min(r,c.clientHeight*.75),behavior:doux()?'smooth':'auto'});if(X.v==='relire'&&X.l>=lc(X.n).e.length-1)return butee(c,s);return A.suite()}
+if(!X.l)return butee(c,s);X.l--;voir(1,-1)};
+const retourne=()=>{A.ret(1)},butee=(c,s)=>{if(doux())c.animate([{transform:'none'},{transform:`translateX(${-s*14}px)`},{transform:'none'}],{duration:220})};
+let doigt=null,glisseA=0;
+app.addEventListener('touchstart',e=>{const t=e.touches;doigt=t.length===1&&!e.target.closest('.outils,a,input')?[t[0].clientX,t[0].clientY]:null},{passive:true});
+app.addEventListener('touchend',e=>{if(!doigt)return;const t=e.changedTouches[0],dx=t.clientX-doigt[0],dy=t.clientY-doigt[1];doigt=null;if(Math.abs(dx)<45||Math.abs(dx)<1.6*Math.abs(dy)||String(getSelection()))return;if(!app.querySelector('.corps.story')&&X.route==null)return;glisseA=Date.now();page_(dx<0?1:-1)},{passive:true});
+document.addEventListener('keydown',e=>{if(app.hidden||def.open||e.altKey||e.metaKey||e.ctrlKey||!app.querySelector('.corps.story'))return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();page_(e.key==='ArrowRight'?1:-1)}});
+app.addEventListener('click',ev=>{const b=ev.target.closest('button');if(Date.now()-glisseA<350)return;
+if(!b&&ev.target.closest('.corps.story')&&!ev.target.closest('a,summary,details,.outils')&&!String(getSelection())){const r=app.getBoundingClientRect();return page_(ev.clientX-r.left<r.width*.33?-1:1)}
+if(!b||b.disabled)return;const D=b.dataset;
 if(D.mt){const [h,x]=sj(X.n).MOTS[D.mt];return dire(`<h2 id="dt">${h}</h2><p>${x}</p>`)}
 if(D.r!=null){const q=pose(),t=X.t,i=+D.r;if(q.t==='qui'&&i!==q.b){t.non=[...(t.non||[]),i];if((t.n||1)<q.i.length&&t.non.length<q.o.length-1){t.n=(t.n||1)+1;return voir()}return finir(0,i)}return finir(i===q.b,i)}
 if(D.mot!=null){const q=pose(),t=X.t,i=cible(q,t);if(i<0)return;const o=b.getBoundingClientRect();t.s={...t.s,[i]:q.c[+D.mot]};t.c=null;voir();return glisse(app.querySelector(`[data-case="${i}"]`),o)}
@@ -4683,7 +5154,7 @@ def.addEventListener('click',e=>{if(e.target.closest('[data-zero]')){const set=S
 const lire=()=>{try{return JSON.parse(localStorage.getItem(CLE))}catch{return null}};
 const okS=x=>x&&VUES[x.v]&&(x.n==null||(SJ[ide(String(x.n))]&&lc(String(x.n))))&&(x.i==null||SJ[x.i])&&(x.v!=='question'||(Array.isArray(x.file)&&x.file[x.k]&&x.file.every(f=>lc(f[0])?.Q[f[1]])))&&(!['bilan','fiche'].includes(x.v)||S.L[x.n]);
 const sain=x=>{try{return okS(x)}catch{return false}};
-let parti=false;const debut=(d,apres)=>{if(parti)return;parti=true;const x=valide(d?.S)?d:lire();if(valide(x?.S)){S={...neuf(),...x.S};X=sain(x.X)?x.X:{v:'',...(sain(x.X?.s)?{s:x.X.s}:{})};if(X.s&&!sain(X.s))delete X.s;if(!d&&X.v){const c=app.innerHTML;if(SESSION.includes(X.v)&&X.v!=='bilan')X={v:'',s:ranger()};else X={v:'',...(X.s?{s:X.s}:{})}}}voir(1);apres(!!d);relier()};
+let parti=false;const debut=(d,apres)=>{if(parti)return;parti=true;const x=valide(d?.S)?d:lire();if(valide(x?.S)){S={...neuf(),...x.S};if(x.X?.v==='relire'&&x.X.av)x.X={...x.X.av,...(x.X.s?{s:x.X.s}:{})};X=sain(x.X)?x.X:{v:'',...(sain(x.X?.s)?{s:x.X.s}:{})};if(X.s&&!sain(X.s))delete X.s;if(!d&&X.v){if(SESSION.includes(X.v)&&X.v!=='bilan')X={v:'',s:ranger()};else X={v:'',...(X.s?{s:X.s}:{})}}}voir(1);apres(!!d);relier()};
 const demarre=(f,apres)=>{dehors=f;const hot=window.claude?.hot;hot?.snapshot?.(()=>({S,X}));if(hot?.ready)hot.ready(d=>debut(d,apres));else debut(hot?.data,apres)};
 document.addEventListener('visibilitychange',()=>{if(document.hidden){clearTimeout(minuteur);pousser()}});
 const regler=o=>{S.set={...S.set,...o,u:Date.now()};document.body.classList.toggle('calme',!S.set.anim);garder()};
@@ -4782,7 +5253,7 @@ document.getElementById('m').addEventListener('click',e=>{const r=e.target.close
 const WEB=(()=>{
 // Adresse du service d'envoi (dossier service/). Vide : seuls les appareils déjà reliés par GitHub reçoivent des notifications.
 const SERVICE='https://eureka.romainiznogood4.workers.dev',SRV='eureka-service';
-const VERSION='b245a4b250',COD='eureka-abonnement',AG='eureka-agenda';
+const VERSION='0bfc1ed742',COD='eureka-abonnement',AG='eureka-agenda';
 const lit=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},ecrit=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
 const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 const installee=()=>navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
@@ -4877,10 +5348,10 @@ const u=e?haut(image(e.i||sid(e.n||e.file?.[0]?.[0]||'ferrari')),`<h1>On reprend
 :h.length||p?haut(h.length?ill(h[h.length-1]):parade(),`<h1>${h.length?'C\'est fait pour aujourd\'hui':'Tout est à jour'}</h1><p style="margin:8px 0 16px">${p?`Prochaine leçon ${quand(p.j)} : ${nL(p.k)}.`:'Tu as lu tout ce qui est écrit dans tes sujets. Choisis-en un autre pour continuer.'}</p><button class="go" data-o="${p?'frise':'sujets'}">${p?'Voir ma frise':'Choisir un sujet'}</button>${p?'<button class="sec" data-suite>Continuer avec la leçon suivante</button>':''}`)
 :haut(parade(),`<h1>${appris?'Et maintenant ?':'<span style="white-space:nowrap">Que veux-tu</span> apprendre ?'}</h1><p style="margin:8px 0 16px">Aucun sujet en cours. Choisis ${appris?'le suivant':'le premier'} dans la banque.</p><button class="go" data-o="sujets">Choisir un sujet</button>`);
 const E_=M.envies();
-return u+(C.length||appris?'':prets())+`<section class="vite" style="margin-top:${C.length||appris?0:26}px"><h2>Pas envie aujourd'hui ?</h2><p>Trois questions, moins de deux minutes. C'est déjà ça de gagné sur l'oubli.</p><button class="sec" data-rapide>3 questions rapides</button></section>
-<section class="bloc"><h2 style="margin-bottom:12px">Tes sujets en cours</h2>${C.map(i=>lig(i,fin[i])).join('')}${att.map(i=>lig(i)+`<p class="petit">Tu as lu ce qui est écrit. Les ${S[i].n-M.ecrites(i)} leçons suivantes viendront plus tard.</p>`).join('')}${Array.from({length:Math.max(0,3-C.length)},()=>'<button class="libre" data-o="sujets">Une place libre : choisir un sujet</button>').join('')}<button class="sec" style="margin-top:14px" data-prog>Modifier mon programme</button></section>
+return u+(C.length||appris?'':prets())+`<section class="bloc"><h2 style="margin-bottom:12px">Tes sujets en cours</h2>${C.map(i=>lig(i,fin[i])).join('')}${att.map(i=>lig(i)+`<p class="petit">Tu as lu ce qui est écrit. Les ${S[i].n-M.ecrites(i)} leçons suivantes viendront plus tard.</p>`).join('')}${Array.from({length:Math.max(0,3-C.length)},()=>'<button class="libre" data-o="sujets">Une place libre : choisir un sujet</button>').join('')}<button class="sec" style="margin-top:14px" data-prog>Modifier mon programme</button></section>
 <section class="bloc"><h2>Tes envies</h2><p class="petit" style="margin:0">${E_.length?'Ils attendent leur tour.':'Rien pour l\'instant. Tu peux garder un sujet ici pour plus tard.'}</p>${E_.length?`<div class="env">${E_.map(i=>`<button class="su" data-s="${i}"><span class="v">${pic(i)}</span><b>${S[i].nom}</b></button>`).join('')}</div>`:''}</section>
 ${C.length||appris?prets():''}
+<section class="vite"><h2>Pas envie aujourd'hui ?</h2><p>Trois questions, moins de deux minutes. C'est déjà ça de gagné sur l'oubli.</p><button class="sec" data-rapide>3 questions rapides</button></section>
 ${WEB?WEB.section():`<section class="bloc"><h2>Essayer les notifications</h2><p class="petit">Une simulation : rien n'arrive encore sur ton téléphone.</p><div class="notifs"><button data-nt="matin"><span class="rond">${pers('enzo')}</span><span>Le matin<small>Une question intrigante, et sa réponse</small></span></button><button data-nt="jour"><span class="rond">${pic(l[0]?sid(l[0]):'france')}</span><span>L'après-midi<small>Ta leçon du jour</small></span></button></div></section>`}
 <section class="bloc"><h2>Réglages</h2><h3 style="margin-top:12px">Ton rythme</h3>${seg()}<h3 style="margin-top:18px">Les animations</h3><div class="seg" role="group" aria-label="Animations">${[1,0].map(k=>`<button data-anim="${k}" aria-pressed="${(M.etat().set.anim?1:0)===k}">${k?'Avec':'Sans'}</button>`).join('')}</div></section>
 <div class="note"><p data-sauve>${M.sauve()}</p><button data-rouvrir>Revoir la page d'ouverture</button><br><button data-zero>Tout effacer et recommencer</button></div><div class="fin"></div>`};
