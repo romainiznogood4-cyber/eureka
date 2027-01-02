@@ -313,52 +313,100 @@ dialog.E{display:none;height:auto;max-height:84dvh;overflow:auto}dialog.E[open]{
 .A .banq header h2{font-size:30px}
 .A .banq header p{margin-top:6px;color:#c7d0f0}
 .A .banq header b{color:#f0cf9c}
-.A .sce{position:relative;overflow:hidden}
-.A .sce .bqs{display:block;width:100%;height:auto}
-.A .nomB{font:800 27px Jost,Futura,"Century Gothic",sans-serif;fill:#fff;letter-spacing:2px}
-.A .dit{position:absolute;width:56%;transform:translateY(-100%);background:#f0cf9c;color:#141b3d;border-radius:14px;padding:8px 12px 10px;font:600 15.5px/1.25 Jost,Futura,sans-serif;animation:a-ditB .28s cubic-bezier(.3,1.5,.5,1) both;pointer-events:none;z-index:2}
-.A .dit b{display:block;font:700 13px/1.3 Mulish,Arial,sans-serif;color:#7a4a1c}
-@keyframes a-ditB{from{transform:translateY(-100%) scale(.3);opacity:0}}
 .A .cmd{padding:16px 20px 22px;display:grid;gap:10px}
 .A .cmd .go{background:#f0cf9c;color:#141b3d}
 .A .cmd p{font-size:14.5px;color:#c7d0f0}
 .A .cmd :focus-visible{outline-color:#fff}
 .A .deuxB{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.A .dit::after{content:"";position:absolute;left:clamp(12px,calc(var(--t) - 9px),calc(100% - 30px));bottom:-11px;border:9px solid transparent;border-top:12px solid #f0cf9c;border-bottom:0}
-.A .inv .tchin{display:none}
-.A .toast .inv:not(.ombre):not(.dodoB) .tchin{display:inline}
-.A .toast .inv:not(.ombre):not(.dodoB) .repos{display:none}
-.A .inv.ombre{filter:brightness(0);opacity:.55}
-.A .dodoB{filter:saturate(.3) brightness(.6)}
-.A .bal{animation:a-balB 2.6s var(--d) ease-in-out infinite alternate;transform-origin:0 100px}
-@keyframes a-balB{from{transform:rotate(-2.5deg)}to{transform:rotate(2.5deg) translateY(-2px)}}
-.A .ombre .bal,.A .dodoB .bal{animation:none}
-.A .inv.dehors{visibility:hidden}
-.A .inv.arrive{animation:a-arrB .8s cubic-bezier(.25,.8,.35,1) both}
-@keyframes a-arrB{0%{transform:translate(var(--dx),0)}20%{transform:translate(calc(var(--dx)*.72),-16px)}40%{transform:translate(calc(var(--dx)*.48),0)}60%{transform:translate(calc(var(--dx)*.22),-14px)}80%{transform:translate(0,0)}90%{transform:translateY(-9px)}100%{transform:none}}
-.A .parle .bal{animation:a-parB .32s ease-in-out infinite alternate}
-@keyframes a-parB{from{transform:translateY(0) scale(1.1)}to{transform:translateY(-7px) scale(1.1)}}
-.A .toast .inv .bal{animation:a-hopB .42s calc(var(--d)*.3) ease-in-out 7 alternate}
-@keyframes a-hopB{to{transform:translateY(-16px)}}
-.A .lev{animation:a-levB .4s cubic-bezier(.3,1.5,.5,1) both;transform-origin:34px 40px}
-@keyframes a-levB{from{transform:rotate(80deg)}}
-.A .lant{animation:a-lanB 3s ease-in-out infinite alternate}
-@keyframes a-lanB{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
-.A .et{animation:a-etB 2.4s infinite alternate}
-@keyframes a-etB{from{opacity:.25}}
-.A .feu>g{opacity:0}
-.A .toast .feu>g{animation:a-feuB 1.1s calc(var(--i)*.32s) ease-out 2 both}
-@keyframes a-feuB{0%{transform:scale(0);opacity:0}25%{opacity:1}100%{transform:scale(1.7);opacity:0}}
-.A .conf rect{opacity:0}
-.A .toast .conf rect{animation:a-cfB 2.3s linear both}
-@keyframes a-cfB{0%{opacity:1}90%{opacity:1}100%{transform:translateY(600px) rotate(600deg);opacity:0}}
-.A .fixe .conf,.A .fixe .feu{display:none}
 .A .vue button{font-size:12.5px}
 .A .trois b{white-space:nowrap}
 @container(max-width:380px){
 .A .vue button{font-size:11px}
 .A .vue{gap:6px}
 }
+.A .rs{height:min(660px,84cqh);min-height:480px;position:relative;overflow:hidden}
+.A .pe{display:block}
+.A .story{height:100%;position:relative;color:#fff;overflow:hidden;display:flex;flex-direction:column}
+.A .story.nuit{color:#141b3d}
+.A .s-fil{display:flex;gap:5px;padding:12px 14px 0}
+.A .s-fil i{flex:1;height:4px;border-radius:2px;background:color-mix(in srgb,currentColor 30%,transparent);overflow:hidden}
+.A .s-fil i::before{content:"";display:block;height:100%;width:0;background:currentColor}
+.A .s-fil .ok::before{width:100%}
+.A .s-fil .en::before{animation:d-fil var(--ms) linear both}
+@keyframes d-fil{to{width:100%}}
+.A .s-page{flex:1;min-height:0;display:flex;flex-direction:column;animation:d-glis .4s cubic-bezier(.2,.9,.3,1) both}
+@keyframes d-glis{from{transform:translateX(60px);opacity:0}}
+.A .s-haut{padding:22px 22px 0}
+.A .s-haut p{font-weight:700;margin-bottom:6px}
+.A .s-haut h2{font-size:34px}
+.A .s-bas{margin-top:auto;padding:16px 22px 26px;font:600 19px/1.3 Jost,Futura,"Century Gothic",sans-serif}
+.A .story .z{position:absolute;top:30px;bottom:0;width:34%;left:0;z-index:3}
+.A .story .z.d{left:auto;right:0;width:66%}
+.A .s-gros{display:flex;align-items:baseline;gap:12px;font:600 21px/1.1 Jost,Futura,"Century Gothic",sans-serif}
+.A .s-gros b{font:800 118px/.95 Jost,Futura,"Century Gothic",sans-serif;font-variant-numeric:tabular-nums}
+.A .s-trio{flex:1;min-height:0;position:relative}
+.A .s-trio .pe{position:absolute;bottom:-6%;width:66%;animation:d-monte .7s cubic-bezier(.3,1.5,.5,1) both}
+.A .s-trio .a{left:-10%;animation-delay:.2s}
+.A .s-trio .b{left:20%;bottom:15%;width:54%;animation-delay:.75s}
+.A .s-trio.n2 .b,.A .s-trio .c{right:-16%;bottom:-6%;left:auto;width:66%;animation-delay:.45s}
+@keyframes d-monte{from{transform:translateY(110%)}}
+.A .s-pile{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-content:center;gap:18px 10px;padding:12px 16px}
+.A .s-pile figure{margin:0;background:#fff;color:#141b3d;padding:6px 6px 0;border-radius:8px;transform:rotate(var(--r));animation:d-tombe .5s calc(.25s + var(--n)*.27s) cubic-bezier(.3,1.3,.5,1) both;box-shadow:0 5px 14px #0004}
+.A .s-pile svg{display:block;width:100%;height:clamp(50px,11vh,92px);border-radius:4px}
+.A .s-pile figcaption{font:700 15px/1.7 Jost,Futura,"Century Gothic",sans-serif;text-align:center}
+@keyframes d-tombe{from{transform:translateY(-70vh) rotate(40deg)}}
+.A .s-cartes{flex:1;min-height:0;display:grid;align-content:center;gap:14px;padding:12px 20px 22px;perspective:900px}
+.A .s-cartes div{display:flex;gap:14px;align-items:center;background:#fff;border-radius:18px;padding:14px;animation:d-tourne .7s calc(.4s + var(--n)*1.5s) cubic-bezier(.3,1.3,.5,1) both;backface-visibility:hidden}
+.A .s-cartes i{flex:none;width:64px;height:64px;border-radius:32px;overflow:hidden}
+.A .s-cartes svg{width:100%;height:100%}
+.A .s-cartes p{font-size:16.5px;line-height:1.35}
+@keyframes d-tourne{from{transform:rotateX(-100deg);opacity:0}}
+.A .s-bain{flex:1;min-height:0;display:flex;align-items:center}
+.A .s-bain svg{width:100%;max-height:100%}
+.A .eau{transform:translate(0,var(--eau));animation:d-eau 2.8s .2s ease-out both}
+@keyframes d-eau{from{transform:translate(-60px,262px)}to{transform:translate(0,var(--eau))}}
+.A .bn{animation:d-balB2 2s ease-in-out infinite alternate;transform-origin:180px 200px}
+@keyframes d-balB2{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+.A .mou{animation:d-bul 2.4s ease-out infinite}
+@keyframes d-bul{0%{transform:translateY(20px) scale(.3)}60%{opacity:.85}100%{transform:translateY(-70px) scale(1.2);opacity:0}}
+.A .s-pont{width:100%;margin:auto 0;overflow:visible}
+.A .s-pont .arc,.A .s-pont .tab{fill:none;stroke:#f0cf9c;stroke-width:7;stroke-linecap:round;stroke-dasharray:1;animation:d-trace 1.3s .7s ease-out both}
+.A .s-pont .tab{stroke:#fff;animation-delay:1.3s}
+@keyframes d-trace{from{stroke-dashoffset:1;opacity:0}1%{opacity:1}}
+.A .cab{animation:d-par .3s calc(1.5s + var(--n)*.1s) both}
+@keyframes d-par{from{opacity:0}}
+.A .m1,.A .m2{animation:d-pop .5s .2s cubic-bezier(.3,1.5,.5,1) both;transform-box:fill-box;transform-origin:center}
+.A .m2{animation-delay:.45s}
+@keyframes d-pop{from{transform:scale(0)}}
+.A .s-deux{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:0 22px 30px}
+.A .s-deux p{font-size:16px;line-height:1.35}
+.A .s-deux b{display:block;font:800 34px Jost,Futura,"Century Gothic",sans-serif;color:#f0cf9c}
+.A .s-enzo{flex:1;min-height:0;position:relative;overflow:hidden}
+.A .s-enzo .pe{position:absolute;bottom:-4%;left:6%;height:78%;width:100%;animation:d-monte .8s .2s cubic-bezier(.3,1.4,.5,1) both}
+.A .ray{position:absolute;inset:-60%;background:repeating-conic-gradient(#e3b85c 0 12deg,#d6a645 12deg 24deg);animation:d-ray 40s linear infinite}
+@keyframes d-ray{to{transform:rotate(360deg)}}
+.A .pause *{animation-play-state:paused!important}
+.A .semT{padding:26px 20px 14px;font-size:28px}
+.A .s-trio.n1 .a{left:17%}
+.A .s-trio.n2 .a{left:-6%}
+.A .s-pile.n1{grid-template-columns:minmax(0,190px);justify-content:center}
+.A .s-pile.n2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.A .dit2 small{display:block;font:600 13px/1.3 Mulish,Arial,sans-serif;color:#7a4a1c;margin-top:3px}
+.A .dit2{position:absolute;top:12px;left:18px;right:18px;background:#f0cf9c;border-radius:14px;padding:9px 14px 11px;font:600 17px/1.25 Jost,Futura,"Century Gothic",sans-serif;animation:d-pop .4s 1.1s cubic-bezier(.3,1.5,.5,1) both;box-shadow:0 4px 12px #0003}
+.A .s-fin{position:relative;z-index:4;background:#141b3d;color:#fff;padding:16px 20px 20px;display:grid;gap:12px}
+.A .banq{margin-top:0}
+.A .banq h1{font-size:30px}
+.A .thea{position:relative;height:min(560px,70cqh);min-height:400px;overflow:hidden}
+.A .thea canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+.A .bulB{position:absolute;left:0;top:0;width:min(250px,64%);background:#f0cf9c;color:#141b3d;border-radius:14px;padding:8px 12px 10px;font:600 15.5px/1.25 Jost,Futura,sans-serif;pointer-events:none;z-index:2}
+.A .bulB b{display:block;font:700 13px/1.3 Mulish,Arial,sans-serif;color:#7a4a1c}
+.A .bulB::after{content:"";position:absolute;left:calc(var(--t,50%) - 9px);bottom:-11px;border:9px solid transparent;border-top:12px solid #f0cf9c;border-bottom:0}
+.A .flB{position:absolute;inset:auto 10px 10px;display:flex;justify-content:space-between;pointer-events:none}
+.A .flB button{pointer-events:auto;width:46px;height:46px;border-radius:23px;background:#141b3db8;color:#fff;display:grid;place-items:center}
+.A .flB svg{width:22px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.A .rs .z{background:none;border:0;padding:0;border-radius:0;box-shadow:none}
+.A .flB button{border:0;padding:0}
+.A .s-fin .go{width:100%;background:#f0cf9c;color:#141b3d;box-shadow:none}
 .E *{box-sizing:border-box;min-width:0}
 @media(min-width:560px){
 }
@@ -5231,7 +5279,7 @@ const importer=d=>{if(!valide(d))return false;S=fusion(S,{...neuf(),...d,ep:S.ep
 return {etat:()=>S,importer,A,sj,no,lc,ide,su,ecrites,fait,apprise,cours,attente,envies,poser,faitsLe,planning,prochaine,dus,revues,fini,dort,minutes,titreLec,enCours,doux,regler,zero,garder,demarre,bonsHist,sauve:()=>SAUVE[etatSauve],ouvert:()=>!!X.v,rencontreOk,vignette,typo,enl,PARL,dejaRevu}})();
 
 {
-// ---------- Le grand banquet : tous les personnages au même endroit ----------
+// ---------- Les personnages du banquet : dessins (PS) et répliques inventées (QB). La scène est dans dimanche.js ----------
 const BQT=(()=>{
 const or=(d,c=OR)=>P(d,c);
 const corps=(c,o,col='')=>`${P('M-50 104Q-56 44-40 34Q-22 26-10 20H10Q22 26 40 34Q56 44 50 104Z',c)}${P('M12 21Q22 26 40 34Q56 44 50 104H20Z',o)}${col}`;
@@ -5270,58 +5318,161 @@ montre:()=>cv('#a8324a','#86253a',P('M-20 24H20L16 104H-16Z','#fff4dd')+R(-11,62
 // Enzo : mêmes bras que les autres pour pouvoir trinquer
 const sansBras=t=>{for(const k of ['brasG','brasD']){const i=t.indexOf(`<g class="${k}">`);if(i<0)continue;let n=0,j=i;const re=/<g[\s>]|<\/g>/g;re.lastIndex=i;let x;while((x=re.exec(t))){n+=x[0]==='</g>'?-1:1;if(!n){j=re.lastIndex;break}}t=t.slice(0,i)+(k==='brasG'?'@@':'')+t.slice(j)}return t.replace('@@',bras('#5b5f75','#45495c'))};
 PS.ferrari=()=>sansBras(SJ.ferrari.perso('content'));
-const GR=['gg','wwii','proces','israel','judaisme','christianisme','islam'];
 // Nom, réplique inventée
 const QB={rome:['Jules César','Ne vous asseyez pas tous derrière moi, s\'il vous plaît.'],egypte:['Cléopâtre','On raconte que j\'arrive roulée dans un tapis. Ce soir, j\'ai pris la porte.'],revolution:['Le sans-culotte','La table est longue, mais toutes les chaises sont pareilles. J\'ai vérifié.'],napoleon:['Bonaparte','Une île au dessert ? Flottante, j\'espère. Les autres, j\'ai donné.'],froide:['Le diplomate','Le téléphone rouge sonne. C\'est pour commander l\'addition.'],espion:['L\'espion','Je ne suis pas là. Vous ne m\'avez pas vu reprendre du fromage.'],france:['De Gaulle','Je vous ai compris. Vous voulez encore du poulet.'],usa:['Kennedy','Nous choisissons d\'aller au dessert. Pas parce que c\'est facile.'],ue:['Robert Schuman','Partageons d\'abord le charbon et l\'acier. Pour le gâteau, il faudra un traité.'],espace:['L\'astronaute','Chez moi, la soupe flotte. Ici, c\'est presque trop simple.'],cerveau:['Le cerveau','Je pèse 2 % de vous et je mange 20 % du repas. Le pain, s\'il vous plaît.'],corps:['Le squelette','Merci, pas de dessert. Ça me traverse.'],spinoza:['Spinoza','La joie augmente ma puissance. Le fromage aussi.'],nietzsche:['Nietzsche','Ce qui ne me tue pas me donne faim.'],freud:['Freud','Vous reprenez du gâteau. Parlez-moi de votre mère.'],camus:['Camus','Il faut imaginer le cuisinier heureux.'],hugo:['Victor Hugo','J\'ai préparé un petit mot. Douze mille vers, à peine.'],poetes:['Rimbaud','J\'ai fini d\'écrire à vingt ans. J\'ai tout mon temps pour dîner.'],grecs:['Ulysse','Pardon, dix ans de retard. Il y avait du vent.'],ferrari:['Enzo Ferrari','Qui a garé une Ford devant l\'entrée ?'],foot:['L\'attaquant','On joue à onze. Les douze autres débarrassent.'],vin:['Le vigneron bougon','Trop jeune, trop vert, et bouché. Je parle de mon voisin, pas du vin.'],montre:['L\'horlogère','Vous êtes tous à l\'heure. Sauf Ulysse.']};
-const RANG=[['hugo','camus','freud','spinoza','nietzsche','poetes','ue','espion'],['froide','usa','egypte','corps','cerveau','foot','montre','vin'],['ferrari','rome','napoleon','grecs','france','revolution','espace']];
-const POS={},ORD=['montre','hugo','camus','spinoza','egypte','freud','ue','espion','usa','cerveau','nietzsche','foot','froide','corps','vin','poetes','ferrari','rome','revolution','napoleon','espace','france','grecs'];
-RANG.forEach((r,i)=>r.forEach((k,j)=>POS[k]=[[23+j*44.8,198,.40],[23+j*44.9,314,.44],[30+j*50,446,.52]][i].map((v,z)=>z?v:v)));
-const lanterne=(x,y,c)=>`<g class="lant" style="transform-origin:${x}px ${y-12}px">${L(`M${x} ${y-14}V${y-6}`,'#8a5a3c',1.5)}${C(x,y+2,17,c,'opacity=".18"')}<ellipse cx="${x}" cy="${y+2}" rx="8" ry="9" fill="${c}"/>${R(x-4,y-8,8,3,NU)}${R(x-4,y+9,8,3,NU)}</g>`;
-const plat=(x,y,k,n)=>G_(x,y,k,[P('M-16 4H16L10 10H-10Z','#fff')+P('M-13 4Q-12-9 2-10Q14-8 13 4Z','#b9692f')+P('M10-4l9-7 3 3-9 8Z','#fff4dd'),P('M-18 3H18V8H-18Z','#fff')+P('M-14 3V-8H14V3Z','#f2b3b8')+P('M-14-8Q-9-3-5-7T5-7T14-8V-5H-14Z','#fff')+R(-1,-16,2.400,8,OR)+C(0,-18,2.400,'#ffe9a8'),P('M-17 2H17Q14 11 0 11T-17 2Z','#8aa0dc')+C(-8,-1,6,'#7a2f6a')+C(0,-4,6,'#6f9a3a')+C(8,-1,6,RO),P('M-18 4L14-6 18 4V9H-18Z','#f0c04a')+C(-4,4,2,'#c98f2a')+C(7,1,2.500,'#c98f2a')][n%4]);
-const G_=(x,y,k,d)=>`<g transform="translate(${x} ${y}) scale(${k})">${d}</g>`;
-const table=(y,h,k,x0)=>`<g>${R(-20,y,400,7,'#fff8ea')}${P(`M-20 ${y+6}H380V${y+h}${Array.from({length:20},(_,i)=>`Q${370-i*20} ${y+h+7} ${360-i*20} ${y+h}`).join('')}Z`,'#e6d3b4')}${Array.from({length:10},(_,i)=>R(i*40-8,y+7,9,h-7,RO,'opacity=".85"')).join('')}${Array.from({length:5},(_,i)=>plat(x0+i*76,y-3*k,k,i+Math.round(y))).join('')}</g>`;
-const etoiles=Array.from({length:34},(_,i)=>C((i*97)%360,(i*53)%132,(i%3)*.5+.7,'#fff',`class="et" style="animation-delay:${i%7*.4}s"`)).join('');
-const feu=(x,y,c,i)=>`<g class="feu" style="--i:${i}" transform="translate(${x} ${y})"><g>${Array.from({length:12},(_,j)=>`<path d="M0-8V-30" stroke="${c}" stroke-width="3" stroke-linecap="round" transform="rotate(${j*30})"/>${C(0,0,0,c)}`).join('')}</g></g>`;
-const perso=(k,la)=>{const [x,y,s]=POS[k],g=x<180?-1:1;return `<g class="inv ${la==='ombre'?'ombre':''} ${la==='dort'?'dodoB':''}" data-k="${k}" style="--dx:${g*(x<180?x+60:420-x)}px;--d:${(ORD.indexOf(k)%5)*.37}s"><g transform="translate(${x} ${y}) scale(${s})"><g class="bal">${PS[k]()}</g></g>${la?'':`<rect data-b="inv:${k}" x="${x-22}" y="${y-22}" width="44" height="${s*70+20}" fill="transparent" style="cursor:pointer"/>`}</g>`};
-const scene_=etat=>{const rang=i=>RANG[i].map(k=>perso(k,etat(k))).join('');return `<svg class="bqs" viewBox="0 0 360 560" role="img" aria-label="Grand banquet de nuit, sous des lanternes : les personnages de tous les sujets sont réunis autour de trois longues tables">
-${R(0,0,360,560,'#141b3d')}${P('M0 0H360V150H0Z','#1a2452')}${etoiles}${C(318,40,17,'#ffe9a8')}${C(311,36,15,'#1a2452')}
-<g class="feux">${feu(70,52,OR,0)}${feu(180,30,'#ff9aa6',1)}${feu(286,70,'#8fe0c0',2)}${feu(124,84,'#cfe0ff',3)}${feu(238,46,OR,4)}</g>
-${P('M0 168V112H26V92H70V118H98V80L120 62 142 80V124H176V100H214V126H238V86H286V110H316V74L336 58 360 78V168Z','#22306e')}${[[12,126],[40,106],[54,106],[116,92],[116,110],[190,112],[252,100],[268,100],[252,118],[334,90],[334,110]].map(([x,y],i)=>R(x,y,7,10,i%3?'#ffd97a':'#3a4a94')).join('')}${P('M0 160Q180 146 360 160V560H0Z','#3b2c4e')}${Array.from({length:9},(_,i)=>P(`M${i*48-20} 560L${120+i*15} 166h3L${i*48+10} 560Z`,'#46365c')).join('')}
-${L('M-5 96Q90 150 180 116T365 96','#8a5a3c',2)}${L('M-5 40Q60 70 110 62M250 62Q310 66 365 30','#8a5a3c',2)}${[[24,113],[66,128],[294,120],[336,109]].map(([x,y],i)=>lanterne(x,y+10,[OR,'#ff9aa6','#8fe0c0'][i%3])).join('')}
-<g class="ban">${P('M84 104Q180 128 276 104L272 142Q180 164 88 142Z',RO)}${P('M84 104L70 112 76 124 66 138 88 142ZM276 104L290 112 284 124 294 138 272 142Z','#a8243a')}<path id="arcB" d="M94 138Q180 160 266 138" fill="none"/><text class="nomB"><textPath href="#arcB" startOffset="50%" text-anchor="middle">EURÉKA !</textPath></text></g>
-${rang(0)}${table(232,34,.72,28)}${rang(1)}${table(352,40,.86,24)}${rang(2)}${table(488,90,1.050,30)}
-<g class="conf">${Array.from({length:44},(_,i)=>`<rect x="${(i*83)%360}" y="-16" width="5" height="9" fill="${[OR,RO,'#fff','#8fe0c0','#8aa0dc'][i%5]}" style="animation-delay:${(i*17%40)/20}s"/>`).join('')}</g></svg>`};
-return {PS,QB,GR,POS,ORD,scene:scene_,G_}})();
-const placeB=k=>{const f=M.fini(k);return f?(M.dort(k)?'dort':''):'ombre'};
-let bqT=[],bqJoue=false;
-const banquet=()=>{const ids=Object.keys(BQT.QB),n=ids.filter(M.fini).length,z=ids.filter(M.dort),g=Object.keys(SJ).filter(i=>SJ[i].SEC?.length&&M.fait(i));
-return `<section class="banq" id="banq"><header><h2>Le grand banquet</h2><p>${complet?'<b>Simulation :</b> voilà à quoi il ressemblera quand tu auras terminé tous les sujets.':n?`${pl(n,'personnage')} sur ${ids.length} à table. Chaque sujet terminé ramène le sien.`:`Chaque sujet terminé ramène son personnage à table. Pour l'instant, ${ids.length} chaises attendent.`}</p></header>
-<div class="sce ${M.doux()?'':'fixe'}" id="sce">${BQT.scene(k=>complet?'':placeB(k))}<div class="dit" id="dit" role="status" hidden></div></div>
-<div class="cmd">${complet?`<button class="go" data-b="rejoue">Revoir l'arrivée</button><div class="deuxB"><button class="sec" data-b="toast">Trinquer</button><button class="sec" data-b="reel">Mon banquet</button></div><p>Touche un personnage pour l'écouter. Les répliques sont inventées.</p>`:`<button class="go" data-b="complet">Voir le banquet au complet</button>${n?'<button class="sec" data-b="toast">Trinquer</button>':''}`}
-${z.map(i=>`<button class="sec" data-m="reveil" data-i="${i}">Réveiller ${SJ[i].court}</button>`).join('')}${g.map(i=>`<button class="sec" data-m="galerie" data-i="${i}">${SJ[i].qui}, ses secrets</button>`).join('')}${M.rencontreOk()?'<button class="sec" data-m="rencontre">De Gaulle croise Bonaparte</button>':''}</div>
-</section>`};
-const arreteB=()=>{bqT.forEach(clearTimeout);bqT=[]},apres=(ms,f)=>bqT.push(setTimeout(()=>{if($('sce'))f()},ms));
-const parleB=(k,t)=>{const d=$('dit');if(!d)return;if(!k){d.hidden=true;$('sce').querySelectorAll('.parle').forEach(x=>x.classList.remove('parle'));return}const [x,y,z_]=BQT.POS[k],[n,r]=BQT.QB[k];$('sce').querySelectorAll('.parle').forEach(z=>z.classList.remove('parle'));$('sce').querySelector(`[data-k="${k}"]`)?.classList.add('parle');
-d.hidden=false;d.innerHTML=typo(`<b>${n}</b>« ${t||r} »`);d.style.setProperty('--x',x/3.6+'%');d.style.top=(y-90*z_)/5.6+'%';d.style.left=Math.max(3,Math.min(41,x/3.6-28))+'%';d.style.setProperty('--t',(x/3.6-Math.max(3,Math.min(41,x/3.6-28)))/.56+'%');d.style.animation='none';d.offsetWidth;d.style.animation=''};
-const toastB=()=>{const s=$('sce');if(!s)return;s.classList.remove('toast');void s.offsetWidth;s.classList.add('toast');apres(3600,()=>s.classList.remove('toast'))};
-const bavardage=i=>{const o=['cerveau','ferrari','nietzsche','espion','rome','freud','vin','hugo','napoleon','corps','montre','egypte','france','camus','foot','usa','revolution','spinoza','espace','froide','ue','poetes'];apres(1400,()=>{parleB(o[i%o.length]);apres(4600,()=>{parleB();bavardage(i+1)})})};
-// L'arrivée : un par un, Ulysse bon dernier, puis tout le monde trinque
-const arrivee=()=>{arreteB();parleB();const s=$('sce');if(!s||!complet)return;if(!M.doux()){s.classList.add('toast');return}
-s.classList.remove('toast');const inv=k=>s.querySelector(`.inv[data-k="${k}"]`);BQT.ORD.forEach(k=>{const e=inv(k);e.classList.remove('arrive');e.classList.add('dehors')});void s.offsetWidth;
-const pas=230;BQT.ORD.slice(0,-1).forEach((k,i)=>apres(300+i*pas,()=>{const e=inv(k);e.classList.remove('dehors');e.classList.add('arrive')}));const t=300+22*pas;
-apres(t+500,()=>parleB('montre','Il en manque un. Comme d\'habitude.'));apres(t+2700,()=>{parleB();const e=inv('grecs');e.classList.remove('dehors');e.classList.add('arrive')});apres(t+3400,()=>parleB('grecs'));apres(t+6200,()=>{parleB();toastB()});apres(t+10200,()=>bavardage(0))};
-const fetera=()=>{arreteB();const s=$('sce');if(!s||!complet)return;if(bqJoue)return bavardage(3);const o=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){o.disconnect();if($('sce')===s){bqJoue=true;arrivee()}}},{root:m,threshold:.45});if(M.doux())BQT.ORD.forEach(k=>s.querySelector(`.inv[data-k="${k}"]`).classList.add('dehors'));o.observe(s)};
+return {PS,QB}})();
+
+// ---------- Dimanche : le théâtre (banquet en perspective), puis la semaine en story ----------
+const DIM=(()=>{
+const PLATS=[P('M-16 4H16L10 10H-10Z','#fff')+P('M-13 4Q-12-9 2-10Q14-8 13 4Z','#b9692f')+P('M10-4l9-7 3 3-9 8Z','#fff4dd'),P('M-18 3H18V8H-18Z','#fff')+P('M-14 3V-8H14V3Z','#f2b3b8')+P('M-14-8Q-9-3-5-7T5-7T14-8V-5H-14Z','#fff')+R(-1,-16,2.400,8,OR)+C(0,-18,2.400,'#ffe9a8'),P('M-17 2H17Q14 11 0 11T-17 2Z','#8aa0dc')+C(-8,-1,6,'#7a2f6a')+C(0,-4,6,'#6f9a3a')+C(8,-1,6,RO),P('M-18 4L14-6 18 4V9H-18Z','#f0c04a')+C(-4,4,2,'#c98f2a')+C(7,1,2.500,'#c98f2a')];
+// ----- Petit moteur en perspective : une caméra, des surfaces et des personnages découpés
+const borne=(x,a,b)=>Math.max(a,Math.min(b,x)),mix=(a,b,t)=>a+(b-a)*t,lisse=t=>{t=borne(t,0,1);return t*t*(3-2*t)};
+// Images : chaque dessin SVG devient une image, prête à être posée dans le décor
+const IMG={};
+const image=(id,svg,x,y,w,h,z=2)=>IMG[id]||(IMG[id]=(()=>{const o={x,y,w,h,ok:false,c:document.createElement('canvas')},i=new Image();o.c.width=w*z;o.c.height=h*z;
+o.pret=new Promise(r=>{i.onload=()=>{o.c.getContext('2d').drawImage(i,0,0,w*z,h*z);o.ok=true;r()};i.onerror=r});
+i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${x} ${y} ${w} ${h}" width="${w*z}" height="${h*z}">${svg}</svg>`);return o})());
+const ombre=(id,src,coul,mode='source-in')=>IMG[id]||(IMG[id]=(()=>{const o={...src,c:document.createElement('canvas'),ok:false};o.pret=src.pret.then(()=>{o.c.width=src.c.width;o.c.height=src.c.height;const g=o.c.getContext('2d');g.drawImage(src.c,0,0);g.globalCompositeOperation=mode;g.fillStyle=coul;g.fillRect(0,0,o.c.width,o.c.height);o.ok=true});return o})());
+const regard=(e,t)=>{const x=t[0]-e[0],y=t[1]-e[1],z=t[2]-e[2];return {e,yaw:Math.atan2(x,z),pitch:Math.atan2(-y,Math.hypot(x,z))}};
+// sc : {f, hy, cam(v), fond(v), objets(v,ajoute)}
+const vue3d=(cv,sc)=>{const g=cv.getContext('2d'),v={g,cv,t:0,W:0,H:0,f:1,c:null,bouge:0,sc,vif:true};let prev=0,raf=0,fini=false,visible=true;
+v.taille=()=>{const r=cv.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1),w=Math.round(r.width),h=Math.round(r.height);if(!w||!h)return false;if(w!==v.W||h!==v.H||cv.width!==Math.round(w*d)){v.W=w;v.H=h;cv.width=Math.round(w*d);cv.height=Math.round(h*d);v.d=d}return true};
+v.vers=p=>{const c=v.c,X=p[0]-c.e[0],Y=p[1]-c.e[1],Z=p[2]-c.e[2],x=X*v.ca-Z*v.sa,z=X*v.sa+Z*v.ca;return [x,Y*v.cb+z*v.sb,z*v.cb-Y*v.sb]};
+v.ecran=q=>[v.W/2+v.f*q[0]/q[2],v.H*(sc.hy||.5)-v.f*q[1]/q[2]];
+v.proj=p=>{const q=v.vers(p);return q[2]<.1?null:[...v.ecran(q),v.f/q[2],q[2]]};
+const PRES=.12;
+v.poly=(pts,c,trait,ep)=>{const q=pts.map(v.vers),o=[];for(let i=0;i<q.length;i++){const a=q[i],b=q[(i+1)%q.length];if(a[2]>PRES)o.push(a);if((a[2]>PRES)!==(b[2]>PRES)){const k=(PRES-a[2])/(b[2]-a[2]);o.push([mix(a[0],b[0],k),mix(a[1],b[1],k),PRES])}}
+if(o.length<3)return;g.beginPath();o.forEach((p,i)=>{const e=v.ecran(p);i?g.lineTo(e[0],e[1]):g.moveTo(e[0],e[1])});g.closePath();if(c){g.fillStyle=c;g.fill();if(!trait){g.strokeStyle=c;g.lineWidth=.6;g.stroke()}}if(trait){g.strokeStyle=trait;g.lineWidth=ep||1;g.stroke()}};
+v.ligne=(pts,c,ep)=>{g.beginPath();let deb=true,k=1;for(const p of pts){const e=v.proj(p);if(!e){deb=true;continue}deb?g.moveTo(e[0],e[1]):g.lineTo(e[0],e[1]);deb=false;k=e[2]}g.strokeStyle=c;g.lineWidth=Math.max(.6,ep*k);g.lineCap='round';g.stroke()};
+// Pose une image debout face à nous ; (ax, ay) : point du dessin posé sur p ; 100 unités du dessin = 1 mètre
+v.pose=(im,p,s=1,o={})=>{const e=v.proj(p);if(!e||!im.ok)return null;const k=e[2]*s/100,sx=(o.sx||1)*(o.flip?-1:1),sy=o.sy||1;if(e[0]<-im.w*k*1.2||e[0]>v.W+im.w*k*1.2)return null;
+g.save();g.translate(e[0],e[1]+(o.dy||0)*k);if(o.r)g.rotate(o.r);g.scale(k*sx,k*sy);if(o.a!=null)g.globalAlpha=o.a;if(o.add)g.globalCompositeOperation='lighter';g.drawImage(im.c,im.x-(o.ax||0),im.y-(o.ay||0),im.w,im.h);g.restore();
+return {x:e[0],y:e[1],k,z:e[3],gche:e[0]+(im.x-(o.ax||0))*k,haut:e[1]+(im.y-(o.ay||0))*k}};
+const rendu=ms=>{if(fini)return;raf=0;const dt=Math.min(.05,prev?(ms-prev)/1000:0);prev=ms;if(!visible||!cv.isConnected||!$('E').hidden){if(cv.isConnected)raf=requestAnimationFrame(rendu);return}
+if(v.taille()){v.t+=dt;const but=sc.cam(v,dt);if(!v.c||v.saut){v.c={e:[...but.e],yaw:but.yaw,pitch:but.pitch};v.saut=false}else{const k=M.doux()?1-Math.exp(-dt*(but.vit||3)):1,da=((but.yaw-v.c.yaw+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI;v.c.e=v.c.e.map((x,i)=>mix(x,but.e[i],k));v.c.yaw+=da*k;v.c.pitch=mix(v.c.pitch,but.pitch,k)}
+v.ca=Math.cos(v.c.yaw);v.sa=Math.sin(v.c.yaw);v.cb=Math.cos(v.c.pitch);v.sb=Math.sin(v.c.pitch);v.f=sc.f(v.W,v.H);
+g.setTransform(v.d,0,0,v.d,0,0);g.clearRect(0,0,v.W,v.H);sc.fond(v);const l=[];sc.objets(v,(p,f,plus=0)=>{const z=typeof p==='number'?p:v.vers(p)[2];l.push([z+plus,f])});l.sort((a,b)=>b[0]-a[0]).forEach(x=>x[1]());sc.devant?.(v)}
+raf=requestAnimationFrame(rendu)};
+const io=new IntersectionObserver(e=>{visible=e[e.length-1].isIntersecting;prev=0});io.observe(cv);
+v.stop=()=>{fini=true;cancelAnimationFrame(raf);io.disconnect()};raf=requestAnimationFrame(rendu);return v};
+const ciel=(v,...c)=>{const g=v.g.createLinearGradient(0,0,0,v.H);c.forEach(([s,x])=>g.addColorStop(s,x));v.g.fillStyle=g;v.g.fillRect(0,0,v.W,v.H)};
+const halo=(v,x,y,r,c,a=1)=>{if(r<.5)return;const g=v.g,d=g.createRadialGradient(x,y,0,x,y,r);d.addColorStop(0,c);d.addColorStop(1,'transparent');g.save();g.globalAlpha=a;g.globalCompositeOperation='lighter';g.fillStyle=d;g.fillRect(x-r,y-r,2*r,2*r);g.restore()};
+const ecrit=(v,p,t,taille,c,o={})=>{const e=v.proj(p);if(!e)return;const g=v.g;g.save();g.translate(e[0],e[1]);if(o.r)g.rotate(o.r);g.font=`${o.g||700} ${taille*e[2]}px Jost,Futura,"Trebuchet MS",sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillStyle=c;g.fillText(t,0,0,(o.max||99)*e[2]);g.restore()};
+
+// ----- Personnages assis
+const sansBras=(h,c)=>{const d=new DOMParser().parseFromString(`<svg xmlns="http://www.w3.org/2000/svg">${h}</svg>`,'image/svg+xml').documentElement;d.querySelectorAll('.'+c).forEach(x=>x.remove());return [...d.childNodes].map(x=>new XMLSerializer().serializeToString(x)).join('')};
+// La chaise et le bas du corps, cachés dans la version à plat
+const assis=(k,h)=>{const m=h.match(/fill="(#[0-9a-f]{3,6})"/i),c={corps:'#3a2a44',cerveau:'#2742b8',grecs:'#7a2f45',montre:'#a8324a',egypte:'#fff4dd'}[k]||(m?m[1]:'#333');
+return P('M-44 12Q-44-2-30-2H30Q44-2 44 12V146H-44Z','#7a4a30')+P('M30-2Q44-2 44 12V146H34V12Q34 2 30-2Z','#5d3623')+R(-42,140,9,34,'#5d3623')+R(33,140,9,34,'#4a2a1c')+(k==='corps'?R(-20,140,7,30,'#fff8ea')+R(13,140,7,30,'#fff8ea'):P('M-30 138H-6V170H-30Z',NU)+P('M6 138H30V170H6Z','#0d1330'))+P('M-36 176Q-34 164-18 165H-4V176ZM36 176Q34 164 18 165H4V176Z','#2a1a1c')+h+P('M-50 103H50V134Q50 146 38 146H-38Q-50 146-50 134Z',c)+P('M20 103H50V134Q50 146 38 146H20Z','rgba(0,0,0,.18)')};
+const perso=(k,pose)=>image(k+pose,assis(k,sansBras(BQT.PS[k](),pose==='repos'?'tchin':'repos')),-100,-118,205,296,2);
+const nuit=k=>ombre(k+'ombre',perso(k,'repos'),'#0c1230');
+const plat=n=>image('plat'+n,PLATS[n],-24,-26,48,40,4);
+const VERRE=()=>image('verre',P('M-10-26H10L7-4Q0 2-7-4Z',OR)+P('M2-26H10L7-4Q4 0 2 0Z','#b5852c')+R(-2,-2,4,9,OR)+P('M-9 7H9V11H-9Z',OR)+P('M-9-27Q0-31 9-27Z','#a8324a'),-14,-34,28,48,5);
+const BOUGIE=()=>image('bougie',R(-4,-20,8,34,'#fff4dd')+R(0,-20,4,34,'#e3cba4')+P('M-12 12H12V17H-12Z',OR)+P('M0-42Q9-30 0-21Q-9-30 0-42Z','#ffd97a')+P('M0-34Q4-28 0-22Q-4-28 0-34Z','#fff'),-16,-46,32,66,4);
+const gris=k=>ombre(k+'dort',perso(k,'repos'),'rgba(20,27,61,.48)','source-atop');
+const artifices=(v,E,l)=>{const t=v.t-E.toast;if(t<0||t>4.2||!M.doux())return;const g=v.g;l.forEach(([x,y,r,c],i)=>{for(const rep of[0,1.7]){const u=(t-i*.3-rep)/1.3;if(u<=0||u>=1)continue;const R_=r*v.W*(1-(1-u)**3);g.save();g.globalAlpha=1-u*u;g.strokeStyle=c;g.lineWidth=3;g.lineCap='round';for(let j=0;j<16;j++){const a=j*Math.PI/8+i,ch=u*u*20;g.beginPath();g.moveTo(x*v.W+Math.cos(a)*R_*.55,y*v.H+Math.sin(a)*R_*.55+ch);g.lineTo(x*v.W+Math.cos(a)*R_,y*v.H+Math.sin(a)*R_+ch);g.stroke()}halo(v,x*v.W,y*v.H,R_*1.5,c,.35*(1-u));g.restore()}})};
+const confettis=(v,t0,n=70)=>{const t=v.t-t0;if(t<0||t>4.5||!M.doux())return;const g=v.g;for(let i=0;i<n;i++){const x=(i*83%101)/101*v.W+Math.sin(t*3+i)*14,y=-20-(i*37%60)*5+t*(190+i%5*36);if(y>v.H)continue;g.save();g.translate(x,y);g.rotate(t*5+i);g.fillStyle=[OR,RO,'#fff','#8fe0c0','#8aa0dc'][i%5];g.fillRect(-3,-5,6,10*Math.abs(Math.cos(t*6+i))+1);g.restore()}};
+// ----- Le théâtre au couchant : trois gradins en arc autour du feu
+const ILES=()=>image('iles',P('M-200 40Q-160-18-110 2Q-80-30-40 8Q-10 20 10 40Z','#8a4f7d')+P('M60 40Q100-10 140 6Q170-8 205 40Z','#a35a80')+[[-124,-2],[-112,-6],[-100,0],[-90,4],[-108,6],[134,4],[146,0],[156,8]].map(([x,y],i)=>R(x,y,10,11,'#fff4dd')+R(x+6,y,4,11,'#e3b7a0')+(i%3?'':C(x+5,y,5,'#4d67d6'))).join(''),-210,-40,420,84,2);
+const COLONNE=()=>image('colonne',R(-15,-190,30,12,'#fff4dd')+P('M-11-178H11L9-160H-9Z','#f0d9b8')+R(-9,-162,18,150,'#fff4dd')+R(3,-162,6,150,'#e0b894')+L('M-4-158V-14','#ead0ac',2)+R(-14,-12,28,12,'#f0d9b8'),-18,-192,36,194,2);
+const CYP=()=>image('cyp',P('M0-150Q20-80 15-10H-15Q-20-80 0-150Z','#3c5a4e')+P('M0-150Q20-80 15-10H2Q8-80 0-150Z','#2d463f')+R(-3,-12,6,12,'#4a3022'),-20,-152,40,154,2);
+const sTheatre=rang=>{const GR=[{r:2.75,n:5,h:.15},{r:4.5,n:8,h:1.15},{r:6.3,n:10,h:2.15}],ou=rang,AM=1.13;let n=0;const pos={};GR.forEach(g=>{for(let i=0;i<g.n;i++){const a=g.n===1?0:mix(-AM+.06,AM-.06,i/(g.n-1));pos[ou[n++]]=[a,g]}});
+const P3=(a,r,y)=>[Math.sin(a)*r,y,Math.cos(a)*r];const arc=(r,y,n=26,a0=-AM-.12,a1=AM+.12)=>Array.from({length:n+1},(_,i)=>P3(mix(a0,a1,i/n),r,y));const ici=k=>{const [a,g]=pos[k];return P3(a,g.r,g.h+.85)};
+return {hy:.5,f:(w,h)=>Math.min(w*1.22,h*.95),cam(v){const E=this.etat,a=borne(E.drag,-.8,.8)*1.1+(M.doux()&&!E.main?Math.sin(v.t*.22)*.16:0);if(E.parle&&E.phase!=='arrivee'){const p=ici(E.parle),b=pos[E.parle][0]*.45;return {...regard([Math.sin(b)*p[0]*.2+p[0]*.5,p[1]+1.2,p[2]-5.4],[p[0],p[1]+.55,p[2]]),vit:2}}
+if(E.phase==='arrivee'){const u=lisse((v.t-E.deb)/E.dur),b=mix(-.75,0,u),r=mix(6.2,11,u);return {...regard([Math.sin(b)*r,mix(2,5.3,u),-Math.cos(b)*r+2],[0,mix(1.4,2.25,u),2.6]),vit:6}}
+return {...regard([Math.sin(a)*11,5.3,2-Math.cos(a)*11],[0,2.25,2.6]),vit:2.6}},
+fond(v){ciel(v,[0,'#5a3f86'],[.16,'#b5577f'],[.3,'#f08a5d'],[.42,'#ffd08a'],[1,'#ffd08a']);const g=v.g,s=v.proj([5,6.5,60]),hz=v.proj([v.c.e[0]+Math.sin(v.c.yaw)*200,0,v.c.e[2]+Math.cos(v.c.yaw)*200]);const y=hz?hz[1]:v.H*.3;
+if(s){halo(v,s[0],s[1],v.W*.6,'#ffdf9a',.75);g.fillStyle='#fff3d0';g.beginPath();g.arc(s[0],s[1],30,0,7);g.fill()}artifices(v,this.etat,[[.16,.1,.16,'#fff3d0'],[.5,.05,.18,'#ffd97a'],[.86,.12,.15,'#ffb0b8'],[.32,.16,.13,'#fff']]);
+g.fillStyle='#4d67a8';g.fillRect(0,y,v.W,v.H-y);const m=g.createLinearGradient(0,y,0,y+90);m.addColorStop(0,'#f0a070');m.addColorStop(1,'#4d5f9e');g.fillStyle=m;g.fillRect(0,y,v.W,v.H-y);if(s)for(let i=0;i<9;i++){g.fillStyle='rgba(255,243,208,.6)';const w=(50-i*3)*(1+.25*Math.sin(v.t*2+i*2));g.fillRect(s[0]-w/2,y+5+i*9,w,2.5)}
+v.pose(ILES(),[-10,0,70],12,{ay:38});v.poly([[-60,-.02,13],[60,-.02,13],[60,-.02,-20],[-60,-.02,-20]],'#c98f63');
+
+v.poly([...arc(2,0,40,-Math.PI,Math.PI)],'#e9c79c');v.poly([...arc(1.55,0,36,-Math.PI,Math.PI)],'#f2d8b0')},
+objets(v,aj,qui){const bande=(a,b,c)=>v.poly([...a,...[...b].reverse()],c);
+[-1.5,-1.02,-.5,0,.5,1.02,1.5].forEach((a,i)=>{const p=P3(a,8.6,3);aj(60+(7-i)*.01,()=>i%2?v.pose(CYP(),P3(a,9.6,2),3):v.pose(COLONNE(),p,2.5))});
+[...GR].reverse().forEach((g,q)=>{const i=2-q,dz=50-q*10,av=i?GR[i-1].h:0,rb=g.r-1.05;
+aj(dz,()=>{bande(arc(rb,g.h),arc(g.r+.9,g.h),i%2?'#f0d3a8':'#f6dfba');bande(arc(rb,av),arc(rb,g.h),'#d9a878');const l=arc(rb,g.h),k=arc(rb,av);l.forEach((p,j)=>j%2||v.ligne([p,k[j]],'#c4905f',.03));if(i===2){bande(arc(g.r+.9,g.h),arc(g.r+.9,g.h+.95),'#e0b184')}});
+ou.filter(k=>pos[k][1]===g).forEach(k=>{const a=pos[k][0];qui(k,ici(k),1.2,{plus:dz-5-v.vers(ici(k))[2]+Math.abs(Math.cos(a)),flip:a>0,de:[Math.sin(a)*2.6,1,Math.cos(a)*2.6]})});
+aj(dz-8,()=>{const y=g.h+.86,N=i*6+14,a=arc(g.r-.92,y,N,-AM,AM),b=arc(g.r-.34,y,N,-AM,AM),c=arc(g.r-.92,y-.55,N,-AM,AM);for(let j=0;j<N;j++)v.poly([a[j],a[j+1],c[j+1],c[j]],j%2?'#2742b8':'#fff4dd');bande(a,b,'#fffaf0');
+for(let j=1;j<N;j+=2){const an=mix(-AM,AM,(j+.5)/N);v.pose(j%4===1?plat((j>>2)%4):VERRE(),P3(an,g.r-.62,y),j%4===1?1.55:.85,{ay:j%4===1?9:11})}})});
+aj(4,()=>{const z=-2.9,b=(x,y,d=0)=>[x,y,z+d];v.poly([b(-1.75,.62),b(1.75,.62),b(1.6,.62,.55),b(-1.6,.62,.55)],'#fff8ea');v.poly([b(-1.75,0),b(1.75,0),b(1.75,.62),b(-1.75,.62)],'#f0d9b8');v.poly([b(-1.9,0),b(1.9,0),b(1.9,.12),b(-1.9,.12)],'#d9a878');ecrit(v,b(0,.37),'EURÉKA !',.5,'#a8432f',{g:800})});
+aj(8,()=>{const e=v.proj([0,0,0]);if(!e)return;const g=v.g,k=e[2];halo(v,e[0],e[1]-k*.6,k*3.1,'#ff9a3c',.55+.06*Math.sin(v.t*11));for(const r of[-.5,.5,0]){g.save();g.translate(e[0],e[1]);g.rotate(r*1.1+Math.PI/2*(r?1:1));g.fillStyle=r?'#6b432b':'#523220';g.fillRect(-k*.75,-k*.1,k*1.5,k*.2);g.restore()}
+const fl=(w,h,c,p)=>{const s=M.doux()?Math.sin(v.t*7+p):0,z=M.doux()?Math.sin(v.t*11+p*2):0;g.fillStyle=c;g.beginPath();g.moveTo(e[0]-w*k,e[1]);g.quadraticCurveTo(e[0]-w*1.25*k,e[1]-h*.5*k,e[0]-w*.35*k+s*k*.05,e[1]-h*.72*k);g.quadraticCurveTo(e[0]-w*.1*k,e[1]-h*.6*k,e[0]+s*k*.12,e[1]-h*(1+z*.06)*k);g.quadraticCurveTo(e[0]+w*.3*k,e[1]-h*.55*k,e[0]+w*.55*k+z*k*.04,e[1]-h*.7*k);g.quadraticCurveTo(e[0]+w*1.25*k,e[1]-h*.4*k,e[0]+w*k,e[1]);g.closePath();g.fill()};
+fl(.55,1.75,RO,0);fl(.42,1.3,'#f08a3c',1.3);fl(.25,.8,'#ffd97a',2.1);if(M.doux())for(let j=0;j<12;j++){const u=(v.t*.45+j/12)%1;g.globalAlpha=1-u;g.fillStyle='#ffe9a8';g.beginPath();g.arc(e[0]+Math.sin(j*9+v.t)*k*.5*(u+.3),e[1]-k*(.9+u*2.6),1.6,0,7);g.fill()}g.globalAlpha=1})},
+devant(v){const g=v.g,d=g.createLinearGradient(0,v.H*.86,0,v.H);d.addColorStop(0,'transparent');d.addColorStop(1,'rgba(74,31,58,.55)');g.fillStyle=d;g.fillRect(0,v.H*.86,v.W,v.H*.14);confettis(v,this.etat.toast)}}};
+
+
+// ----- La vie du banquet. etat(k) : 'la', 'dort' ou '' (pas encore débloqué)
+const theatre=(cv,bulle,etat,joue)=>{const TOUS=Object.keys(BQT.QB),PL=TOUS.filter(k=>etat(k)),rang=[3,1,0,2,4].map(i=>PL[i]).concat(PL.slice(5)),manque=TOUS.filter(k=>!etat(k));
+// le premier rang se remplit d'abord, en partant du milieu
+const sieges=rang.map(k=>k||manque.shift()).concat(manque),sc=sTheatre(sieges),E={t0:{},toast:-9,parle:null,rects:[],tours:[],drag:0,phase:'libre'};let v;
+const plus=(ms,f)=>E.tours.push(setTimeout(()=>{if(cv.isConnected)f()},ms)),coupe=()=>{E.tours.forEach(clearTimeout);E.tours=[]},eveil=PL.filter(k=>etat(k)==='la');
+const dit=(k,t,titre)=>{E.parle=k;if(!k){bulle.hidden=true;return}const [n,r]=BQT.QB[k];bulle.hidden=false;bulle.innerHTML=typo(t?`<b>${titre}</b>${t}`:`<b>${n}</b>« ${r} »`);bulle.style.animation='none';bulle.offsetWidth;bulle.style.animation='';E.tP=v.t};
+const papote=i=>{if(!eveil.length)return;plus(i?3600:2600,()=>{dit(eveil[i%eveil.length]);plus(4700,()=>{dit();papote(i+1)})})};
+const trinque=()=>{dit();E.toast=v.t;E.phase='toast';son('gagne');plus(4200,()=>{E.phase='libre';papote(0)})};
+// Ils arrivent un par un ; si l'horlogère et Ulysse sont là, il arrive bon dernier. Puis tout le monde trinque
+const arrive=()=>{const u=eveil.includes('grecs')&&eveil.includes('montre'),l=eveil.filter(k=>!u||k!=='grecs'),pas=borne(4200/Math.max(1,l.length),240,800);eveil.forEach(k=>E.t0[k]=1e9);E.phase='arrivee';E.deb=v.t;E.dur=(l.length*pas+1300)/1000;v.saut=true;
+l.forEach((k,i)=>plus(700+i*pas,()=>{E.t0[k]=v.t;if(l.length<8||i%3===0)son('perso')}));let t=700+l.length*pas+800;
+if(u){plus(t,()=>dit('montre','« Il en manque un. Comme d\'habitude. »',BQT.QB.montre[0]));plus(t+2900,()=>{dit();E.t0.grecs=v.t;son('perso')});t+=4200}plus(t,trinque)};
+sc.etat=E;v=vue3d(cv,{...sc,devant:v=>{sc.devant(v);if(!E.parle)return;const q=E.rects.find(r=>r.k===E.parle);bulle.style.visibility=q?'visible':'hidden';if(q){const w=bulle.offsetWidth,h=bulle.offsetHeight,x=borne(q.x-w*.5,8,v.W-w-8),y=Math.max(8,q.y-h-12);bulle.style.transform=`translate(${x}px,${y}px)`;bulle.style.setProperty('--t',borne(q.x-x,20,w-20)+'px')}},
+objets:(v,aj)=>{E.rects=[];sc.objets(v,aj,(k,p,s=1,x={})=>{const e=etat(k),ici=e==='la',t=v.t-(E.t0[k]??-9);if(t<0)return;const u=M.doux()?borne(t/1.15,0,1):1,av=x.de,q=[p[0]+av[0]*(1-u),p[1]+av[1]*(1-u),p[2]+av[2]*(1-u)],i=sieges.indexOf(k),tt=v.t-E.toast,fete=ici&&tt>=0&&tt<4;
+let h=0;if(M.doux()&&ici){if(fete)h=Math.abs(Math.sin(tt*6.5+i*.6))*.16;else if(E.parle===k)h=Math.abs(Math.sin((v.t-E.tP)*7))*.07*Math.exp(-(v.t-E.tP)*.35)}
+q[1]+=(u<1?Math.abs(Math.sin(u*Math.PI*3))*.3:0)+h;const im=ici?perso(k,fete?'tchin':'repos'):e?gris(k):nuit(k);
+aj(q,()=>{const r=v.pose(im,q,s,{ay:92,flip:x.flip&&!fete,sy:M.doux()&&ici?1+.008*Math.sin(v.t*2.2+i):1,a:e?1:.62,r:u<1?Math.sin(u*18)*.06:0});if(r&&u===1)E.rects.push({k,x:r.x,y:r.y-172*r.k,w:60*r.k,b:r.y,z:r.z})},x.plus||0)},E)}});
+const touche=(x,y)=>{const r=[...E.rects].sort((a,b)=>a.z-b.z).find(r=>Math.abs(r.x-x)<r.w*.62&&y>r.y-8&&y<r.b+20);coupe();E.t0={};E.phase='libre';dit();if(!r)return papote(1);const e=etat(r.k);son(e==='la'?'perso':'tap');
+if(e==='la')dit(r.k);else dit(r.k,e?'Une révision le réveillera. Le bouton est juste en dessous.':`Commence « ${S[r.k].nom} » pour inviter ce convive.`,e?BQT.QB[r.k][0]+' dort':'Place réservée');plus(6500,()=>{dit();papote(3)})};
+let d0=null;cv.onpointerdown=e=>{d0={x:e.clientX,y:e.clientY,d:E.drag,b:0};try{cv.setPointerCapture(e.pointerId)}catch{}};
+cv.onpointermove=e=>{if(!d0)return;const dx=e.clientX-d0.x;if(Math.abs(dx)>7){if(!d0.b){d0.b=1;if(E.parle){coupe();dit();papote(1)}}E.drag=borne(d0.d-dx/v.W,-.8,.8);E.main=v.t||.01}};
+cv.onpointerup=e=>{if(d0&&!d0.b&&Math.abs(e.clientY-d0.y)<9){const r=cv.getBoundingClientRect();touche(e.clientX-r.left,e.clientY-r.top)}d0=null};cv.onpointercancel=()=>d0=null;
+return {E,v,demarre:()=>{if(joue&&M.doux()&&eveil.length)arrive();else papote(0)},attend:()=>{if(joue&&M.doux())eveil.forEach(k=>E.t0[k]=1e9)},tourne:n=>{coupe();dit();E.t0={};E.phase='libre';E.drag=borne(E.drag+n*.35,-.8,.8);E.main=v.t||.01;papote(1)},stop:()=>{coupe();v.stop()}}};
+return {theatre,sansBras}})();
+
+// ---------- Banquet : ne se remplit qu'avec les sujets commencés (faits ou en cours) ----------
+const placeB=k=>M.dort(k)?'dort':M.fait(k)||M.su(k).e==='cours'||M.etat().H[k]?.fini?'la':'';
+let bqV=null,bqJoue=false,stV=null;
+const banquet=()=>{const ids=Object.keys(BQT.QB),n=ids.filter(placeB).length,z=ids.filter(M.dort),g=Object.keys(SJ).filter(i=>SJ[i].SEC?.length&&M.fait(i));
+const suite=`${z.map(i=>`<button class="sec" data-m="reveil" data-i="${i}">Réveiller ${SJ[i].court}</button>`).join('')}${g.map(i=>`<button class="sec" data-m="galerie" data-i="${i}">${SJ[i].qui}, ses secrets</button>`).join('')}${M.rencontreOk()?'<button class="sec" data-m="rencontre">De Gaulle croise Bonaparte</button>':''}`;
+return `<section class="banq" id="banq"><header><h1>Le grand banquet</h1><p>${n?`${pl(n,'personnage')} sur ${ids.length} à table.`:`${ids.length} places attendent.`} Commence un sujet pour inviter le sien.</p></header>
+<div class="thea" id="sce"><canvas role="img" aria-label="Un théâtre antique au coucher du soleil. ${n?'À table : '+ids.filter(placeB).map(k=>BQT.QB[k][0]).join(', ')+'.':'Personne n\'est encore à table.'}"></canvas><div class="bulB" role="status" hidden></div><div class="flB"><button data-b="g" aria-label="Tourner à gauche"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button data-b="d" aria-label="Tourner à droite"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
+${suite?`<div class="cmd">${suite}</div>`:''}</section>`};
+const arreteD=()=>{bqV?.stop();stV?.stop();bqV=stV=null};
+const fetera=()=>{arreteD();const s=$('sce');if(!s)return;const b=bqV=DIM.theatre(s.querySelector('canvas'),s.querySelector('.bulB'),placeB,!bqJoue);b.attend();
+const o=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){o.disconnect();if(bqV===b&&s.isConnected){bqJoue=true;b.demarre()}}},{root:m,threshold:.45});o.observe(s);const h=$('sto');if(h)stV=story(h,pagesS)};
 const montrerBanquet=()=>{const b=$('banq');if(b)m.scrollTop=b.offsetTop};
-const redB=()=>{const y=m.scrollTop;va();m.scrollTop=y;const b=$('banq');if(b)m.scrollTo({top:b.offsetTop,behavior:M.doux()?'smooth':'auto'})};
-const gestes=(a)=>{if(a==='complet'||a==='reel'){complet=a==='complet';bqJoue=false;return redB()}if(a==='rejoue'){montrerBanquet();return arrivee()}if(a==='toast'){arreteB();parleB();toastB();if(complet)apres(4200,()=>bavardage(5));return}};
-document.getElementById('m').addEventListener('click',e=>{const r=e.target.closest('rect[data-b]');if(!r)return;const k=r.dataset.b.slice(4);if($('sce').querySelector('.dehors'))return;arreteB();parleB(k);if(complet)apres(6500,()=>{parleB();bavardage(7)})});
+const gestes=a=>bqV?.tourne(a==='g'?-1:1);
+
+// ---------- La semaine en story, calculée sur la vraie progression ----------
+let pagesS=[];
+const SEMQ={ferrari:'Une semaine avec moi. Et pas une seule Ford garée devant chez toi, j\'espère.',france:'Une semaine à mes côtés. J\'ai connu des alliés moins assidus.',freud:'Vous revenez toute la semaine. Parlons de ce que cela cache.',napoleon:'Une semaine avec moi, et l\'Europe tient encore debout ? Nous avons pris du retard.'};
+const NB=['zéro','une','deux','trois','quatre','cinq','six','sept','huit','neuf','dix','onze','douze'];
+const busteS=(k,pose,cl='')=>`<svg class="pe ${cl}" viewBox="-70 -76 170 180" aria-hidden="true">${DIM.sansBras(BQT.PS[k](),pose==='repos'?'tchin':'repos')}</svg>`;
+const compteS=(e,n,ms)=>{if(!e)return;if(!M.doux()){e.textContent=n;return}const t0=performance.now(),f=()=>{const u=Math.min(1,(performance.now()-t0)/ms);e.textContent=Math.round(n*(1-(1-u)**3));if(u<1&&e.isConnected)requestAnimationFrame(f)};f()};
+// x : di dimanche ?, du/au dates écrites, L leçons, H histoires, q/b révisions, nd dates posées, po pont, pr titres à venir
+const pagesDe=x=>{const jr=j=>maj(da(j).toLocaleDateString('fr-FR',{weekday:'long'})),n=x.L.length,h=x.H.length,tot=n+h,sj=x.L.map(sid),
+gens=[...new Set([...sj,...x.H])].filter(k=>BQT.PS[k]),cpt=k=>sj.filter(i=>i===k).length,roi=[...gens].sort((a,b)=>cpt(b)-cpt(a))[0],trio=gens.slice(0,3),
+tuiles=[...x.L.map(k=>[sid(k),jr(M.etat().L[k].d)]),...x.H.map(i=>[i,'Histoire'])].slice(-6),
+vus=new Set(),faits=[...x.L.filter(k=>!vus.has(sid(k))&&vus.add(sid(k))),...x.L.filter((k,i)=>x.L.findIndex(z=>sid(z)===sid(k))!==i)].slice(0,3),P_=[];
+const nom=i=>S[i].nom,et=(a,b)=>`${nom(a)} et ${nom(b).replace(/^L(?=a |e |es |')/,'l')}`;
+if(tot)P_.push({c:'#e0364c',d:4600,h:`<div class="s-haut"><p>Du ${x.du} au ${x.au}</p><h2>${x.di?'Ta semaine, en':'Déjà'} ${NB[tot]||tot} découverte${tot>1?'s':''}${x.di?'':' cette semaine'}</h2></div><div class="s-trio n${trio.length||1}">${(trio.length?trio:['cerveau']).map((k,i)=>busteS(k,'tchin','abc'[i])).join('')}</div>`});
+if(tot)P_.push({c:'#2742b8',d:6000,n_:n||h,h:`<div class="s-haut"><p>${n?'Tu as appris':'Tu as joué'}</p><div class="s-gros"><b class="cpt">0</b><span>${n?`leçon${n>1?'s':''}`:`histoire${h>1?'s':''}`}</span></div></div><div class="s-pile n${Math.min(3,tuiles.length)}">${tuiles.map(([i,j],k)=>`<figure style="--n:${k};--r:${[-5,4,-3,6,-4,3][k]}deg">${pic(i)}<figcaption>${j}</figcaption></figure>`).join('')}</div>${x.nd?`<p class="s-bas">Et <b>${pl(x.nd,'date')}</b> de plus sur ta frise.</p>`:'<p class="s-bas"></p>'}`});
+if(faits.length)P_.push({c:'#f0cf9c',n:1,d:3200+faits.length*2000,h:`<div class="s-haut"><h2>Ce que tu ignorais lundi</h2></div><div class="s-cartes">${faits.map((k,i)=>`<div style="--n:${i}"><i>${pic(sid(k))}</i><p>${M.enl(M.lc(k).k[0])}</p></div>`).join('')}</div>`});
+if(x.q){const r=x.b/x.q,f=x.q-x.b;P_.push({c:'#1f8f9c',d:7600,n_:x.b,h:`<div class="s-haut"><p>Tes révisions</p><div class="s-gros"><b class="cpt">0</b><span>${x.b>1?'bonnes réponses':'bonne réponse'}<br>sur ${x.q}</span></div></div><div class="s-bain"><svg viewBox="0 0 360 300" aria-label="Le cerveau dans une baignoire qui se remplit de tes bonnes réponses" role="img"><g class="bn"><g transform="translate(180 118) scale(1.15)">${DIM.sansBras(BQT.PS.cerveau(),r<.5?'tchin':'repos')}</g></g>${P('M28 150H332L312 262Q308 278 290 278H70Q52 278 48 262Z','#fff')}<clipPath id="cbS"><path d="M40 158H320L302 258Q299 268 288 268H72Q61 268 58 258Z"/></clipPath><g clip-path="url(#cbS)">${R(0,150,360,130,'#d5e2f0')}<g class="eau" style="--eau:${Math.round(250-112*r)}px">${P('M-60 20Q-30 4 0 20T60 20 120 20 180 20 240 20 300 20 360 20 420 20V180H-60Z','#4d9ad6')}${P('M-60 30Q-30 14 0 30T60 30 120 30 180 30 240 30 300 30 360 30 420 30V180H-60Z','#3a82c4')}</g></g>${R(18,140,324,16,'#fff','rx="8"')}${R(18,149,324,7,'#c7d0f0','rx="3.5"')}${P('M84 278l-10 20h22l6-20ZM276 278l10 20h-22l-6-20Z',OR)}${Array.from({length:12},(_,n)=>C(40+n*25,132-(n*37%4)*9,5+n%3*3,'#fff',`class="mou" style="animation-delay:${n*.16}s" opacity=".85"`)).join('')}</svg></div><p class="s-bas">${!f?'Sans une erreur : la baignoire déborde. Eurêka !':r>=.8?`${maj(NB[f]||''+f)} de plus et la baignoire débordait.`:'Chaque bonne réponse fait monter l\'eau. Ce qui t\'échappe revient bientôt.'}</p>`})}
+if(x.po){const [a,b,t]=x.po,med=(i,X)=>`<clipPath id="mS${X}"><circle cx="${X+38}" cy="130" r="36"/></clipPath><g clip-path="url(#mS${X})">${pic(i).replace('<svg class="im"',`<svg x="${X}" y="92" width="76" height="76"`)}</g><circle cx="${X+38}" cy="130" r="36" fill="none" stroke="#fff" stroke-width="5"/>`;
+P_.push({c:'#2b2f63',d:7200,h:`<div class="s-haut"><p>Le pont de la semaine</p><h2>${et(a,b)}</h2></div><svg class="s-pont" viewBox="0 0 360 200" aria-hidden="true"><path class="arc" d="M64 130Q180 10 296 130" pathLength="1"/>${[0,1,2,3,4,5,6].map(n=>{const u=.14+n*.12,X=64+232*u;return L(`M${X} ${130-240*u*(1-u)}V130`,'#8aa0dc',2,`class="cab" style="--n:${n}"`)}).join('')}<path class="tab" d="M64 130H296" pathLength="1"/><g class="m1">${med(a,14)}</g><g class="m2">${med(b,270)}</g></svg><p class="s-bas">${t}</p>`})}
+if(tot){const suite=x.pr.slice(0,3).map(k=>`« ${nL(k)} »`);P_.push({c:'#d6a645',n:1,d:0,h:roi?`<div class="s-haut"><p>Le personnage de ta semaine</p><h2>${BQT.QB[roi][0]}${cpt(roi)?`, ${NB[cpt(roi)]||cpt(roi)} leçon${cpt(roi)>1?'s':''}`:''}</h2></div><div class="s-enzo"><div class="ray"></div>${busteS(roi,'tchin')}<div class="dit2">« ${SEMQ[roi]||BQT.QB[roi][1]} »<small>* réplique inventée</small></div></div>`:`<div class="s-haut"><h2>Une semaine de plus sur ta frise</h2></div><div class="s-enzo"><div class="ray"></div>${busteS('cerveau','tchin')}</div>`,fin:`<div class="s-fin">${suite.length?`<p>${x.di?'La semaine qui vient':'La semaine prochaine'} : ${suite.length>1?suite.slice(0,-1).join(', ')+' et '+suite.at(-1):suite[0]}.</p>`:''}<button class="go" data-s0>Revoir ma semaine</button></div>`})}
+return P_};
+const story=(hote,PG)=>{let i=0,reste=0,t0=0,tour=0,vif=false,lance=false;const marche=()=>vif&&$('E').hidden&&!$('f')&&!$('oq');
+// Le temps ne passe que si la story est à l'écran
+const bat=()=>{clearInterval(tour);if(!hote.isConnected)return;const s=hote.firstElementChild,p=PG[i],ok=marche();s?.classList.toggle('pause',!ok);const n=performance.now();if(ok&&p.d&&M.doux()){reste-=n-t0;if(reste<=0)return pg(i+1)}t0=n;tour=setInterval(bat,120)};
+const pg=(n,geste)=>{if(geste)son('page');i=Math.max(0,Math.min(PG.length-1,n));const p=PG[i];reste=p.d;t0=performance.now();hote.innerHTML=typo(`<div class="story ${p.n?'nuit':''}" style="background:${p.c};--ms:${p.d}ms"><div class="s-fil" aria-hidden="true">${PG.map((q,k)=>`<i class="${k<i?'ok':k===i?(q.d&&M.doux()?'en':'ok'):''}"></i>`).join('')}</div><div class="s-page">${p.h}</div>${p.fin||''}<button class="z g" aria-label="Page précédente" ${i?'':'disabled'}></button>${i<PG.length-1?'<button class="z d" aria-label="Page suivante"></button>':''}</div>`);
+hote.querySelector('.z.g').onclick=()=>pg(i-1,1);const d=hote.querySelector('.z.d');if(d)d.onclick=()=>pg(i+1,1);const r=hote.querySelector('[data-s0]');if(r)r.onclick=()=>pg(0,1);compteS(hote.querySelector('.cpt'),p.n_,1900);bat()};
+const o=new IntersectionObserver(e=>{vif=e[e.length-1].isIntersecting;if(vif&&!lance){lance=true;pg(0)}},{root:m,threshold:.5});if(!PG.length)return {stop(){}};pg(0);o.observe(hote);return {stop:()=>{clearInterval(tour);o.disconnect()}}};
 
 // ---------- Version à installer sur le téléphone : installation, notifications, sauvegarde, mises à jour ----------
 // Lu seulement par web/index.html. Dans la page Claude, WEB vaut null.
 const WEB=(()=>{
 // Adresse du service d'envoi (dossier service/). Vide : seuls les appareils déjà reliés par GitHub reçoivent des notifications.
 const SERVICE='https://eureka.romainiznogood4.workers.dev',SRV='eureka-service';
-const VERSION='edcf942c4a',COD='eureka-abonnement',AG='eureka-agenda';
+const VERSION='9c7b42aec0',COD='eureka-abonnement',AG='eureka-agenda';
 const lit=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},ecrit=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
 const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 const installee=()=>navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
@@ -5392,7 +5543,7 @@ const NOMAPP='EURÉKA !',app=document.getElementById('A'),m=document.getElementB
 const jm=k=>{const d=da(k);return `${d.getDate()===1?'1er':d.getDate()} ${d.toLocaleDateString('fr-FR',{month:'long'})}`},long=k=>`${da(k).toLocaleDateString('fr-FR',{weekday:'long'})} ${jm(k)}`,maj=s=>s[0].toUpperCase()+s.slice(1),dow=k=>da(k).getDay();
 const quand=k=>k===auj()?'aujourd\'hui':k===plus(auj(),1)?'demain':long(k);
 const pl=(n,t)=>`${n} ${t}${n>1?'s':''}`,an=a=>a<0?`${-a} av. J.-C.`:a;
-let cat='Tout',fil='Tout',ong='jour',retour=null,passe=false,complet=false;
+let cat='Tout',fil='Tout',ong='jour',retour=null,passe=false;
 // Une histoire est jouable dès que son sujet en contient une
 HIS.forEach(h=>{if(SJ[h[0]]?.H)h[3]=1});
 const nL=k=>M.lc(k).t,sid=k=>k.split(':')[0];
@@ -5534,20 +5685,20 @@ return `<div class="tete"><h1>Ta frise de savoir</h1><p>${V.length?`${pl(tot,'le
 ${sj.length>1?`<div class="puces" role="group" aria-label="Sujets">${['Tout',...sj].map(i=>`<button data-fil="${i}" aria-pressed="${i===fil}">${i==='Tout'?'Tout':S[i].nom}</button>`).join('')}</div>`:''}`+
 ERES.map((e,k)=>{const l=F.filter(de(e)),h=S[e[6]];return `<section class="ere" id="ere${k}" style="background:${e[4]};color:${e[5]}"><header><h2>${e[0]}</h2><span>${e[1]}</span></header>${l.length?`<ul>${l.map(r=>`<li class="${r.pa?'pale':''} ${r.n?'neuf':''}"><button data-re="${V.indexOf(r)}"><span class="rond">${r.i==='ferrari'?pers('enzo'):pic(r.i)}</span><span><b>${an(r.a)}</b><span>${r.t}</span>${r.pa?'<em>À réviser</em>':r.n?'<em>Nouveau</em>':''}</span></button></li>${r.a===1799&&fil==='Tout'&&pt?'<li class="pont"><b>Un pont avec 1958</b>Comme de Gaulle plus tard, Bonaparte arrive au pouvoir parce que le régime ne tient plus.</li>':''}`).join('')}</ul>`:fil==='Tout'?`<button class="vide" data-s="${e[6]}"><b>Encore vide.</b> Un sujet pour la remplir : ${h.nom}.</button>`:'<p style="padding-bottom:14px">Rien ici pour ce sujet.</p>'}</section>`}).join('')+
 (fil==='Tout'?`<section class="bloc"><h2>Hors du temps</h2><p class="petit">Ce qui ne se range pas par dates.</p>${OBJ.some(o=>SJ[o[0]]&&M.apprise(o[0]+':1'))?OBJ.filter(o=>SJ[o[0]]&&M.apprise(o[0]+':1')).map(o=>`<button class="lig" data-fl="${o[0]}:1"><span class="v">${pic(o[0])}</span><span><b>${o[1]}</b><small>Comment ça marche ?</small></span></button>`).join(''):`<button class="lig" data-s="cerveau"><span class="v">${pic('cerveau')}</span><span><b>Le cerveau</b><small>${pl(S.cerveau.n,'leçon')}, à écrire</small></span></button>`}</section>`:'')+'<div class="fin"></div>'};
-// ---------- Dimanche : le bilan, puis le banquet ----------
+// ---------- Dimanche : le banquet, la semaine en story, puis ce qui vient ----------
 const bilan=()=>{const T=M.etat(),t=auj(),l0=plus(t,-((dow(t)+6)%7)),dans=j=>j>=l0&&j<=t,L=Object.keys(T.L).filter(k=>dans(T.L[k].d)).sort((a,b)=>T.L[a].h-T.L[b].h),J=Object.keys(T.J).filter(dans).map(j=>T.J[j]),q=J.reduce((a,x)=>a+x.q,0),b=J.reduce((a,x)=>a+x.b,0),nd=L.reduce((a,k)=>a+(SJ[sid(k)].objet?0:M.lc(k).fr.length),0),di=dow(t)===0,
 H=Object.keys(T.H).filter(i=>dans(T.H[i].fini||'')),sj=[...new Set([...L.map(sid),...H])].filter(i=>S[i]),tous=[...new Set([...Object.keys(T.L).map(sid),...Object.keys(T.H).filter(i=>T.H[i].fini)])].filter(i=>S[i]);
 let po=null;for(const a of sj)for(const [b_,x] of liens(a))if(!po&&tous.includes(b_))po=[a,b_,x];if(!po)for(const a of sj)if(!po&&liens(a)[0])po=[a,...liens(a)[0]];
 const fr=Object.keys(T.L).flatMap(k=>Object.entries(T.L[k].w||{}).filter(x=>x[1]>0).map(([i,w])=>({k,i:+i,w}))).sort((a,b)=>b.w-a.w).slice(0,4),{o}=M.planning(),pr=Object.keys(o).filter(j=>j>(di?t:plus(l0,6))).sort().slice(0,6).flatMap(j=>o[j].map(k=>[j,k])),nr=M.dus().length*M.PARL;
 const vide=!L.length&&!H.length&&!q;
-return `<div class="aff"><div class="ill">${parade()}</div><div class="bas"><h1>${di?'Ton bilan du dimanche':'Ta semaine en cours'}</h1><p>Du ${jm(l0)} au ${jm(di?t:plus(l0,6))}.${di?'':' Le bilan complet arrive dimanche.'}</p><div class="trois"><div><b>${L.length}</b><span>${L.length>1?'leçons apprises':'leçon apprise'}</span></div><div><b>${q?`${b}/${q}`:'0'}</b><span>aux révisions</span></div><div><b>${nd}</b><span>${nd>1?'dates posées':'date posée'} sur ta frise</span></div></div></div></div>
-${vide?'<section class="bloc"><h2>Rien cette semaine, pour l\'instant</h2><p class="petit">Dès ta première leçon, tu verras ici ce que tu ignorais lundi.</p></section>':`<section class="bloc"><h2>Ce que tu ignorais lundi</h2><ul class="sus">${L.map(k=>`<li><span class="rond">${pic(sid(k))}</span><span>${M.enl(M.lc(k).k[0])}<small>${maj(da(T.L[k].d).toLocaleDateString('fr-FR',{weekday:'long'}))}, ${SJ[sid(k)].nom}</small></span></li>`).join('')}${H.map(i=>`<li><span class="rond">${pic(i)}</span><span>${SJ[i].H.cle}<small>Histoire jouée, ${M.bonsHist(i)} choix sur 6 comme ${SJ[i].court}</small></span></li>`).join('')}</ul></section>`}
-${po?`<section class="lien"><div class="duo"><span class="v">${pic(po[0])}</span><i></i><span class="v">${pic(po[1])}</span></div><h2>Le pont de la semaine</h2><p>${S[po[0]].nom} et ${S[po[1]].nom[0]===('L')?S[po[1]].nom.replace(/^L/,'l'):S[po[1]].nom}. ${po[2]}</p></section>`:''}
+pagesS=vide?[]:pagesDe({di,du:jm(l0),au:jm(di?t:plus(l0,6)),L,H,q,b,nd,po,pr:pr.map(x=>x[1])});
+return `${banquet()}<h2 class="semT">${di?'Ta semaine':'Ta semaine en cours'}</h2>
+${pagesS.length?'<div class="rs" id="sto"></div>':'<section class="bloc"><p class="petit">Rien pour l\'instant. Dès ta première leçon, ta semaine se racontera ici.</p></section>'}
 ${fr.length?`<section class="bloc"><h2>Encore fragile</h2><p class="petit">Tu as hésité sur ces points. Ils reviennent en priorité.</p><ul class="sus">${fr.map(x=>`<li><span class="rond">${pic(sid(x.k))}</span><span>${M.lc(x.k).Q[x.i].n==='Qui suis-je ?'?'Un « Qui suis-je ? »':M.lc(x.k).Q[x.i].n}<small>${M.titreLec(x.k)}</small></span></li>`).join('')}</ul>${nr?`<button class="go" style="margin-top:12px" data-m="rev">Réviser, ${pl(nr,'question')}</button>`:'<button class="go" style="margin-top:12px" data-rapide>3 questions rapides</button>'}</section>`:nr?`<section class="bloc"><button class="go" data-m="rev">Réviser, ${pl(nr,'question')}</button></section>`:''}
 <section class="bloc"><h2>La semaine prochaine</h2>${pr.length?`<ul class="pl">${pr.slice(0,6).map(([j,k])=>`<li><b>${da(j).toLocaleDateString('fr-FR',{weekday:'short'}).slice(0,3)}</b><span>${nL(k)}</span><small>${S[sid(k)].nom.replace('La France depuis 1945','France')}</small></li>`).join('')}</ul>`:`<p class="petit">${M.cours().length?'Plus de leçon prévue après cette semaine.':'Aucun sujet en cours.'}</p>`}<button class="sec" style="margin-top:12px" data-o="cal">Voir mon calendrier</button></section>
-${banquet()}<div class="fin"></div>`};
+<div class="fin"></div>`};
 const ON={jour:['Accueil',jour,'accueil','<path class="p" d="M4 11 12 4l8 7v9H4Z"/>'],cal:['Calendrier',calen,'calendrier','<path d="M4 6h16v14H4ZM8 3v4M16 3v4"/><path class="p" d="M4 6h16v5H4Z"/>'],sujets:['Sujets',sujets,'sujets','<path class="p" d="M4 4h7v7H4Z"/><path d="M14 4h6v7h-6ZM4 14h7v6H4ZM14 14h6v6h-6Z"/>'],frise:['Frise',frise,'frise','<path d="M6 3v18M12 6h8M12 12h8M12 18h8"/><circle class="p" cx="6" cy="6" r="2"/><circle class="p" cx="6" cy="12" r="2"/><circle class="p" cx="6" cy="18" r="2"/>'],bilan:['Dimanche',bilan,'dimanche','<path class="p" d="M4 13h3v7H4ZM10.500 5h3v15h-3ZM17 9h3v11h-3Z"/>']};
-const va=g=>{const y=g?m.scrollTop:0,px=m.querySelector('.puces')?.scrollLeft||0;m.innerHTML=typo(ON[ong][1]());nv.innerHTML=Object.entries(ON).map(([k,o])=>`<button data-o="${k}" ${k===ong?'aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true">${o[3]}</svg>${o[0]}</button>`).join('');m.scrollTop=y;const p=m.querySelector('.puces');if(p&&g)p.scrollLeft=px;if(ong==='bilan')fetera();if(ong==='jour')bavarde(7000);if($('f')?.querySelector('[data-regl_]'))reglages();WEB?.agenda()};
+const va=g=>{const y=g?m.scrollTop:0,px=m.querySelector('.puces')?.scrollLeft||0;m.innerHTML=typo(ON[ong][1]());nv.innerHTML=Object.entries(ON).map(([k,o])=>`<button data-o="${k}" ${k===ong?'aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true">${o[3]}</svg>${o[0]}</button>`).join('');m.scrollTop=y;const p=m.querySelector('.puces');if(p&&g)p.scrollLeft=px;if(ong==='bilan')fetera();else arreteD();if(ong==='jour')bavarde(7000);if($('f')?.querySelector('[data-regl_]'))reglages();WEB?.agenda()};
 const aller=o=>{ong=o;va();try{history.replaceState(null,'','#'+ON[o][2])}catch{}};
 // ---------- Feuilles et plein écran ----------
 const $=i=>document.getElementById(i),gel=()=>{const f=!!$('f'),q=$('oq'),o=!!q&&!q.classList.contains('part');m.inert=nv.inert=o||f||!!$('pe');if($('pe'))$('pe').inert=f||o};
