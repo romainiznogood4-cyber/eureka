@@ -190,6 +190,7 @@ dialog.E{display:none;height:auto;max-height:84dvh;overflow:auto}dialog.E[open]{
 .A .cj.dim svg{width:26px}
 .A .cj.pas{opacity:.55}
 .A .cj.rien{background:none;border:2px dashed var(--line);opacity:1}
+.A .cj u{flex:none;text-decoration:none;font:700 15px/20px Mulish,Arial,sans-serif;white-space:nowrap}
 .A .cj em{position:absolute;left:0;right:0;bottom:0;background:var(--n);color:#fff;font:700 13px/20px Mulish,Arial,sans-serif;text-align:center}
 .A .plus{margin:14px 16px 0;width:calc(100% - 32px)}
 .A .essai{display:grid;gap:10px;margin-top:12px}
@@ -1007,6 +1008,111 @@ dialog.E .go{margin-top:14px}
 .E footer.ko .duo{grid-template-columns:.8fr 1.2fr}
 .E footer.ko .duo button{padding-left:8px;padding-right:8px}
 .E footer.ko>p{max-height:34dvh;overflow-y:auto}
+.E .zf{position:absolute;inset:0;display:flex;flex-direction:column;overflow:hidden;background:#0e1644;color:#fff;text-align:center;--act:#f0cf9c;--suract:#141b3d;padding-top:env(safe-area-inset-top);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.E .zf .zfond{position:absolute;inset:0;width:100%;height:100%}
+.E .zti{position:relative;z-index:2;padding:26px 20px 0;animation:e-zpop .5s .15s cubic-bezier(.3,1.5,.5,1) both}
+.E .zti p{margin:0;font-weight:700;font-size:16px}
+.E .zti h1{font-size:clamp(30px,9.2vw,38px);margin:2px 0 0;white-space:nowrap}
+@media(min-width:560px){
+.E .zti h1{font-size:37px}
+}
+.E .zbu{position:relative;z-index:3;flex:none;align-self:center;max-width:310px;margin:14px 20px 0;background:#f0cf9c;color:#141b3d;border-radius:18px;padding:9px 16px 11px;font:600 18.5px/1.25 Jost,Futura,sans-serif;text-wrap:balance;animation:e-zgon .35s 1.35s cubic-bezier(.3,1.5,.5,1) both;transform-origin:50% 100%}
+.E .zbu small{display:block;font:700 13px/1.35 Mulish,Arial,sans-serif;color:#7a4a1c;margin-top:4px}
+.E .zbu::after{content:"";position:absolute;left:50%;bottom:-12px;margin-left:-10px;border:10px solid transparent;border-top:13px solid #f0cf9c;border-bottom:0}
+.E .zsc{position:relative;z-index:2;flex:1 1 0;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-top:16px}
+.E .zper{display:block;flex:1 1 0;min-height:0;width:100%;overflow:visible}
+.E .zsaut{animation:e-zsau .75s .55s cubic-bezier(.3,1.35,.5,1) both}
+.E .zbas{position:relative;z-index:5;flex:none;padding:16px 20px calc(18px + env(safe-area-inset-bottom));display:grid;gap:10px;background:#1b2566;animation:e-zmon .4s 2.1s cubic-bezier(.2,1.1,.5,1) both}
+.E .zbas p{margin:0;font-size:16px;line-height:1.35;text-wrap:balance}
+.E .zbas .zcal{font-size:15px}
+.E .zbas .sec{background:none;color:inherit}
+.E .zbas .go{margin-bottom:5px}
+.E .zf.passe *:not(.inf){animation:none!important}
+.E .zcf{position:absolute;top:0;width:9px;height:16px;z-index:4;pointer-events:none;transform:translateY(-40px);animation:e-ztom 2.4s cubic-bezier(.3,.2,.6,1)}
+.E .zfus{animation:e-zfus 2.2s infinite ease-out}
+.E .zpod{flex:none;width:min(62%,240px);height:54px;background:#2742b8;border-top:9px solid #f0cf9c;font:700 32px/44px Jost,Futura,sans-serif}
+.E .z-calme_{background:#1b2566;cursor:default}
+.E .z-calme_ figure{flex:1 1 0;min-height:0;margin:22px 0 0;display:grid;place-items:center;background:none}
+.E .z-calme_ figure>svg{max-height:100%}
+.E .z-calme_ .zti{padding-top:40px}
+.E .z-calme_ .zti h1{font-size:33px}
+.E .z-une{background:#c9573f;--act:#141b3d;--suract:#fff}
+.E .z-une .zbas{background:#f0cf9c;color:#141b3d}
+.E .zpap{position:relative;z-index:2;flex:1 1 0;min-height:0;margin:22px 16px 20px;background:#fffaf0;color:#141b3d;padding:12px 16px 14px;display:flex;flex-direction:column;transform:rotate(-1.6deg);box-shadow:0 10px 0 #a3412c;animation:e-ztou .95s .1s cubic-bezier(.2,.9,.3,1) both}
+.E .zman{display:flex;justify-content:space-between;align-items:center;gap:6px;border-bottom:3px solid #141b3d;padding-bottom:7px;font-size:13px;line-height:1.15;font-weight:700}
+.E .zman span{flex:1;text-align:left}
+.E .zman span:last-child{text-align:right}
+.E .zman b{font:700 19px/1 Jost,Futura,sans-serif;white-space:nowrap}
+.E .zpap h1{font-size:clamp(28px,8.600vw,36px);margin:12px 0 2px}
+@media(min-width:560px){
+.E .zpap h1{font-size:35px}
+}
+.E .zch{margin:0 0 20px;font-size:15.500px;line-height:1.3;text-wrap:balance}
+.E .zph{flex:1 1 0;min-height:0;background:#8aa0dc radial-gradient(#6f88cf 1.500px,transparent 1.700px) 0 0/8px 8px;display:flex;overflow:hidden}
+.E .zph .zsaut{animation-delay:1s}
+.E .zci{margin:12px 0 0}
+.E .zci b{display:block;font:600 18px/1.25 Jost,Futura,sans-serif;text-wrap:balance}
+.E .zci small{display:block;font-size:13.500px;line-height:1.35;margin-top:3px;color:#4a5378}
+.E .zci a{display:inline-block;padding:3px 0;font-weight:700;color:#2742b8}
+.E .zrid{position:absolute;top:0;bottom:0;width:50%;z-index:3;background:repeating-linear-gradient(90deg,#b81f36 0 16px,#9a1830 16px 30px,#7f1228 30px 36px)}
+.E .zrid.g{left:0;transform:translateX(-80%);animation:e-zrg 1s .55s cubic-bezier(.6,0,.3,1) both}
+.E .zrid.d{right:0;transform:translateX(80%);animation:e-zrd 1s .55s cubic-bezier(.6,0,.3,1) both}
+.E .zens{position:relative;z-index:4;margin:20px 34px 0;background:#141b3d;border-radius:16px;padding:6px 0 16px}
+.E .zens .zti{padding:12px 8px 0;animation:none}
+.E .zens .zti h1{font-size:clamp(25px,7.400vw,30px)}
+.E .zens>i{position:absolute;inset:5px;border-radius:12px;border:5px dotted #ffd97a;animation:e-zamp .5s infinite alternate}
+.E .z-rideau .zbas{background:#141b3d}
+.E .z-rideau .zsaut{animation-delay:1.15s}
+.E .z-rideau .zbu{animation-delay:1.8s}
+.E .zros{position:absolute;left:0;right:0;bottom:0;width:100%;z-index:3}
+.E .zros{position:relative;flex:none;margin-top:-34px;margin-bottom:-8px}
+.E .zrose{animation:e-zros .7s cubic-bezier(.2,.6,.5,1) both}
+.E .z-plateau{background:#a9d8e6;color:#141b3d;--act:#2742b8;--suract:#fff}
+.E .z-plateau .zbas{background:#fff4dd;color:#141b3d}
+.E .z-plateau .zbu{background:#fff;animation-delay:1.55s}
+.E .z-plateau .zbu::after{display:none}
+.E .z-plateau .zsc{padding:6px 0 10px}
+.E .zscene{flex:1 1 0;min-height:0;width:100%;overflow:visible}
+.E .zva{animation:e-zva .8s .65s ease-in-out both}
+.E .zho{animation:e-zho .8s .65s cubic-bezier(.3,0,.7,1) both}
+.E .zcase{animation:e-zcas .35s 1.4s}
+.E .zpro{animation:e-zpro .9s 1.6s infinite alternate ease-in-out}
+@keyframes e-zpop{from{transform:scale(.4);opacity:0}}
+@keyframes e-zgon{from{transform:scale(0)}}
+@keyframes e-zsau{from{transform:translateY(230px)}}
+@keyframes e-zmon{from{transform:translateY(60px);opacity:0;visibility:hidden}}
+@keyframes e-ztom{from{transform:translateY(-20px)}to{transform:translateY(900px) rotate(540deg)}}
+@keyframes e-zfus{0%{transform:scale(0);opacity:1}55%{transform:scale(1);opacity:1}100%{transform:scale(1.08);opacity:0}}
+@keyframes e-ztou{from{transform:rotate(-740deg) scale(.05)}}
+@keyframes e-zrg{from{transform:none}}
+@keyframes e-zrd{from{transform:none}}
+@keyframes e-zamp{from{opacity:.35}}
+@keyframes e-zros{from{transform:translate(var(--x),-260px) rotate(300deg)}}
+@keyframes e-zva{from{transform:translate(var(--x),var(--y))}}
+@keyframes e-zho{0%,100%{transform:none}50%{transform:translateY(-74px)}}
+@keyframes e-zcas{50%{transform:translateY(5px)}}
+@keyframes e-zpro{to{transform:translateY(-6px)}}
+@container (max-height:660px){
+.E .zti{padding-top:12px}
+.E .zti h1{font-size:28px}
+.E .zbu{margin-top:8px;padding:6px 14px 7px;font-size:16.500px}
+.E .zsc{padding-top:10px}
+.E .zbas{grid-template-columns:1fr 1fr;padding:10px 16px 12px;gap:8px}
+.E .zbas p,.E .zbas>.go:nth-last-child(1){grid-column:1/-1}
+.E .zbas p{font-size:15px}
+.E .zbas button{padding-inline:8px;font-size:16.500px}
+.E .zpod{height:34px;border-top-width:6px;font-size:22px;line-height:28px}
+.E .zens{margin-top:10px;padding-bottom:10px}
+.E .zens .zti{padding-top:8px}
+.E .zens .zti h1{font-size:24px}
+.E .zpap{margin:12px 14px 14px;padding:8px 14px 10px}
+.E .zpap h1{font-size:25px;margin-top:7px}
+.E .zch{margin-bottom:10px;font-size:14.500px}
+.E .zci{margin-top:8px}
+.E .zci b{font-size:16px}
+.E .zci small{font-size:13px;line-height:1.25}
+}
+.E .z-feu .zsc,.E .z-rideau .zsc{clip-path:inset(-300px -60px 0)}
 /* Boutons : ils s'enfoncent puis rebondissent */
 .A button,.E button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .A .go,.E .go{position:relative;box-shadow:0 5px 0 color-mix(in srgb,var(--act),#000 32%);margin-bottom:5px;transition:transform .09s,box-shadow .09s}
@@ -5340,14 +5446,15 @@ const note=(n,i,ok)=>{const l=S.L[n];if(!l)return;l.vu={...l.vu,[i]:(l.vu?.[i]||
 const finir=(ok,x)=>{son(ok?'juste':'faux',3);const [n,i]=X.file[X.k];Object.assign(X.t,{fini:1,ok:ok?1:0,x});X.aide=0;X.mq=ok?0:X.mq+1;X.r[X.k]=ok?1:0;if(X.route!=null)X.qr={...X.qr,[i]:ok?1:0};
 if(['rev','refaire','reveil','rapide'].includes(X.m))note(n,i,ok);if(X.m==='err'&&ok){const l=S.L[n];l.f=[...new Set([...(l.f||[]),i])];l.u=Date.now()}if(X.m==='reveil'&&!ok)X.file.push([n,i]);voir()};
 const compter=(n,q,b)=>{const t=auj(),j=S.J[t]||{n:0,q:0,b:0};S.J={...S.J,[t]:{n:j.n+n,q:j.q+q,b:j.b+b,u:Date.now()}}};
-const terminer=()=>{son('fin',4);const t=auj(),bon=X.r.filter(Boolean).length;X.aide=0;X.mq=0;
+const terminer=()=>{if(X.m!=='jour')son('fin',4);const t=auj(),bon=X.r.filter(Boolean).length;X.aide=0;X.mq=0;
 if(X.m==='jour'){const w={},R=lc(X.n).Q.map((_,i)=>X.qr?.[i]??X.r[X.file.findIndex(f=>f[1]===i)]??0);R.forEach((v,i)=>{if(!v)w[i]=1});if(!S.L[X.n]){const ob=sj(X.n).objet;S.L[X.n]={d:t,h:Date.now(),r:R.map(v=>v?1:0),f:[],w,vu:Object.fromEntries(R.map((_,i)=>[i,1])),st:0,due:ob?'':plus(t,PAS[0]),u:Date.now()}}jour(ide(X.n));X.v='bilan'}
 else if(X.m==='rev'){const ns=[...new Set(X.file.map(f=>f[0]))];for(const n of ns){const l=S.L[n];Object.assign(l,suivante(l,t),{u:Date.now()});jour(ide(n))}compter(ns.length,X.file.length,bon);X.v='resultat'}
 else if(X.m==='rapide'){X.file.forEach(f=>jour(ide(f[0])));X.v='resultat'}
 else if(X.m==='err')X.v='bilan';
 else if(X.m==='reveil'){jour(X.i);X.v='debout'}
 else if(X.m==='refaire'){const l=S.L[X.n];if(bon>=l.r.filter(Boolean).length)l.r=X.r.map(v=>v?1:0);l.u=Date.now();jour(ide(X.n));X={v:'fiche',n:X.n}}};
-const finRev=()=>{const p=prochaine();return p?go('lec',dim(auj())?'Faire quand même une leçon':p.j>auj()?'Continuer avec la leçon suivante':'Passer à la leçon du jour',`data-n="${p.k}"`):go('accueil','Terminer')};
+const continuer=()=>{const d=derniere(),n=d&&su(ide(d)).e==='cours'&&apres_(d);return n||prochaine()?.k||null};
+const finRev=()=>{const p=prochaine();return p?go('lec',dim(auj())?'Faire quand même une leçon':p.j>auj()?'Continuer avec la leçon suivante':'Passer à la leçon du jour',`data-n="${p.j>auj()?continuer():p.k}"`):go('accueil','Terminer')};
 const resultat=()=>{const b=X.r.filter(Boolean).length,M=X.file.length,ns=[...new Set(X.file.map(f=>f[0]))],e0=b===M?2:b/M>=.6?1:0,k=ns.find(n=>!lc(n).sobre),s=k&&sj(k),p=prochaine();
 return page(`<span style="flex:1">${X.m==='rapide'?'3 questions rapides':'Révisions terminées'}</span>${croix}`,`${!s?'':`<div class="plateau">${bulle(s.T.rev(e0))}${perso(s,['sourcil','calme','jubile'][e0],0,'grand entre')}</div>`}<h1 tabindex="-1"><span class="note">${b}</span> sur ${M}</h1><ul class="res">${ns.map(n=>{const f=X.file.map((x,j)=>[...x,X.r[j]]).filter(x=>x[0]===n),e=f.find(x=>!x[2]);return `<li><span>${titreLec(n)}<br><b class="${e?'k':''}">${f.filter(x=>x[2]).length} sur ${f.length}</b></span><button data-a="relire" data-n="${n}" ${e?`data-pv="${lc(n).Q[e[1]].p}"`:''}>Revoir la leçon</button></li>`}).join('')}</ul><p class="petit">${b<M?'Les questions ratées reviendront en priorité.':'Tout est encore bien en place.'}</p>`,finRev()+(p?`<div style="height:10px"></div>${sec('accueil','M\'arrêter là')}`:''))};
 const jolie=j=>da(j).toLocaleDateString('fr-FR',{day:'numeric',month:'long'}).replace(/^1 /,'1er ');
@@ -5357,12 +5464,45 @@ return page(`<span style="flex:1">${s.objet?'Comment ça marche ?':`Leçon ${no(
 ${e.length?`<p>${s.objet?'Tu peux reprendre':'Reprends'} ${e.length>1?`tes ${e.length} erreurs`:'ton erreur'} pendant que c'est frais.</p><button class="sec" data-a="err">Reprendre ${e.length>1?'mes erreurs':'mon erreur'}</button>`:b<T?'<p>Toutes tes erreurs sont corrigées.</p>':''}
 <div class="carte"><h3>À retenir</h3><ul>${l.k.map(x=>`<li>${enl(x)}</li>`).join('')}</ul></div>
 ${s.objet?`<h3>Si tu en as envie</h3><button class="sec" data-a="ajout" aria-pressed="${!!r.due}">${r.due?'Ajoutée, toucher pour la retirer':'Ajouter à mes révisions'}</button><p class="petit" style="margin-top:10px" role="status">${r.due?`Trois questions le ${datesRev(r.d)}.`:'Sinon, la leçon est finie : rien ne reviendra tout seul.'}</p>`:`<h3>Prochaines révisions</h3><p>Trois questions le ${datesRev(r.d)}.</p>`}
-<h3>Tes réponses</h3><ul class="res">${l.Q.map((q,i)=>`<li><span>${q.n}</span><b class="${r.r[i]||r.f?.includes(i)?'':'k'}">${r.r[i]?'Exact':r.f?.includes(i)?'Corrigé':'Raté'}</b></li>`).join('')}</ul>${sources(l.src)}`,`<div class="duo">${s.objet?go('accueil','Terminer'):go('versfrise','Voir ma frise se remplir')}${sec('relire','Revoir la leçon',`data-n="${n}"`)}</div>`)};
+<h3>Tes réponses</h3><ul class="res">${l.Q.map((q,i)=>`<li><span>${q.n}</span><b class="${r.r[i]||r.f?.includes(i)?'':'k'}">${r.r[i]?'Exact':r.f?.includes(i)?'Corrigé':'Raté'}</b></li>`).join('')}</ul>${sources(l.src)}`,`<div class="duo">${s.objet?go('fin','Terminer'):go('versfrise','Voir ma frise se remplir')}${sec('relire','Revoir la leçon',`data-n="${n}"`)}</div>`)};
+// ---------- Fin de leçon : une petite fête, puis « Leçon suivante » ou « À demain » ----------
+// FINV choisit le décor : feu, une, rideau ou plateau. Toutes les animations partent de l'état final (« from ») : les couper montre l'écran fini.
+let FINV='plateau',CIT={};
+const MOTF={
+ferrari:{bien:['Leçon bouclée. Le moteur est encore chaud.','Drapeau à damier ! Tu repars pour un tour ?','Belle ligne droite. La suite est juste après le virage.'],moyen:['Tu as fini ton tour. Les virages, on les reverra en révision.','Arrivé, c\'est déjà ça. On réglera le moteur aux révisions.'],trop:['Quatre leçons ! Même mes moteurs font des pauses.','Cinq leçons. Je vais devoir te faire signer un contrat.','Encore toi ? Il n\'y a plus d\'essence, et tu roules toujours.']},
+france:{bien:['Leçon terminée. La République vous remercie.','Voilà qui est fait. Et bien fait.','Repos. Ou en avant, c\'est vous qui voyez.'],moyen:['C\'est terminé. Nous reviendrons sur les points faibles.','La leçon est finie. La campagne, elle, continue.'],trop:['Quatre leçons ! Vous voulez ma place ?','Cinq leçons. L\'Élysée ferme, vous savez.','Encore vous ? Même mes discours étaient plus courts.']},
+freud:{bien:['La séance est levée. Votre inconscient travaille encore.','Très bien. Restez allongé, ou continuez.','Nous avançons. Et vous, qu\'en pensez-vous ?'],moyen:['La séance est finie. Nous reparlerons de ces oublis.','Fini. Certains souvenirs demandent une seconde séance.'],trop:['Quatre leçons ! Et si nous parlions de cette envie de savoir ?','Cinq leçons. Mon divan demande une pause.','Encore là ? Ce n\'est plus une séance, c\'est un déménagement.']}};
+const apres_=k=>{const i=ide(k),n=Array.from({length:ecrites(i)},(_,x)=>x+1);return sj(k).objet?null:(n.find(x=>x>no(k)&&!apprise(i+':'+x))||n.find(x=>!apprise(i+':'+x)))?i+':'+(n.find(x=>x>no(k)&&!apprise(i+':'+x))||n.find(x=>!apprise(i+':'+x))):null};
+const duJour_=()=>faitsLe(auj()).filter(k=>!sj(k).objet).length;
+const etoiles=Array.from({length:34},(_,i)=>C((i*97)%390,10+(i*61)%430,.8+(i%3)*.5,'#fff','opacity=".7"')).join('');
+const fusee=(x,y,r,c,d)=>`<g transform="translate(${x} ${y})"><g class="inf zfus" style="animation-delay:${d}s">${Array.from({length:14},(_,i)=>{const a=i*Math.PI/7,p=k=>(Math.cos(a)*r*k).toFixed(1)+' '+(Math.sin(a)*r*k).toFixed(1);return L(`M${p(.35)}L${p(.82)}`,c,3)+C(...p(1).split(' '),2.600,i%2?'#fff':c)}).join('')}</g></g>`;
+const rose=(x,y,r,d)=>`<g transform="translate(${x} ${y}) rotate(${r})"><g class="zrose" style="--x:${x<195?-160:160}px;animation-delay:${d}s">${L('M0 0V34','#3f8a5a',3)}${P('M0 20q9-7 13 1q-8 5-13-1Z','#3f8a5a')}${C(0,-3,9,RO)}${C(-3,-5,5,'#f2707e')}${L('M-5-2q5 5 10-1','#a01830',1.600)}</g></g>`;
+// Citations assez courtes et assez gaies pour la une (début de la phrase, prise dans MOTS_)
+const GAIES=/^(Mon cher Colombo|Notre douze|Non, on n'y|Et la quatrième|Je vous ai compris|Cette fois|La politique de la France|Vive le Québec|Le moi n'est|L'interprétation du|Faites comme si|Par tempérament)/;
+// Le plateau : une case par leçon du sujet, de bas en haut ; le pion saute de la case d'avant à la case du jour
+const plateau=(s,k,h)=>{const N_=s.n,co=N_<=6?3:N_<=12?4:5,li=Math.ceil(N_/co),k_=[,,.84,.8,.66][li]||.6,dx=(390-96)/(co-1),dy=li>1?Math.min(128,(300-20)/(li-1)):0,H=170+dy*(li-1),xy=n=>{const r=Math.floor((n-1)/co),c=(n-1)%co;return [48+(r%2?co-1-c:c)*dx,H-36-r*dy]},n=no(k),[x,y]=xy(n),[a,b]=n>1?xy(n-1):[x-90,y],nx=apres_(k),z=nx?no(nx):0,rx=Math.min(38,dx*.43),ry=rx*.5;
+const ro=Array.from({length:N_},(_,i)=>xy(i+1).join(' '));
+return `<svg class="zscene" viewBox="0 0 390 ${H}" role="img" aria-label="Plateau de jeu, case ${n} sur ${N_}"><path d="M${ro.join('L')}" fill="none" stroke="#fff4dd" stroke-width="15" stroke-linejoin="round" stroke-linecap="round"/><path d="M${ro.join('L')}" fill="none" stroke="#d9b27a" stroke-width="3" stroke-dasharray="2 11" stroke-linecap="round"/>
+${Array.from({length:N_},(_,i)=>{const j=i+1,[u,v]=xy(j),f=apprise(ide(k)+':'+j),c=j===n?RO:f?B:j===z?'#fff':'#e9dcc0',o=j===n?'#a01830':f?'#1b2f8a':j===z?S1:'#c9b48c';return `<g transform="translate(${u} ${v})"><g class="${j===n?'zcase':j===z?'inf zpro':''}"><ellipse cy="7" rx="${rx}" ry="${ry}" fill="${o}"/><ellipse rx="${rx}" ry="${ry}" fill="${c}"/><text y="${ry*.36}" text-anchor="middle" style="font:700 ${(ry*1.12).toFixed(1)}px Jost,Futura,sans-serif;fill:${f||j===n?'#fff':NU}">${j}</text></g></g>`}).join('')}
+<g transform="translate(${x} ${y})"><g class="zva" style="--x:${(a-x).toFixed(1)}px;--y:${(b-y).toFixed(1)}px"><g class="zho"><ellipse cy="3" rx="${rx*.8}" ry="${ry*.72}" fill="${NU}"/><ellipse cy="-2" rx="${rx*.8}" ry="${ry*.72}" fill="${S1}"/><g transform="translate(0 ${-104*k_-1}) scale(${k_})">${s.perso(h)}</g></g></g></g></svg>`};
+const fin=()=>{const k=X.n,s=sj(k),l=lc(k),i=ide(k),r=S.L[k]?.r||[],b=r.filter(Boolean).length,bon=b>=r.length/2,q=duJour_(),nx=apres_(k),w=MOTF[i],cal=l.sobre||!w,t=cal?'':q>=4?w.trop[Math.min(q,6)-4]:(bon?w.bien:w.moyen)[no(k)%(bon?3:2)],h=b===r.length?'jubile':bon?'content':'calme',v=cal?'calme_':FINV,par_=S.set.par,av=q-par_,f=nx&&planning().fin[i];
+const no_=s.objet?'Leçon terminée':`Leçon ${no(k)} terminée${cal?'':' !'}`,bu=t?`<div class="zbu">« ${t} »*<small>* Réplique inventée</small></div>`:'',pe=(vb='-100 -92 200 186')=>`<svg class="zper" viewBox="${vb}" role="img" aria-label="${s.qui}, ${HUM[h]}"><g class="zsaut">${s.perso(h)}</g></svg>`;
+const ti=`<div class="zti"><p>${s.objet?'Comment ça marche ?':s.nom}</p><h1 tabindex="-1">${no_}</h1></div>`;
+const fete_=Array.from({length:22},(_,j)=>`<i class="zcf" style="left:${(j*37+5)%98}%;background:${[RO,S1,'#fff',BC][j%4]};animation-delay:${.5+(j*13%22)/16}s"></i>`).join('');
+const D={
+calme_:()=>`${ti}<figure>${s.figure(s.objet?'anat':l.e[0].f)}</figure>`,
+feu:()=>`<svg class="zfond" viewBox="0 0 390 844" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${R(0,0,390,844,'#0e1644')}${etoiles}${fusee(52,404,46,S1,.2)}${fusee(342,418,44,'#ff7b8a',.9)}${fusee(40,540,34,'#9db4ff',1.5)}${fusee(352,552,32,S1,1.9)}${P('M0 560H34V520H70V548H104V500H128V470H140V500H160V556H230V512H268V540H300V490H344V530H390V844H0Z','#1b2566')}${Array.from({length:22},(_,j)=>R(10+(j*53)%370,568+(j*29)%60,5,8,'#ffd97a')).join('')}</svg>${ti}${bu}<div class="zsc">${pe()}<div class="zpod">${s.objet?'':no(k)}</div></div>${bon?fete_:''}`,
+une:()=>{const c=(CIT[i]||[]).filter(x=>GAIES.test(x[0])&&x[0].length<=110),z=c.length?c[(no(k)*3+q)%c.length]:null;return `<div class="zpap"><div class="zman"><span>${jolie(auj())}</span><b>L'Écho d'EURÉKA !</b><span>${q>=4?'Édition spéciale':'Édition du jour'}</span></div><h1 tabindex="-1">${q>=4?`Déjà ${q} leçons aujourd'hui !`:no_}</h1><p class="zch">${s.nom} : « ${l.t} »</p><div class="zph">${pe('-120 -84 240 178')}</div>${z&&q<4?`<p class="zci"><b>« ${z[0]} »</b><small>Il l'a vraiment dit. ${z[1]} <a href="${z[3]}" target="_blank" rel="noopener">La source</a></small></p>`:`<p class="zci"><b>« ${t} »*</b><small>* Réplique inventée</small></p>`}</div>`},
+rideau:()=>`<svg class="zfond" viewBox="0 0 390 844" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${R(0,0,390,844,'#3a1230')}${P('M150 0H240L372 660H18Z','#ffe9a8','opacity=".2"')}${R(0,600,390,244,'#8a5a3c')}${[640,690,750].map(y=>R(0,y,390,2,'#6d452c')).join('')}<ellipse cx="195" cy="640" rx="172" ry="34" fill="#ffe9a8" opacity=".38"/></svg><div class="zrid g"></div><div class="zrid d"></div><div class="zens">${ti}<i></i></div>${bu}<div class="zsc">${pe()}</div>${bon?`<svg class="zros" viewBox="0 0 390 70" aria-hidden="true">${rose(70,40,70,1.1)}${rose(128,52,-60,1.35)}${rose(262,50,58,1.2)}${rose(322,38,-72,1.5)}</svg>`:''}`,
+plateau:()=>`<svg class="zfond" viewBox="0 0 390 844" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${R(0,0,390,844,'#a9d8e6')}${C(338,300,30,'#fff3d6')}${P('M0 330Q80 250 190 300T390 270V844H0Z','#8fc9a8')}${P('M0 420Q120 350 240 410T390 390V844H0Z','#6fb48f')}</svg>${ti}${bu}<div class="zsc">${plateau(s,k,h)}</div>${bon?fete_:''}`};
+return `<main class="zf z-${v}">${D[v]()}<div class="zbas">${nx?`<p>Ensuite : <b>${lc(nx).t}</b></p>${go('lec','Leçon suivante',`data-n="${nx}"`)}${sec('accueil','À demain')}${av>0&&f?`<p class="zcal">${av>1?`${['','','Deux','Trois','Quatre','Cinq'][av]||av} leçons`:'Une leçon'} d'avance. Ton calendrier a suivi : ${s.court==='Freud'||i==='ferrari'?s.nom:'la France'} finit le ${jolie(f)}.</p>`:''}`:go('accueil',s.objet?'Retour à l\'accueil':'À demain')}</div></main>`};
+// Un toucher montre tout de suite l'écran fini, boutons compris
+const pretFin=()=>{const z=app.querySelector('.zf');z.addEventListener('click',()=>z.classList.add('passe'));z.querySelector('h1').focus({preventScroll:true})};
 // ---------- La frise du sujet se remplit, puis le pont ----------
 const frise=()=>{const i=ide(X.n),s=SJ[i],nw=no(X.n),H=s.H,p=s.pont?.apres===nw?s.pont:null;
 return page(`<span style="flex:1">Ta frise, ${s.nom}</span>${croix}`,`<ol class="savoir">${s.LEC.map((l,n)=>!n?'':`<li class="${apprise(i+':'+n)?'su':''} ${nw===n?'neuf':''}"><span class="d">${/^\d/.test(l.d)?l.d.slice(0,4):''}</span><span class="p"></span><div class="x"><b>${l.t}</b>${apprise(i+':'+n)?`<ul>${l.fr.map((e,j)=>`<li style="--i:${j}"><span>${e[0]}</span><span>${e[1]}</span></li>`).join('')}</ul>`:l.d}</div></li>`).join('')}</ol>${ecrites(i)<s.n?`<p class="petit">La suite du sujet, ${s.n-ecrites(i)} leçons, est encore à écrire.</p>`:''}`,
-p?go('pont',p.t):H&&H.apres&&H.apres===nw&&!S.H[i]?.fini?go('hist',H.bouton||'Jouer l\'histoire de 1963',`data-i="${i}"`)+'<div style="height:10px"></div>'+sec('accueil','Retour à l\'accueil'):fini(i)&&!X.fe?go('fete','Voir l\'arrivée',`data-i="${i}"`):go('accueil','Retour à l\'accueil'))};
-const pont=()=>page(`<span style="flex:1">Un pont entre deux sujets</span>${croix}`,sj(X.n).pont.h,S.H.napoleon?.fini?go('rencontre','Les faire se rencontrer'):go('hist','Jouer le 18 Brumaire','data-i="napoleon"')+'<div style="height:10px"></div>'+sec('accueil','Retour à l\'accueil'));
+p?go('pont',p.t):H&&H.apres&&H.apres===nw&&!S.H[i]?.fini?go('hist',H.bouton||'Jouer l\'histoire de 1963',`data-i="${i}"`)+'<div style="height:10px"></div>'+sec('fin','Continuer'):fini(i)&&!X.fe?go('fete','Voir l\'arrivée',`data-i="${i}"`):go('fin','Continuer'))};
+const pont=()=>page(`<span style="flex:1">Un pont entre deux sujets</span>${croix}`,sj(X.n).pont.h,S.H.napoleon?.fini?go('rencontre','Les faire se rencontrer'):go('hist','Jouer le 18 Brumaire','data-i="napoleon"')+'<div style="height:10px"></div>'+sec('fin','Continuer'));
 // ---------- Fête, page d'un personnage ----------
 const fete=()=>{const s=SJ[X.i],r=s.SEC.length-s.SEC.filter((_,i)=>S.sec.includes(X.i+':'+i)).length;return `<main class="fete">${S.set.anim?Array.from({length:30},(_,i)=>`<i style="left:${(i*37)%100}%;background:${['#fff',RO,S1][i%3]};animation-delay:${(i*13%30)/25}s"></i>`).join(''):''}<svg viewBox="-150 -150 300 250" preserveAspectRatio="xMidYMax slice" role="img" aria-label="${s.qui}, bras levés sous les projecteurs"><g class="rayon">${Array.from({length:12},(_,i)=>`<path d="M0 0L-46-520H46Z" fill="#3a56cf" transform="rotate(${i*30})"/>`).join('')}</g><g class="saute">${s.perso('jubile')}</g></svg><div class="bas"><h1 tabindex="-1">Sujet terminé !</h1><p style="margin:0">${s.T.fin} ${r?`Enfin, presque : il t'en reste ${r} à gagner.`:''}</p>${go('banquet',`Conduire ${s.court} au banquet`)}</div></main>`};
 const galerie=()=>{const i=X.i,s=SJ[i],f=fini(i),z=dort(i),H=s.H,cx=s.GENS.filter(x=>apprise(i+':'+x[2])).length,ns=s.SEC.filter((_,j)=>S.sec.includes(i+':'+j)).length;return page(`${retour}<span>${s.nom}</span>`,`<div class="plateau" style="${f&&!z?'':'background:#2a3263'};padding-top:22px"><svg class="grand ${z?'dodo':''}" viewBox="-100 -92 200 186" role="img" aria-label="${f?s.qui:'La silhouette de '+s.qui}" ${f?'':'style="filter:brightness(.25)"'}>${s.perso(z?'dort':f?'content':'calme')}</svg></div><h1 tabindex="-1">${z?s.court+' s\'est endormi':s.qui}</h1>
@@ -5388,13 +5528,14 @@ ${f?`<div id="ver" style="padding-top:20px"><p class="verd" role="status">${scea
 return page(`${retour}<span style="flex:1">Épilogue</span>${croix}`,`${h.ff}<h1 tabindex="-1">${h.hf}</h1>${par(h.epi)}<h2 style="margin-top:28px">Tes choix, ${bonsHist(i)} sur ${n} ${h.comme}</h2>${h.mot?`<p>${h.mot}</p>`:''}<ol class="recap">${h.s.map((s,y)=>{const c=c0[y],ok=c!=null&&s.o[c].ok,v=s.o.find(x=>x.ok);return `<li><b>${s.n}</b><span class="m ${ok?'o':'k'}">${ok?'Comme lui : ':'Toi : '}${c!=null?s.o[c].b:'pas de réponse'}</span>${ok?'':`<br>${h.Lui} : ${v.b}`}<br>${h.eff[y]}</li>`}).join('')}</ol>
 <h2 style="margin-top:28px">La leçon en bref</h2><p class="cle">${h.cle}</p>${h.pourquoi?`<h3>${h.pourquoi[0]}</h3><p>${h.pourquoi[1]}</p>`:''}<h3>Les dates</h3><dl class="chro">${h.dates.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl>${h.gens?`<h3>Les personnages</h3><dl class="chro">${h.gens.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl>`:''}<h3>À retenir</h3><ul>${h.ret.map(x=>`<li>${enl(x)}</li>`).join('')}</ul>${h.disc?`<h3>Ce que les historiens discutent</h3><p>${h.disc}</p>`:''}${sources(h.src)}`,`<div class="duo">${go('hfin','Terminer')}${sec('hrejouer','Rejouer')}</div>`,'lecture')};
 // ---------- Affichage ----------
-const VUES={fiche,pari,lecon,relire,question,resultat,bilan,frise,pont,galerie,rencontre,fete,debout,histoire};
+const VUES={fin,fiche,pari,lecon,relire,question,resultat,bilan,frise,pont,galerie,rencontre,fete,debout,histoire};
 const doux=()=>S.set.anim&&!matchMedia('(prefers-reduced-motion:reduce)').matches;
 const glisse=(el,r)=>{if(!el||!r||!doux())return;const a=el.getBoundingClientRect();el.animate([{transform:`translate(${r.left-a.left}px,${r.top-a.top}px)`,zIndex:5},{transform:'none',zIndex:5}],{duration:280,easing:'cubic-bezier(.2,.9,.3,1.15)'})};
 const voir=(nv,sens)=>{const av=sens&&doux()?app.querySelector('.corps'):null,ay=av?.scrollTop,ar=av&&[av.offsetTop,av.offsetHeight],y=app.querySelector('.corps')?.scrollTop||0;const on=!!VUES[X.v];if(!on)X={v:'',...(X.s?{s:X.s}:{})};document.body.classList.toggle('calme',!S.set.anim);garder();
 app.hidden=!on;document.getElementById('A').inert=on;if(!on){app.innerHTML='';return dehors()}
 app.className='E '+(S.set.anim?'':'calme ')+((X.n?sj(X.n):0)?.theme||'');app.innerHTML=typo(VUES[X.v]());
 app.querySelectorAll('figure[data-f]').forEach(f=>sj(X.n).maj(f));
+if(X.v==='fin')pretFin();
 const c=app.querySelector('.corps');if(!c)return;if(c.matches('.story')){c.insertAdjacentHTML('beforeend','<i class="suite" aria-hidden="true"></i>');c.addEventListener('scroll',()=>suiteBas(c),{passive:true});requestAnimationFrame(()=>suiteBas(c))}
 if(av)tourner(av,c,sens,ay,ar);if(nv){app.querySelector('[tabindex="-1"]')?.focus({preventScroll:true});const s=app.querySelector('.vise')||app.querySelector('.neuf');c.scrollTop=s?s.offsetTop-c.offsetTop-(s.className.includes('neuf')?90:0):0}else{c.scrollTop=y;if(X.v==='question')(X.t.fini?app.querySelector('footer .go'):app.querySelector('[data-mot],.go:not(:disabled)'))?.focus({preventScroll:true})}};
 const dire=(h)=>{def.innerHTML=typo(`${h}<button class="go" data-x>Fermer</button>`);def.showModal()};
@@ -5426,7 +5567,7 @@ fiche(D){X={v:'fiche',n:D.n,s:X.s};voir(1)},
 indice(){X.t.n=(X.t.n||1)+1;voir()},
 verif(){const q=pose();finir(juste(q,X.t))},
 qsuite(){if(X.route!=null){const l=lc(X.n),{n,g,j,qr,s}=X;X={v:'lecon',m:'jour',n,g,j,qr,...(s?{s}:{}),l:Math.min(l.Q[X.route].p+1,l.e.length-1)};return voir(1,1)}X.t={};if(X.mq>=3){X.aide=1;X.mq=0}if(X.k<X.file.length-1){X.k++;X.sd=graine(X.file[X.k])}else terminer();voir(1)},
-versfrise(){X={v:'frise',n:X.n};voir(1)},pont(){X={v:'pont',n:X.n};voir(1)},
+fin(){son('fin',4);X={v:'fin',n:X.n};voir(1)},versfrise(){X={v:'frise',n:X.n};voir(1)},pont(){X={v:'pont',n:X.n};voir(1)},
 fete(D){X={v:'fete',i:D.i};voir(1)},rencontre(){X={v:'rencontre',d:1,s:X.s};voir(1)},dial(){X.d=(X.d||1)+1;voir();const c=app.querySelector('.corps');c.scrollTop=c.scrollHeight},
 gens(D){const g=SJ[D.i].GENS[D.j];dire(`${g[0]}<h2 id="dt" style="text-align:center">${g[1]}</h2><p>${g[3]}</p>`)},
 qui(D){const f=SJ[X.i].H.fiches[D.i];dire(`${f[3]}<h2 id="dt">${f[1]}</h2><p>${f[2]}</p>`)},
@@ -5467,7 +5608,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){clearTimeo
 const regler=o=>{S.set={...S.set,...o,u:Date.now()};document.body.classList.toggle('calme',!S.set.anim);garder()};
 const zero=()=>{def.innerHTML=typo(`<h2 id="dt">Tout effacer ?</h2><p>Tes leçons, tes révisions, tes envies et tes secrets seront effacés pour de bon. On ne peut pas revenir en arrière.</p><button class="go" data-x>Garder ma progression</button><button class="sec" data-zero style="margin-top:10px">Tout effacer</button>`);def.showModal()};
 const importer=d=>{if(!valide(d))return false;S=fusion(S,{...neuf(),...d,ep:S.ep});garder();return true};
-return {etat:()=>S,importer,A,sj,no,lc,ide,su,ecrites,fait,apprise,cours,attente,envies,poser,faitsLe,planning,prochaine,dus,revues,fini,dort,minutes,titreLec,enCours,doux,regler,zero,garder,demarre,bonsHist,sauve:()=>SAUVE[etatSauve],ouvert:()=>!!X.v||!!document.getElementById('D'),trophee:i=>{S.D={...S.D,[i]:{n:(S.D?.[i]?.n||0)+1,d:auj(),u:Date.now()}};garder()},rencontreOk,vignette,typo,enl,PARL,dejaRevu}})();
+return {etat:()=>S,continuer,citer:c=>{CIT=c},importer,A,sj,no,lc,ide,su,ecrites,fait,apprise,cours,attente,envies,poser,faitsLe,planning,prochaine,dus,revues,fini,dort,minutes,titreLec,enCours,doux,regler,zero,garder,demarre,bonsHist,sauve:()=>SAUVE[etatSauve],ouvert:()=>!!X.v||!!document.getElementById('D'),trophee:i=>{S.D={...S.D,[i]:{n:(S.D?.[i]?.n||0)+1,d:auj(),u:Date.now()}};garder()},rencontreOk,vignette,typo,enl,PARL,dejaRevu}})();
 
 {
 // ---------- Les personnages du banquet : dessins (PS) et répliques inventées (QB). La scène est dans dimanche.js ----------
@@ -5977,7 +6118,7 @@ return {bloc,ouvre:(i,f)=>ouvre(i,adversaires().map(x=>x.i),f),ferme,secret:text
 const WEB=(()=>{
 // Adresse du service d'envoi (dossier service/). Vide : seuls les appareils déjà reliés par GitHub reçoivent des notifications.
 const SERVICE='https://eureka.romainiznogood4.workers.dev',SRV='eureka-service';
-const VERSION='ada6ee79ed',COD='eureka-abonnement',AG='eureka-agenda';
+const VERSION='45dbf516be',COD='eureka-abonnement',AG='eureka-agenda';
 const lit=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},ecrit=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
 const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 const installee=()=>navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
@@ -6075,7 +6216,7 @@ if(dt)return {v:'dort',i:dt,su:S[dt].nom,h:`${SJ[dt].court} s'est endormi`,mi:'C
 const dm=dow(t)===0,der=Object.keys(M.etat().L).sort((a,b)=>M.etat().L[b].h-M.etat().L[a].h)[0],bil=['data-o="bilan"','Voir mon bilan'];
 if(nr)return {v:'rev',i:sid(M.dus()[0]),k:M.dus()[0],su:'Tes révisions du jour',h:pl(nr,'question'),mi:`${maj(pl(M.minutes([],nr),'minute'))} environ, sur tes leçons passées`,go:['data-m="rev"','Réviser'],sec:dm&&bil};
 if(dm&&der)return {v:'fini',i:sid(der),k:der,su:'Pas de nouvelle leçon aujourd\'hui',h:'C\'est dimanche',mi:'Rien à réviser. Ton bilan t\'attend.',go:bil,sec:p&&['data-suite','Faire quand même une leçon']};
-if(h.length||p){const k=h.length?h[h.length-1]:p.k;return {v:'fini',i:sid(k),k,su:h.length?nL(k):'Tout est à jour',h:'C\'est fait pour aujourd\'hui',mi:p?`Prochaine leçon ${quand(p.j)} : ${nL(p.k)}.`:'Tu as lu tout ce qui est écrit dans tes sujets.',go:p?['data-o="frise"','Voir ma frise']:['data-o="sujets"','Choisir un sujet'],sec:p&&['data-suite','Continuer avec la leçon suivante']}}
+if(h.length||p){const k=h.length?h[h.length-1]:p.k;return {v:'fini',i:sid(k),k,su:h.length>1?pl(h.length,'leçon')+' aujourd\'hui':h.length?nL(k):'Tout est à jour',h:'C\'est fait pour aujourd\'hui',mi:p?`Prochaine leçon ${quand(p.j)} : ${nL(p.k)}.`:'Tu as lu tout ce qui est écrit dans tes sujets.',go:p?['data-o="frise"','Voir ma frise']:['data-o="sujets"','Choisir un sujet'],sec:p&&(c=>['data-suite',`Continuer, ${S[sid(c)].nom.replace('La France depuis 1945','France')}, leçon ${M.no(c)}`])(M.continuer())}}
 return {v:'vide',su:'Aucun sujet en cours',h:appris?'Et maintenant ?':'Que veux-tu apprendre ?',mi:'Choisis ton premier sujet dans la banque.',go:['data-o="sujets"','Choisir un sujet']}};
 const bou=(c,x)=>x?`<button class="${c}" ${x[0]}>${x[1]}</button>`:'',pasEnvie=d=>d.v==='lecon'||d.v==='reprise'?'<button class="pe" data-rapide>Pas envie aujourd\'hui ? <b>3 questions rapides</b></button>':'';
 // ---------- Les décors ----------
@@ -6135,7 +6276,7 @@ const bavarde=ms=>{clearTimeout(bavT);if(!$('scv')||!$('bu'))return;const sc=$('
 const toucher=()=>{const d=duJour(),i=d.i;son('perso',2);saute_();if(sobre_(d)||d.v==='dort'||!$('bu'))return;const c=clicN++;if(c%2){const l=phrases(d);do bavN++;while(!l[bavN%l.length][1]);dit_(l[bavN%l.length]);pose_(i,humeur(d));return bavarde(9000)}const l=MOTS_[i].clic;dit_([l[(c/2)%l.length]]);pose_(i,'sourcil');clearTimeout(bavT);const sc=$('scv');bavT=setTimeout(()=>{if($('scv')!==sc)return;pose_(i,humeur(d));dit_(phrases(d)[0]);bavarde(7000)},3200)};
 // ---------- Réglages : tout ce qui encombrait l'accueil ----------
 const reglages=()=>{const f=$('f')?.querySelector('[data-regl_]')&&$('f'),y=f?f.scrollTop:0,sw=(t,c,n)=>`<h3>${t}</h3><div class="seg" style="margin-top:8px" role="group" aria-label="${t}">${[1,0].map(k=>`<button data-${n}="${k}" aria-pressed="${c===!!k}">${k?'Avec':'Sans'}</button>`).join('')}</div>`;
-feuille('',`<div data-regl_><h2 id="ft" style="padding-right:44px">Réglages</h2><h3>Ton rythme</h3>${seg().replace('class="seg"','class="seg" style="margin-top:8px"')}${sw('Les bruitages',M.etat().set.son!==0,'bruit')}${sw('Les animations',!!M.etat().set.anim,'anim')}
+feuille('',`<div data-regl_><h2 id="ft" style="padding-right:44px">Réglages</h2><h3>Ton rythme conseillé</h3>${seg().replace('class="seg"','class="seg" style="margin-top:8px"')}<p class="petit" style="margin:8px 0 0">Tu peux toujours en faire plus.</p>${sw('Les bruitages',M.etat().set.son!==0,'bruit')}${sw('Les animations',!!M.etat().set.anim,'anim')}
 <div class="duoB"><button class="sec" data-prog>Modifier mon programme</button><button class="sec" data-rouvrir>Revoir la page d'ouverture</button></div>
 ${WEB?WEB.section():`<h3>Essayer les notifications</h3><div class="notifs" style="margin-top:8px"><button data-nt="matin"><span class="rond">${pers('enzo')}</span><span>Le matin<small>Une question intrigante, et sa réponse</small></span></button><button data-nt="jour"><span class="rond">${pic('france')}</span><span>L'après-midi<small>Ta leçon du jour</small></span></button></div>`}
 <div class="note" style="padding-inline:0"><p data-sauve>${M.sauve()}</p><button data-zero>Tout effacer et recommencer</button></div></div>`);if(f){$('f').style.animation='none';$('f').scrollTop=y}};
@@ -6144,8 +6285,8 @@ const lecons=(k,o)=>[...M.faitsLe(k),...(o[k]||[])];
 const calen=()=>{const t=auj(),{o,fin}=M.planning(),R0=M.revues(),C=M.cours(),hs=Object.values(M.etat().L).map(x=>x.d).sort(),lundi=plus(t,-((dow(t)+6)%7)),deb=passe&&hs[0]<lundi?hs[0]:lundi,der=[Object.values(fin).sort().pop()||t,Object.keys(R0).sort().pop()||t,plus(t,27)].sort().pop();
 const mm=[];let k=deb.slice(0,8)+'01';const bout=plus(der,(7-dow(der))%7);while(k<=bout){mm.push(k);const d=da(k);d.setMonth(d.getMonth()+1);k=iso(d)}
 const cell=k=>{const l=lecons(k,o),dm=dow(k)===0,p=k<t,n=da(k).getDate(),f=C.filter(i=>fin[i]===k),r=R0[k];const c=(k===t?'auj ':'')+(dm?'dim ':'')+(p?(dm||l.length?'pas ':'rien '):'')+(!p&&!dm&&!l.length&&k!==t?'rien':'');
-return `<button class="cj ${c}" data-k="${k}" aria-label="${long(k)}, ${dm?'bilan':l.length?l.map(x=>M.titreLec(x)).join(', '):'pas de leçon'}${r?', révisions':''}"><b>${n}</b>${dm?`<span>${barres}</span>`:l.slice(0,2).map(x=>`<span>${pic(sid(x))}</span>`).join('')}${r?`<i class="rv">${r.length*M.PARL}</i>`:''}${f.length?'<em>Fini</em>':''}</button>`};
-return `<div class="cal"><h1>Ton calendrier</h1><p>Choisis ton rythme, les dates de fin suivent.</p>${seg()}<ul class="fins">${C.map(i=>`<li><span class="rond">${pic(i)}</span><span><b>${S[i].nom}</b><small>encore ${pl(M.ecrites(i)-M.fait(i),'leçon')}${M.ecrites(i)<S[i].n?' déjà écrites':''}</small></span><strong>${jm(fin[i])}</strong></li>`).join('')||'<li style="display:block">Aucun sujet en cours.</li>'}</ul></div>
+return `<button class="cj ${c}" data-k="${k}" aria-label="${long(k)}, ${dm?'bilan':l.length?l.map(x=>M.titreLec(x)).join(', '):'pas de leçon'}${r?', révisions':''}"><b>${n}</b>${dm?`<span>${barres}</span>`:l.slice(0,l.length>2?1:2).map(x=>`<span>${pic(sid(x))}</span>`).join('')+(l.length>2?`<u>× ${l.length}</u>`:'')}${r?`<i class="rv">${r.length*M.PARL}</i>`:''}${f.length?'<em>Fini</em>':''}</button>`};
+return `<div class="cal"><h1>Ton calendrier</h1><p>Le rythme conseillé. Tu peux toujours en faire plus, les dates de fin suivent.</p>${seg()}<ul class="fins">${C.map(i=>`<li><span class="rond">${pic(i)}</span><span><b>${S[i].nom}</b><small>encore ${pl(M.ecrites(i)-M.fait(i),'leçon')}${M.ecrites(i)<S[i].n?' déjà écrites':''}</small></span><strong>${jm(fin[i])}</strong></li>`).join('')||'<li style="display:block">Aucun sujet en cours.</li>'}</ul></div>
 <div class="jrs" aria-hidden="true">${['Lu','Ma','Me','Je','Ve','Sa','Di'].map(x=>`<span>${x}</span>`).join('')}</div>${!passe&&hs[0]<lundi?'<button class="sec plus" data-passe>Voir les semaines passées</button>':''}
 ${mm.map(a=>{const d=da(a),nb=new Date(d.getFullYear(),d.getMonth()+1,0).getDate(),js=Array.from({length:nb},(_,i)=>plus(a,i)).filter(k=>k>=(passe?plus(deb,-((dow(deb)+6)%7)):deb)&&k<=bout);if(!js.length)return'';
 return `<section class="mois"><h2>${maj(d.toLocaleDateString('fr-FR',{month:'long'}))} ${d.getFullYear()}</h2><div class="grille">${js.map((k,i)=>i?cell(k):cell(k).replace('<button',`<button style="grid-column:${(dow(k)+6)%7+1}"`)).join('')}</div></section>`}).join('')}
@@ -6243,7 +6384,7 @@ if(d.lec){ferme();quitte();return M.A.lec({n:d.lec})}
 if(d.fl){ferme();quitte();return M.A.fiche({n:d.fl})}
 if('rapide' in d)return rapide();
 if('seance' in d){ferme();quitte();return seance()}
-if('suite' in d){const p=M.prochaine();return p&&M.A.lec({n:p.k})}
+if('suite' in d){const n=M.continuer();return n&&M.A.lec({n})}
 if('passe' in d){passe=true;return va(true)}
 if(d.k)return fJour(d.k);
 if('regl' in d)return reglages();
@@ -6276,6 +6417,7 @@ app.addEventListener('click',clic);
 addEventListener('keydown',e=>{if(e.key!=='Escape'||M.ouvert())return;if($('oq'))fermeOuv();else if($('f'))ferme();else if($('pe')){quitte();va(true)}});
 // Le jour change ou l'appli revient après une longue pause
 let hier=auj(),cache=0;document.addEventListener('visibilitychange',()=>{if(document.hidden){cache=Date.now();return}const long_=cache&&Date.now()-cache>36e5;if(M.ouvert())return;if(auj()!==hier){hier=auj();va(true)}if(long_&&!$('oq')&&!$('pe')&&!$('f'))ouvrir()});
+M.citer(Object.fromEntries(Object.entries(MOTS_).map(([k,v])=>[k,v.V])));
 M.demarre(o=>{if(typeof o==='string'){ferme();quitte();aller(o);if(o==='bilan')montrerBanquet();return}va(true)},reprise=>{const h=location.hash.slice(1);ong=Object.keys(ON).find(k=>ON[k][2]===h)||'jour';if(!reprise&&!M.ouvert())ong='jour';va();if(!reprise&&!M.ouvert()&&!WEB?.arrivee)ouvrir()});
 WEB?.pret();
 
