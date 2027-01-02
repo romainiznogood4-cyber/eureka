@@ -1,5 +1,5 @@
-// EURÉKA ! hors connexion et notifications. Version edcf942c4a
-const V='edcf942c4a',C='eureka-'+V,AG='eureka-agenda',F=['./','manifest.webmanifest','icones/icone-180.png','icones/icone-192.png','icones/icone-512.png'];
+// EURÉKA ! hors connexion et notifications. Version 9c7b42aec0
+const V='9c7b42aec0',C='eureka-'+V,AG='eureka-agenda',F=['./','manifest.webmanifest','icones/icone-180.png','icones/icone-192.png','icones/icone-512.png'];
 self.addEventListener('install',e=>e.waitUntil((async()=>{await(await caches.open(C)).addAll(F.map(u=>new Request(u,{cache:'reload'})));await self.skipWaiting()})()));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k!==C&&k!==AG)await caches.delete(k);await self.clients.claim()})()));
 // La page : la plus récente si le réseau répond en 3 s, sinon la copie gardée
