@@ -5002,7 +5002,7 @@ const lecon=()=>{const s=sj(X.n),l=lc(X.n),e=l.e[X.l],m=l.e.length;return page(r
 const suivante_='<button class="go suiv" data-a="suite">Page suivante</button>',astuce=`<p class="astuce"><span>${ic('<path d="m15 5-7 7 7 7"/>',20)}À gauche, tu reviens</span><span>À droite, tu avances${ic('<path d="m9 5 7 7-7 7"/>',20)}</span></p>`;
 // Une ou deux questions en route : juste après la page dont elles parlent, vers le premier et le second tiers
 const enRoute=n=>{const l=lc(n),m=l.e.length,o=[];for(const c of l.Q.length>6?[(m-1)/3,(m-1)*2/3]:[m/2]){const i=l.Q.map((q,i)=>i).filter(i=>['qcm','img','trou','carte'].includes(l.Q[i].t)&&l.Q[i].p>0&&l.Q[i].p<m-1&&!o.some(j=>l.Q[j].p===l.Q[i].p)).sort((a,b)=>Math.abs(l.Q[a].p-c)-Math.abs(l.Q[b].p-c)||(l.Q[a].t==='qcm'?0:1)-(l.Q[b].t==='qcm'?0:1)||a-b)[0];if(i!=null)o.push(i)}return o};
-const relire=()=>{const s=sj(X.n),l=lc(X.n),m=l.e.length,i=Math.min(X.l||0,m-1),e=l.e[i];return page(retour+fil(m,i+1)+croix,`${s.fig(e.f,X.fi)}${X.pv===i?'<p class="dit">Le passage à revoir</p>':''}<h2 tabindex="-1">${e.h}</h2>${md(e.t)}${i===m-1?sources(l.src):''}`,X.apres==='question'?go('ret','Revenir à la question')+(i<m-1?suivante_:''):X.apres==='resultat'?finRev():i<m-1?suivante_:go('ret','Terminer'),'lecture story',!['question','resultat'].includes(X.apres)&&i<m-1?'nue':'')};
+const relire=()=>{const s=sj(X.n),l=lc(X.n),m=l.e.length,i=Math.min(X.l||0,m-1),e=l.e[i];return page(retour+fil(m,i+1)+croix,`${s.fig(e.f,X.fi)}${X.pv===i?'<p class="dit">Le passage à revoir</p>':''}<h2 tabindex="-1">${e.h}</h2>${md(e.t)}${i===m-1?sources(l.src):''}`,X.apres==='question'?go('ret','Revenir à la question'):X.apres==='resultat'?finRev():i<m-1?suivante_:go('ret','Terminer'),'lecture story',!['question','resultat'].includes(X.apres)&&i<m-1?'nue':'')};
 // ---------- Questions ----------
 const NOM={qcm:'Choisis la bonne réponse',img:'Choisis la bonne réponse',trou:'Complète',ordre:'Remets dans l\'ordre',frise:'Place sur la frise',lie:'Relie',qui:'Qui suis-je ?',carte:'Place sur la carte'};
 const pose=()=>{const [n,i]=X.file[X.k],q0=lc(n).Q[i],q={...q0,n0:n,i0:i},s=X.sd;if(q.o){const r=mel(q.o,s);q.o=r.map(j=>q0.o[j]);if(q.im)q.im=r.map(j=>q0.im[j]);q.b=r.indexOf(0)}else if(q.t==='carte'){const r=mel(q.v,s);q.v=r.map(j=>q0.v[j]);q.b=r.indexOf(0)}
@@ -5133,7 +5133,8 @@ hfin(){const i=X.i;if(i==='napoleon'&&rencontreOk()&&!X.vuR){X={v:'rencontre',d:
 const resteBas=c=>c.scrollHeight-c.clientHeight-c.scrollTop,suiteBas=c=>c.classList.toggle('encore',resteBas(c)>56);
 const tourner=(av,c,sens,y,[h,t])=>{av.querySelectorAll('[id]').forEach(e=>{if(!e.closest('svg'))e.removeAttribute('id')});Object.assign(av.style,{position:'absolute',left:0,right:0,top:h+'px',height:t+'px',pointerEvents:'none'});av.classList.add('part');av.inert=true;app.append(av);av.scrollTop=y;
 const o={duration:320,easing:'cubic-bezier(.25,.8,.3,1)',fill:'both'};c.animate([{transform:`translateX(${sens*100}%)`},{transform:'none'}],{...o,fill:'none'});const a=av.animate([{transform:'none'},{transform:`translateX(${-sens*100}%)`}],o);a.onfinish=a.oncancel=()=>av.remove();setTimeout(()=>av.remove(),600)};
-const page_=s=>{const c=app.querySelector('.corps.story');if(X.v==='question'&&X.route!=null)return s<0?retourne():X.t.fini?A.qsuite():0;if(!c)return;
+// Passage revu après une erreur : on ne feuillette pas, seul « Revenir à la question » ramène
+const page_=s=>{if(X.v==='relire'&&X.apres==='question')return;const c=app.querySelector('.corps.story');if(X.v==='question'&&X.route!=null)return s<0?retourne():X.t.fini?A.qsuite():0;if(!c)return;
 if(s>0){const r=resteBas(c);if(r>56)return c.scrollBy({top:Math.min(r,c.clientHeight*.75),behavior:doux()?'smooth':'auto'});if(X.v==='relire'&&X.l>=lc(X.n).e.length-1)return butee(c,s);return A.suite()}
 if(!X.l)return butee(c,s);X.l--;voir(1,-1)};
 const retourne=()=>{A.ret(1)},butee=(c,s)=>{if(doux())c.animate([{transform:'none'},{transform:`translateX(${-s*14}px)`},{transform:'none'}],{duration:220})};
@@ -5253,7 +5254,7 @@ document.getElementById('m').addEventListener('click',e=>{const r=e.target.close
 const WEB=(()=>{
 // Adresse du service d'envoi (dossier service/). Vide : seuls les appareils déjà reliés par GitHub reçoivent des notifications.
 const SERVICE='https://eureka.romainiznogood4.workers.dev',SRV='eureka-service';
-const VERSION='0bfc1ed742',COD='eureka-abonnement',AG='eureka-agenda';
+const VERSION='52190effd1',COD='eureka-abonnement',AG='eureka-agenda';
 const lit=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},ecrit=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
 const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 const installee=()=>navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
